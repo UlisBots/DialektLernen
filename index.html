@@ -2,7 +2,15 @@
 <html lang="de" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="themeColorMeta" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dialekte" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>Vergessene Worte &amp; Dialekte – Lernspiel</title>
   <style>
     /* ============================================================
@@ -110,9 +118,11 @@
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
-      padding: 20px 16px 64px;
+      min-height: 100dvh;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
 
     button, input, select, textarea {
@@ -174,9 +184,11 @@
       transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .theme-toggle:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      .theme-toggle:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
     }
 
     .theme-toggle:active {
@@ -191,10 +203,65 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
       transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .wotd-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .wotd-summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .wotd-summary-word {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wotd-chevron {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .wotd-card.is-collapsed .wotd-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .wotd-card.is-collapsed .wotd-body,
+    .wotd-card.is-collapsed .wotd-tags-wrap {
+      display: none;
+    }
+
+    .wotd-card:not(.is-collapsed) .wotd-summary-word {
+      display: none;
+    }
+
+    .wotd-tags-wrap {
+      margin-top: 8px;
     }
 
     .wotd-top {
@@ -338,12 +405,28 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       transition: background-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--text);
-      background: var(--surface-alt);
+    .tab-icon {
+      display: none;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .tab-label-short {
+      display: none;
+    }
+
+    @media (hover: hover) {
+      .tab-btn:hover {
+        color: var(--text);
+        background: var(--surface-alt);
+      }
     }
 
     .tab-btn.active {
@@ -447,9 +530,11 @@
       transition: all 0.15s ease;
     }
 
-    .chip:hover {
-      border-color: var(--accent);
-      color: var(--text);
+    @media (hover: hover) {
+      .chip:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
     }
 
     .chip.active {
@@ -557,9 +642,11 @@
       color: #0b1120;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+      }
     }
 
     .btn-secondary {
@@ -568,9 +655,11 @@
       border-color: var(--border);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--border-strong);
-      background: var(--border);
+    @media (hover: hover) {
+      .btn-secondary:hover {
+        border-color: var(--border-strong);
+        background: var(--border);
+      }
     }
 
     .btn-danger {
@@ -579,8 +668,10 @@
       border-color: var(--danger-border);
     }
 
-    .btn-danger:hover {
-      filter: brightness(0.96);
+    @media (hover: hover) {
+      .btn-danger:hover {
+        filter: brightness(0.96);
+      }
     }
 
     .btn-sm {
@@ -629,10 +720,12 @@
       transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
-    .quiz-option:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: var(--surface-alt);
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      .quiz-option:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--surface-alt);
+        transform: translateY(-1px);
+      }
     }
 
     .quiz-option:disabled {
@@ -730,17 +823,23 @@
     .fc-scene {
       perspective: 1200px;
       width: 100%;
-      min-height: 310px;
       margin: 8px 0 18px;
+      touch-action: pan-y;
     }
 
     .fc-card {
       position: relative;
       width: 100%;
-      min-height: 310px;
+      display: grid;
       transform-style: preserve-3d;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .fc-card.is-dragging {
+      transition: none !important;
     }
 
     .fc-card.is-flipped {
@@ -748,8 +847,8 @@
     }
 
     .fc-face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
+      min-height: 290px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background: var(--surface);
@@ -762,11 +861,27 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      overflow-y: auto;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .fc-face:hover {
-      border-color: var(--accent);
+    .fc-scene.swipe-left .fc-face {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px var(--danger-bg), var(--shadow-md);
+    }
+
+    .fc-scene.swipe-right .fc-face {
+      border-color: var(--success);
+      box-shadow: 0 0 0 3px var(--success-bg), var(--shadow-md);
+    }
+
+    @media (hover: hover) {
+      .fc-face:hover {
+        border-color: var(--accent);
+      }
+    }
+
+    .fc-front {
+      transform: rotateY(0deg);
     }
 
     .fc-back {
@@ -810,17 +925,12 @@
     .fc-actions {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .fc-actions {
-        grid-template-columns: 1fr;
-      }
+      gap: 8px;
     }
 
     .sr-btn {
-      padding: 12px 10px;
+      min-height: 56px;
+      padding: 10px 8px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: var(--surface);
@@ -830,17 +940,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
       transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .sr-btn span {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 500;
       opacity: 0.85;
     }
 
-    .sr-btn:hover { transform: translateY(-2px); }
+    @media (hover: hover) {
+      .sr-btn:hover { transform: translateY(-2px); }
+    }
     .sr-btn.again { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
     .sr-btn.hard  { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning); }
     .sr-btn.good  { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
@@ -993,9 +1106,9 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
+      transform: translateX(-50%) translateY(90px);
       background: #0f172a;
       color: #ffffff;
       padding: 10px 18px;
@@ -1007,6 +1120,8 @@
       pointer-events: none;
       transition: transform 0.25s ease, opacity 0.25s ease;
       z-index: 1000;
+      max-width: calc(100vw - 32px);
+      text-align: center;
     }
 
     [data-theme="dark"] .toast {
@@ -1017,6 +1132,233 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 900;
+    }
+
+    .scroll-top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .glossary-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    /* ============================================================
+       SMARTPHONE / MOBILE OPTIMIERUNGEN (< 640px)
+    ============================================================ */
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      }
+
+      .top-bar {
+        margin-bottom: 10px;
+        flex-wrap: nowrap;
+      }
+
+      .brand h1 {
+        font-size: 1.28rem;
+      }
+
+      .brand p {
+        font-size: 0.78rem;
+      }
+
+      .theme-toggle {
+        padding: 8px 11px;
+        min-height: 40px;
+        flex-shrink: 0;
+      }
+
+      #themeText {
+        display: none;
+      }
+
+      .wotd-card {
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+
+      .stats-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .stat-box.stat-progress {
+        grid-column: auto;
+      }
+
+      .stat-box {
+        padding: 8px 10px;
+        gap: 2px;
+      }
+
+      .stat-label {
+        font-size: 0.63rem;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stat-value {
+        font-size: 0.98rem;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+
+      .stat-sub {
+        font-size: 0.68rem;
+      }
+
+      /* Fixierte Bottom-Navigation für Daumen-Ergonomie */
+      .tabs-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 950;
+        margin: 0;
+        border-radius: 16px 16px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.12);
+        overflow: visible;
+        justify-content: space-around;
+        gap: 4px;
+      }
+
+      [data-theme="dark"] .tabs-nav {
+        box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      .tab-btn {
+        flex: 1 1 0;
+        flex-direction: column;
+        gap: 2px;
+        padding: 7px 4px;
+        min-height: 52px;
+        font-size: 0.72rem;
+        min-width: 0;
+      }
+
+      .tab-icon {
+        display: block;
+      }
+
+      .tab-label-full {
+        display: none;
+      }
+
+      .tab-label-short {
+        display: block;
+      }
+
+      /* Horizontal scrollbare Filter-Leisten */
+      .filter-bar,
+      .sub-filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
+      }
+
+      .sub-filter-bar {
+        margin-top: -2px;
+        padding: 6px 8px;
+      }
+
+      .filter-bar::-webkit-scrollbar,
+      .sub-filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .chip {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        min-height: 38px;
+        padding: 7px 13px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .chip-sub {
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 0.78rem;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .quiz-option {
+        min-height: 50px;
+        padding: 12px 14px;
+      }
+
+      .btn {
+        min-height: 44px;
+      }
+
+      .btn-sm {
+        min-height: 40px;
+        padding: 8px 12px;
+      }
+
+      /* iOS Safari Auto-Zoom verhindern */
+      .input-field,
+      .select-field,
+      .textarea-field {
+        font-size: 16px;
+        min-height: 44px;
+      }
+
+      .fc-face {
+        padding: 20px 18px;
+        min-height: 250px;
+      }
+
+      .toast {
+        bottom: calc(80px + env(safe-area-inset-bottom));
+      }
+
+      .scroll-top-btn {
+        bottom: calc(82px + env(safe-area-inset-bottom));
+      }
     }
 
     .hidden { display: none !important; }
@@ -1036,13 +1378,17 @@
       </button>
     </header>
 
-    <!-- TAGESWORT-HEADER -->
-    <section class="wotd-card" aria-label="Wort des Tages">
-      <div class="wotd-top">
-        <span class="wotd-label">✦ Wort des Tages</span>
-        <div id="wotdTags" class="tags-row"></div>
-      </div>
-      <div class="wotd-body">
+    <!-- TAGESWORT-HEADER (mobil einklappbar) -->
+    <section id="wotdCard" class="wotd-card" aria-label="Wort des Tages">
+      <button type="button" id="wotdToggle" class="wotd-toggle" aria-expanded="true" aria-controls="wotdBody">
+        <span class="wotd-summary">
+          <span class="wotd-label">✦ Wort des Tages</span>
+          <span id="wotdSummaryWord" class="wotd-summary-word">–</span>
+        </span>
+        <span class="wotd-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div id="wotdBody" class="wotd-body">
+        <div class="wotd-tags-wrap"><div id="wotdTags" class="tags-row"></div></div>
         <div id="wotdWord" class="wotd-word">–</div>
         <div id="wotdMeaning" class="wotd-meaning">–</div>
         <div id="wotdOrigin" class="wotd-origin">–</div>
@@ -1068,12 +1414,28 @@
       </div>
     </section>
 
-    <!-- TAB-NAVIGATION -->
+    <!-- TAB-NAVIGATION (mobil als Bottom-Bar) -->
     <nav class="tabs-nav" role="tablist" aria-label="Bereiche">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="quiz">Quiz</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flashcards">Karteikarten</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="glossary">Glossar</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="custom">Eigene Wörter</button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="quiz">
+        <span class="tab-icon" aria-hidden="true">🎯</span>
+        <span class="tab-label-full">Quiz</span>
+        <span class="tab-label-short">Quiz</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flashcards">
+        <span class="tab-icon" aria-hidden="true">🗂️</span>
+        <span class="tab-label-full">Karteikarten</span>
+        <span class="tab-label-short">Karten</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="glossary">
+        <span class="tab-icon" aria-hidden="true">📖</span>
+        <span class="tab-label-full">Glossar</span>
+        <span class="tab-label-short">Glossar</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="custom">
+        <span class="tab-icon" aria-hidden="true">✏️</span>
+        <span class="tab-label-full">Eigene Wörter</span>
+        <span class="tab-label-short">Eigene</span>
+      </button>
     </nav>
 
     <!-- ============================================================
@@ -1125,7 +1487,7 @@
               <div id="fcFrontTags" class="tags-row" style="justify-content:center;"></div>
               <div id="fcWordFront" class="fc-word-front">–</div>
               <div id="fcBoxFront" class="fc-box-badge">Box 0 · Neu</div>
-              <div class="fc-hint">Klicken oder Leertaste drücken, um umzudrehen</div>
+              <div id="fcHint" class="fc-hint">Klicken oder Leertaste drücken, um umzudrehen</div>
             </div>
             <!-- Rückseite -->
             <div class="fc-face fc-back">
@@ -1237,6 +1599,9 @@
       <div id="customWordsList" class="custom-list"></div>
     </section>
   </div>
+
+  <!-- Nach-oben-Button -->
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Nach oben scrollen">↑</button>
 
   <!-- Toast-Benachrichtigung -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -1389,6 +1754,12 @@
         toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
       }
 
+      function haptic(pattern) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(pattern); } catch (e) { /* ignore */ }
+        }
+      }
+
       /* ============================================================
          3. THEME (LIGHT / DARK)
       ============================================================ */
@@ -1399,12 +1770,15 @@
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
         saveJSON(STORAGE_KEYS.theme, theme);
+        const metaTheme = document.getElementById("themeColorMeta");
         if (theme === "dark") {
           themeIcon.textContent = "☀️";
           themeText.textContent = "Light Mode";
+          if (metaTheme) metaTheme.setAttribute("content", "#0b1120");
         } else {
           themeIcon.textContent = "🌙";
           themeText.textContent = "Dark Mode";
+          if (metaTheme) metaTheme.setAttribute("content", "#0f766e");
         }
       }
 
@@ -1425,6 +1799,23 @@
       /* ============================================================
          4. TAGESWORT & STATISTIKEN
       ============================================================ */
+      const wotdCard = document.getElementById("wotdCard");
+      const wotdToggle = document.getElementById("wotdToggle");
+
+      function setWotdCollapsed(collapsed) {
+        if (!wotdCard || !wotdToggle) return;
+        wotdCard.classList.toggle("is-collapsed", collapsed);
+        wotdToggle.setAttribute("aria-expanded", String(!collapsed));
+      }
+
+      if (wotdToggle) {
+        // Auf Smartphones standardmäßig eingeklappt für mehr Platz über dem Quiz
+        setWotdCollapsed(window.matchMedia("(max-width: 640px)").matches);
+        wotdToggle.addEventListener("click", () => {
+          setWotdCollapsed(!wotdCard.classList.contains("is-collapsed"));
+        });
+      }
+
       function renderWOTD() {
         const all = getAllWords();
         if (!all.length) return;
@@ -1433,6 +1824,7 @@
         const w = all[seed % all.length];
         document.getElementById("wotdTags").innerHTML = renderTagsHTML(w);
         document.getElementById("wotdWord").textContent = w.word;
+        document.getElementById("wotdSummaryWord").textContent = w.word;
         document.getElementById("wotdMeaning").textContent = w.meaning;
         document.getElementById("wotdOrigin").textContent = w.origin || "";
       }
@@ -1631,20 +2023,30 @@
             s.learned = true;
           }
           saveJSON(STORAGE_KEYS.sr, srProgress);
+          haptic(18);
         } else {
           clickedBtn.classList.add("wrong");
           stats.streak = 0;
           feedback.textContent = "Leider daneben – merk es dir!";
           feedback.classList.add("no");
+          haptic([25, 35, 25]);
         }
 
         saveJSON(STORAGE_KEYS.stats, stats);
         renderStats();
 
+        const etymEl = document.getElementById("quizEtym");
+        const nextBtnEl = document.getElementById("quizNextBtn");
         document.getElementById("quizEtymText").textContent = currentQuizWord.origin || "Keine Herkunftsangabe hinterlegt.";
         document.getElementById("quizExampleText").textContent = currentQuizWord.example || "–";
-        document.getElementById("quizEtym").classList.remove("hidden");
-        document.getElementById("quizNextBtn").classList.remove("hidden");
+        etymEl.classList.remove("hidden");
+        nextBtnEl.classList.remove("hidden");
+
+        if (window.matchMedia("(max-width: 640px)").matches) {
+          setTimeout(() => {
+            nextBtnEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 80);
+        }
       }
 
       document.getElementById("quizNextBtn").addEventListener("click", nextQuizQuestion);
@@ -1756,12 +2158,93 @@
         loadNextFlashcard();
       }
 
-      fcCard.addEventListener("click", () => setFlipped(!fcFlipped));
+      const isTouchDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      const fcHintEl = document.getElementById("fcHint");
+      if (fcHintEl && isTouchDevice) {
+        fcHintEl.textContent = "Tippen zum Umdrehen · Nach Antwort wischen";
+      }
+
+      const fcScene = fcCard.closest(".fc-scene");
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchDeltaX = 0;
+      let touchDragging = false;
+      let touchAxisLocked = null;
+      let suppressClickAfterSwipe = false;
+
+      fcCard.addEventListener("touchstart", (e) => {
+        if (!currentFcWord || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchDeltaX = 0;
+        touchDragging = fcFlipped;
+        touchAxisLocked = null;
+      }, { passive: true });
+
+      fcCard.addEventListener("touchmove", (e) => {
+        if (!touchDragging || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (!touchAxisLocked) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          touchAxisLocked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        }
+        if (touchAxisLocked !== "x") return;
+        touchDeltaX = dx;
+        fcCard.classList.add("is-dragging");
+        const baseRot = fcFlipped ? 180 : 0;
+        fcCard.style.transform = `translateX(${dx * 0.65}px) rotateZ(${dx * 0.03}deg) rotateY(${baseRot}deg)`;
+        if (fcScene) {
+          fcScene.classList.toggle("swipe-left", dx < -45);
+          fcScene.classList.toggle("swipe-right", dx > 45);
+        }
+      }, { passive: true });
+
+      function resetSwipeVisuals() {
+        fcCard.classList.remove("is-dragging");
+        fcCard.style.transform = "";
+        if (fcScene) {
+          fcScene.classList.remove("swipe-left", "swipe-right");
+        }
+      }
+
+      fcCard.addEventListener("touchend", () => {
+        if (!touchDragging) return;
+        const dx = touchDeltaX;
+        touchDragging = false;
+        touchDeltaX = 0;
+        resetSwipeVisuals();
+        if (touchAxisLocked === "x" && Math.abs(dx) > 85) {
+          suppressClickAfterSwipe = true;
+          setTimeout(() => { suppressClickAfterSwipe = false; }, 250);
+          if (dx > 0) {
+            haptic(18);
+            gradeFlashcard("good");
+          } else {
+            haptic([20, 30, 20]);
+            gradeFlashcard("again");
+          }
+        }
+        touchAxisLocked = null;
+      }, { passive: true });
+
+      fcCard.addEventListener("touchcancel", () => {
+        touchDragging = false;
+        touchDeltaX = 0;
+        touchAxisLocked = null;
+        resetSwipeVisuals();
+      }, { passive: true });
+
+      fcCard.addEventListener("click", () => {
+        if (suppressClickAfterSwipe) return;
+        setFlipped(!fcFlipped);
+      });
       document.getElementById("fcFlipBtn").addEventListener("click", () => setFlipped(true));
 
       document.querySelectorAll("#fcActions .sr-btn").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
+          haptic(btn.dataset.grade === "good" ? 18 : 12);
           gradeFlashcard(btn.dataset.grade);
         });
       });
@@ -1803,15 +2286,21 @@
       const glossarySearch = document.getElementById("glossarySearch");
       const glossaryStatusFilter = document.getElementById("glossaryStatusFilter");
 
+      const GLOSSARY_PAGE_SIZE = 40;
+      let glossaryVisibleLimit = GLOSSARY_PAGE_SIZE;
+      let glossarySearchTimer = null;
+
       function renderGlossaryFilters() {
         buildFilterBar("glossaryFilters", glossaryFilter, (cat) => {
           glossaryFilter = cat;
+          glossaryVisibleLimit = GLOSSARY_PAGE_SIZE;
           if (cat !== SOUTHWEST_CATEGORY) glossaryRegion = "Alle Regionen";
           renderGlossaryFilters();
           renderGlossary();
         }, true);
         buildSubFilterBar("glossarySubFilters", glossaryFilter, glossaryRegion, (reg) => {
           glossaryRegion = reg;
+          glossaryVisibleLimit = GLOSSARY_PAGE_SIZE;
           renderGlossaryFilters();
           renderGlossary();
         });
@@ -1839,16 +2328,22 @@
           );
         }
 
-        document.getElementById("glossaryMeta").textContent = `${items.length} Einträge gefunden`;
+        const totalFound = items.length;
+        const visibleItems = items.slice(0, glossaryVisibleLimit);
+        const remaining = totalFound - visibleItems.length;
+
+        document.getElementById("glossaryMeta").textContent = remaining > 0
+          ? `${totalFound} Einträge gefunden · zeige ${visibleItems.length}`
+          : `${totalFound} Einträge gefunden`;
         const listEl = document.getElementById("glossaryList");
         listEl.innerHTML = "";
 
-        if (!items.length) {
+        if (!totalFound) {
           listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-subtle);">Keine passenden Wörter gefunden.</div>`;
           return;
         }
 
-        items.forEach((w) => {
+        visibleItems.forEach((w) => {
           const learned = isLearned(w.id);
           const item = document.createElement("article");
           item.className = `glossary-item ${learned ? "is-learned" : ""}`;
@@ -1887,10 +2382,45 @@
           });
           listEl.appendChild(item);
         });
+
+        if (remaining > 0) {
+          const wrap = document.createElement("div");
+          wrap.className = "glossary-more-wrap";
+          const moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.className = "btn btn-secondary";
+          moreBtn.textContent = `Weitere anzeigen (${remaining} übrig)`;
+          moreBtn.addEventListener("click", () => {
+            glossaryVisibleLimit += GLOSSARY_PAGE_SIZE;
+            renderGlossary();
+          });
+          wrap.appendChild(moreBtn);
+          listEl.appendChild(wrap);
+        }
       }
 
-      glossarySearch.addEventListener("input", renderGlossary);
-      glossaryStatusFilter.addEventListener("change", renderGlossary);
+      glossarySearch.addEventListener("input", () => {
+        clearTimeout(glossarySearchTimer);
+        glossarySearchTimer = setTimeout(() => {
+          glossaryVisibleLimit = GLOSSARY_PAGE_SIZE;
+          renderGlossary();
+        }, 120);
+      });
+      glossaryStatusFilter.addEventListener("change", () => {
+        glossaryVisibleLimit = GLOSSARY_PAGE_SIZE;
+        renderGlossary();
+      });
+
+      // Nach-oben-Button
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      if (scrollTopBtn) {
+        window.addEventListener("scroll", () => {
+          scrollTopBtn.classList.toggle("show", window.scrollY > 360);
+        }, { passive: true });
+        scrollTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
 
       /* ============================================================
          10. TAB 4: EIGENE WÖRTER
@@ -2006,6 +2536,20 @@
       }
 
       initApp();
+
+      // Service Worker für PWA / Offline-Cache auf HTTPS & localhost
+      if (
+        "serviceWorker" in navigator &&
+        (window.location.protocol === "https:" ||
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1")
+      ) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {
+            // Ignorieren, falls Browser/Umgebung keinen SW erlaubt
+          });
+        });
+      }
     })();
   </script>
 </body>
