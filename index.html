@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vergessene Worte &amp; Dialekte – Lernspiel</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS (LIGHT & DARK MODE)
+       Modern & Klar mit Indigo/Petrol-Akzenten
+    ============================================================ */
+    :root {
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-elevated: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #0f766e;         /* Petrol */
+      --accent-hover: #0d625b;
+      --accent-soft: #ccfbf1;
+      --accent-text: #115e59;
+
+      --indigo: #4338ca;
+      --indigo-soft: #e0e7ff;
+      --indigo-text: #3730a3;
+
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --surface-elevated: #172033;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --border: #263244;
+      --border-strong: #334155;
+
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --accent-text: #5eead4;
+
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --indigo-text: #a5b4fc;
+
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --success-border: rgba(74, 222, 128, 0.4);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.4);
+
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --warning-border: rgba(251, 191, 36, 0.4);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ============================================================
+       BASE & RESET
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 16px 64px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       TOP HEADER
+    ============================================================ */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-subtle);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.97);
+    }
+
+    /* ============================================================
+       TAGESWORT-HEADER
+    ============================================================ */
+    .wotd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .wotd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .wotd-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-text);
+    }
+
+    .wotd-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wotd-word {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .wotd-meaning {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .wotd-origin {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      font-style: italic;
+    }
+
+    /* ============================================================
+       STATISTIK-STREIFEN
+    ============================================================ */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .stats-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stat-box.stat-progress {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent), var(--indigo));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============================================================
+       TABS NAVIGATION
+    ============================================================ */
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 5px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: fit-content;
+      padding: 10px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      color: #0b1120;
+    }
+
+    /* ============================================================
+       PANEL & KARTEN-BASIS
+    ============================================================ */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 18px;
+      }
+    }
+
+    /* ============================================================
+       TAGS / BADGES
+    ============================================================ */
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .tag-epoche-17 { background: #fef3c7; color: #92400e; }
+    .tag-epoche-19 { background: #e0e7ff; color: #3730a3; }
+    .tag-epoche-20 { background: #fce7f3; color: #9d174d; }
+    .tag-sued      { background: #dcfce7; color: #166534; }
+    .tag-nord      { background: #e0f2fe; color: #075985; }
+    .tag-eigen     { background: var(--accent-soft); color: var(--accent-text); }
+    .tag-type      { background: var(--surface-alt); color: var(--text-subtle); border: 1px solid var(--border); font-weight: 600; }
+
+    [data-theme="dark"] .tag-epoche-17 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    [data-theme="dark"] .tag-epoche-19 { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+    [data-theme="dark"] .tag-epoche-20 { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
+    [data-theme="dark"] .tag-sued      { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    [data-theme="dark"] .tag-nord      { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
+
+    /* ============================================================
+       FILTER-CHIPS
+    ============================================================ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .chip.active {
+      color: #0b1120;
+    }
+
+    /* ============================================================
+       ETYMOLOGIE-BOX
+    ============================================================ */
+    .etym-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--indigo);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .etym-box strong {
+      color: var(--text);
+    }
+
+    .etym-example {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-style: italic;
+      color: var(--text-subtle);
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    /* ============================================================
+       TAB 1: QUIZ
+    ============================================================ */
+    .quiz-word {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      color: var(--text);
+      margin: 14px 0 6px;
+      line-height: 1.15;
+    }
+
+    .quiz-prompt {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+      transform: translateY(-1px);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    .quiz-option.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+      animation: popFeedback 0.25s ease;
+    }
+
+    .quiz-option.correct .quiz-opt-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .quiz-option.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      animation: shakeFeedback 0.28s ease;
+    }
+
+    .quiz-option.wrong .quiz-opt-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    @keyframes popFeedback {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeFeedback {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .quiz-feedback-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback-label.ok { color: var(--success); }
+    .quiz-feedback-label.no { color: var(--danger); }
+
+    /* ============================================================
+       TAB 2: KARTEIKARTEN (3D-FLIP + SPACED REPETITION)
+    ============================================================ */
+    .fc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fc-status {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .fc-scene {
+      perspective: 1200px;
+      width: 100%;
+      min-height: 310px;
+      margin: 8px 0 18px;
+    }
+
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .fc-face:hover {
+      border-color: var(--accent);
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      justify-content: flex-start;
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .fc-word-front {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      margin: 14px 0 10px;
+      line-height: 1.15;
+    }
+
+    .fc-hint {
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      margin-top: 8px;
+    }
+
+    .fc-meaning-back {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 8px 0 6px;
+      line-height: 1.45;
+    }
+
+    .fc-box-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--indigo-soft);
+      color: var(--indigo-text);
+    }
+
+    .fc-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .fc-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sr-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .sr-btn span {
+      font-size: 0.74rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .sr-btn:hover { transform: translateY(-2px); }
+    .sr-btn.again { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+    .sr-btn.hard  { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning); }
+    .sr-btn.good  { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
+
+    .fc-flip-prompt {
+      text-align: center;
+      padding: 14px;
+    }
+
+    .fc-empty {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .fc-empty h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    /* ============================================================
+       TAB 3: GLOSSAR
+    ============================================================ */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-field:focus, .select-field:focus, .textarea-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .glossary-meta {
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .glossary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .glossary-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease;
+    }
+
+    .glossary-item.is-learned {
+      border-left: 4px solid var(--success);
+    }
+
+    .glossary-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .glossary-word {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .glossary-meaning {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin: 6px 0 8px;
+    }
+
+    .glossary-details {
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      line-height: 1.45;
+    }
+
+    .glossary-details em {
+      color: var(--text-muted);
+    }
+
+    .glossary-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       TAB 4: EIGENE WÖRTER
+    ============================================================ */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .custom-list {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 1000;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- TOP HEADER -->
+    <header class="top-bar">
+      <div class="brand">
+        <h1>Vergessene Worte &amp; Dialekte</h1>
+        <p>108 kuratierte Begriffe vom 17. Jh. bis zur regionalen Mundart</p>
+      </div>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Farbschema umschalten">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Dark Mode</span>
+      </button>
+    </header>
+
+    <!-- TAGESWORT-HEADER -->
+    <section class="wotd-card" aria-label="Wort des Tages">
+      <div class="wotd-top">
+        <span class="wotd-label">✦ Wort des Tages</span>
+        <div id="wotdTags" class="tags-row"></div>
+      </div>
+      <div class="wotd-body">
+        <div id="wotdWord" class="wotd-word">–</div>
+        <div id="wotdMeaning" class="wotd-meaning">–</div>
+        <div id="wotdOrigin" class="wotd-origin">–</div>
+      </div>
+    </section>
+
+    <!-- KOMPAKTER STATISTIK-STREIFEN -->
+    <section class="stats-strip" aria-label="Lernstatistik">
+      <div class="stat-box">
+        <span class="stat-label">🔥 Aktuelle Serie</span>
+        <div class="stat-value"><span id="statStreak">0</span> <span class="stat-sub">in Folge</span></div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">🎯 Trefferquote</span>
+        <div class="stat-value"><span id="statAccuracy">–</span> <span id="statQuizCount" class="stat-sub">0 Quiz</span></div>
+      </div>
+      <div class="stat-box stat-progress">
+        <span class="stat-label">📚 Gelernte Wörter</span>
+        <div class="stat-value"><span id="statLearnedPct">0 %</span> <span id="statLearnedCount" class="stat-sub">0 / 108</span></div>
+        <div class="progress-track">
+          <div id="statProgressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB-NAVIGATION -->
+    <nav class="tabs-nav" role="tablist" aria-label="Bereiche">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="quiz">Quiz</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flashcards">Karteikarten</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="glossary">Glossar</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="custom">Eigene Wörter</button>
+    </nav>
+
+    <!-- ============================================================
+         TAB 1: QUIZ (MULTIPLE CHOICE)
+    ============================================================ -->
+    <main id="panel-quiz" class="tab-panel active" role="tabpanel">
+      <div id="quizFilters" class="filter-bar" aria-label="Kategorie für das Quiz wählen"></div>
+
+      <div class="card">
+        <div id="quizTags" class="tags-row"></div>
+        <div id="quizWord" class="quiz-word">–</div>
+        <div class="quiz-prompt">Welche Bedeutung trifft auf diesen Begriff zu?</div>
+
+        <div id="quizOptions" class="quiz-options"></div>
+
+        <div id="quizEtym" class="etym-box hidden">
+          <div><strong>Herkunft &amp; Epoche:</strong> <span id="quizEtymText"></span></div>
+          <div class="etym-example"><strong>Beispiel:</strong> <span id="quizExampleText"></span></div>
+        </div>
+
+        <div class="quiz-footer">
+          <div id="quizFeedback" class="quiz-feedback-label"></div>
+          <button type="button" id="quizNextBtn" class="btn btn-primary hidden">Nächstes Wort →</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================================
+         TAB 2: KARTEIKARTEN (3D-FLIP + SPACED REPETITION)
+    ============================================================ -->
+    <section id="panel-flashcards" class="tab-panel" role="tabpanel">
+      <div id="fcFilters" class="filter-bar" aria-label="Kategorie für Karteikarten wählen"></div>
+
+      <div class="fc-toolbar">
+        <div id="fcStatus" class="fc-status">Fällig: 0 Karten</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="fcModeToggle" class="btn btn-secondary btn-sm">Nur fällige üben</button>
+          <button type="button" id="fcResetBtn" class="btn btn-danger btn-sm">Lernstand zurücksetzen</button>
+        </div>
+      </div>
+
+      <div id="fcContainer">
+        <div class="fc-scene">
+          <div id="fcCard" class="fc-card" tabindex="0" role="button" aria-label="Karteikarte umdrehen (Klick oder Leertaste)">
+            <!-- Vorderseite -->
+            <div class="fc-face fc-front">
+              <div id="fcFrontTags" class="tags-row" style="justify-content:center;"></div>
+              <div id="fcWordFront" class="fc-word-front">–</div>
+              <div id="fcBoxFront" class="fc-box-badge">Box 0 · Neu</div>
+              <div class="fc-hint">Klicken oder Leertaste drücken, um umzudrehen</div>
+            </div>
+            <!-- Rückseite -->
+            <div class="fc-face fc-back">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span id="fcWordBack" style="font-family:var(--font-serif); font-size:1.35rem; font-weight:700;">–</span>
+                <span id="fcBoxBack" class="fc-box-badge">Box 0</span>
+              </div>
+              <div id="fcMeaningBack" class="fc-meaning-back">–</div>
+              <div class="etym-box" style="margin-top:10px;">
+                <div><strong>Herkunft &amp; Epoche:</strong> <span id="fcEtymBack"></span></div>
+                <div class="etym-example"><strong>Beispiel:</strong> <span id="fcExampleBack"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fcFlipPrompt" class="fc-flip-prompt">
+          <button type="button" id="fcFlipBtn" class="btn btn-primary">Antwort zeigen (Umdrehen)</button>
+        </div>
+
+        <div id="fcActions" class="fc-actions hidden">
+          <button type="button" class="sr-btn again" data-grade="again">
+            Nochmal
+            <span>bald wiederholen</span>
+          </button>
+          <button type="button" class="sr-btn hard" data-grade="hard">
+            Unsicher
+            <span>später üben</span>
+          </button>
+          <button type="button" class="sr-btn good" data-grade="good">
+            Konnte ich
+            <span>als gelernt merken</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="fcEmptyState" class="card fc-empty hidden">
+        <h3>Alles erledigt! 🎉</h3>
+        <p style="color:var(--text-muted); margin-bottom:16px;">In dieser Auswahl sind aktuell keine Karten mehr fällig.</p>
+        <button type="button" id="fcPracticeAllBtn" class="btn btn-primary">Alle Karten trotzdem üben</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: GLOSSAR
+    ============================================================ -->
+    <section id="panel-glossary" class="tab-panel" role="tabpanel">
+      <div class="search-row">
+        <input type="search" id="glossarySearch" class="input-field" placeholder="Suche nach Wort, Bedeutung, Herkunft oder Beispiel …" aria-label="Glossar durchsuchen" style="flex:1 1 260px;" />
+        <select id="glossaryStatusFilter" class="select-field" aria-label="Nach Lernstatus filtern" style="flex:0 1 180px;">
+          <option value="all">Status: Alle</option>
+          <option value="learned">Nur gelernte</option>
+          <option value="open">Noch offen</option>
+        </select>
+      </div>
+
+      <div id="glossaryFilters" class="filter-bar" aria-label="Kategorie für Glossar wählen"></div>
+      <div id="glossaryMeta" class="glossary-meta">0 Einträge</div>
+      <div id="glossaryList" class="glossary-list"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: EIGENE WÖRTER
+    ============================================================ -->
+    <section id="panel-custom" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 style="font-family:var(--font-serif); font-size:1.45rem; margin-bottom:4px;">Eigenes Wort hinzufügen</h2>
+        <p style="font-size:0.9rem; color:var(--text-subtle); margin-bottom:18px;">Ergänze deine eigenen vergessenen Wörter oder Dialektbegriffe. Sie werden lokal im Browser gespeichert und stehen sofort im Quiz, in den Karteikarten und im Glossar bereit.</p>
+
+        <form id="customWordForm" class="form-grid">
+          <div class="form-group">
+            <label for="cwWord">Wort / Ausdruck *</label>
+            <input type="text" id="cwWord" class="input-field" required placeholder="z. B. Gutsle, schlampampen" />
+          </div>
+          <div class="form-group">
+            <label for="cwCategory">Epoche / Region</label>
+            <select id="cwCategory" class="select-field">
+              <option value="Eigene Wörter">Eigene Wörter</option>
+              <option value="17./18. Jh.">17./18. Jh.</option>
+              <option value="19. Jh. / Biedermeier / Kaiserzeit">19. Jh. / Biedermeier / Kaiserzeit</option>
+              <option value="Frühes 20. Jh. / Zwischenkriegszeit">Frühes 20. Jh. / Zwischenkriegszeit</option>
+              <option value="Süddeutsch / Alemannisch / Schwäbisch">Süddeutsch / Alemannisch / Schwäbisch</option>
+              <option value="Mittel- & Norddeutsch">Mittel- &amp; Norddeutsch</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="cwMeaning">Bedeutung *</label>
+            <input type="text" id="cwMeaning" class="input-field" required placeholder="Kurze, klare Erklärung der Bedeutung" />
+          </div>
+          <div class="form-group">
+            <label for="cwType">Wortart / Stil</label>
+            <input type="text" id="cwType" class="input-field" placeholder="z. B. Ausruf, Alltag, Person" value="Alltag" />
+          </div>
+          <div class="form-group">
+            <label for="cwOrigin">Herkunft / Notiz</label>
+            <input type="text" id="cwOrigin" class="input-field" placeholder="z. B. von meiner Oma aus dem Allgäu" />
+          </div>
+          <div class="form-group full">
+            <label for="cwExample">Beispielsatz</label>
+            <input type="text" id="cwExample" class="input-field" placeholder="z. B. „Jetzt mach mal keine Mätzchen!“" />
+          </div>
+          <div class="form-group full" style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">+ Wort speichern</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="customWordsList" class="custom-list"></div>
+    </section>
+  </div>
+
+  <!-- Toast-Benachrichtigung -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ============================================================
+         1. DATENBANK: 108 KURATIERTE WÖRTER
+         Schwerpunkte:
+         - 17./18. Jh. (22)
+         - 19. Jh. / Biedermeier / Kaiserzeit (21)
+         - Frühes 20. Jh. / Zwischenkriegszeit (21)
+         - Süddeutsch / Alemannisch / Schwäbisch (22)
+         - Mittel- & Norddeutsch (22)
+      ============================================================ */
+      const CATEGORIES = [
+        "Alle",
+        "17./18. Jh.",
+        "19. Jh. / Biedermeier / Kaiserzeit",
+        "Frühes 20. Jh. / Zwischenkriegszeit",
+        "Süddeutsch / Alemannisch / Schwäbisch",
+        "Mittel- & Norddeutsch"
+      ];
+
+      const BASE_WORDS = [
+        // ===== 17./18. Jh. (22 Wörter) =====
+        { id: "w001", word: "oh jemine", meaning: "Ausruf des Erschreckens, Erstaunens oder Bedauerns", category: "17./18. Jh.", type: "Ausruf", origin: "Euphemismus des 17./18. Jh., abgeleitet aus dem lateinischen „Jesu Domine“ (Herr Jesus).", example: "„Oh jemine, jetzt habe ich den Schlüssel auf dem Tisch liegen lassen!“" },
+        { id: "w002", word: "potzblitz", meaning: "Ausruf der Überraschung, Verwunderung oder leichten Empörung", category: "17./18. Jh.", type: "Ausruf", origin: "Verhüllende Nebenform von „Gottes Blitz“, seit dem 17. Jh. als scherzhafter Fluch belegt.", example: "„Potzblitz, der alte Kirchturm ist ja frisch gestrichen!“" },
+        { id: "w003", word: "sapperlot", meaning: "Ausruf des Staunens, Ärgers oder der Bewunderung", category: "17./18. Jh.", type: "Ausruf", origin: "Entstellt aus französisch „sacré nom“ / „sacré bleu“, im Deutschen seit dem 18. Jh. gebräuchlich.", example: "„Sapperlot, das war aber ein gewagter Sprung!“" },
+        { id: "w004", word: "Mummenschanz", meaning: "Maskentreiben, Verkleidungsspiel oder theatralisches Getue", category: "17./18. Jh.", type: "Alltag", origin: "Seit dem 16./17. Jh. für maskierte Umzüge und Glücksspiele im Fasching; von „mummen“ (verkleiden).", example: "„Hör auf mit diesem Mummenschanz und sag mir die Wahrheit.“" },
+        { id: "w005", word: "sich befleißigen", meaning: "sich eifrig bemühen, Fleiß und Sorgfalt aufwenden", category: "17./18. Jh.", type: "Verb", origin: "Gehobene Wendung der Barock- und Aufklärungszeit, abgeleitet von „Fleiß“.", example: "„Er befleißigte sich einer ausgesuchten Höflichkeit.“" },
+        { id: "w006", word: "jmd. über den Löffel barbieren", meaning: "jemanden dreist übervorteilen, betrügen oder übers Ohr hauen", category: "17./18. Jh.", type: "Redewendung", origin: "Alte Redensart: Bader schoben zahnlosen Kunden beim Rasieren einen Löffel in die Backe, um straffe Haut zu bekommen.", example: "„Lass dich beim Pferdekauf bloß nicht über den Löffel barbieren!“" },
+        { id: "w007", word: "ach du grüne Neune", meaning: "Ausruf des Schreckens, Staunens oder der Bestürzung", category: "17./18. Jh.", type: "Ausruf", origin: "Vermutlich aus der Berliner Spielersprache oder vom Gasthof „Zur grünen Neune“ aus dem 18. Jh.", example: "„Ach du grüne Neune, es fängt schon wieder an zu schütten!“" },
+        { id: "w008", word: "blümerant", meaning: "unwohl, schwindelig, leicht übel oder flau im Magen", category: "17./18. Jh.", type: "Adjektiv", origin: "Aus französisch „bleu mourant“ (sterbendes Blau), im 18. Jh. ins Deutsche entlehnt.", example: "„Mir wird ganz blümerant, wenn ich von hier oben hinunterblicke.“" },
+        { id: "w009", word: "Kinkerlitzchen", meaning: "wertloser Tand, unnützer Zierrat oder nichtige Kleinigkeiten", category: "17./18. Jh.", type: "Alltag", origin: "Seit dem 18. Jh. belegt, vermutlich zu französisch „quincaillerie“ (Kurzwaren, Metallkram).", example: "„Verschwende dein Geld nicht für solche Kinkerlitzchen.“" },
+        { id: "w010", word: "Fisimatenten", meaning: "Ausflüchte, Faxen, Umstände oder dumme Streiche", category: "17./18. Jh.", type: "Alltag", origin: "Seit dem 16./17. Jh. belegt; volksetymologisch oft mit „visitez ma tente“ erklärt, wohl eher zu lat. „visum“.", example: "„Mach keine Fisimatenten und komm endlich zum Essen.“" },
+        { id: "w011", word: "Schabernack", meaning: "harmloser, oft neckischer Streich oder mutwillige Neckerei", category: "17./18. Jh.", type: "Alltag", origin: "Mittelhochdeutsch für eine raue Pelzmütze; ab dem 17. Jh. im Sinne von „Possen reißen“ genutzt.", example: "„Die Kinder haben wieder allerhand Schabernack im Sinn.“" },
+        { id: "w012", word: "Plunder", meaning: "wertloses Zeug, altes Gerümpel oder unnötiger Kram", category: "17./18. Jh.", type: "Alltag", origin: "Ursprünglich für Lumpen, Kleider und Hausrat; im 17. Jh. abwertend für alten Kram.", example: "„Auf dem Dachboden liegt nur noch alter Plunder.“" },
+        { id: "w013", word: "Haderlump", meaning: "heruntergekommener Mensch, Lump oder unzuverlässiger Kerl", category: "17./18. Jh.", type: "Person", origin: "Zusammengesetzt aus „Hader“ (Lumpen) und „Lump“; ursprünglich Bezeichnung für den Lumpensammler.", example: "„Diesem Haderlump würde ich keinen Groschen anvertrauen.“" },
+        { id: "w014", word: "Maulaffe", meaning: "jemand, der mit offenem Mund gafft und untätig herumsteht", category: "17./18. Jh.", type: "Person", origin: "Bekannt aus der Wendung „Maulaffen feilhalten“; bezog sich auf hölzerne Kienspanhalter in Kopfform.", example: "„Steh nicht herum und halte Maulaffen feil – pack lieber mit an!“" },
+        { id: "w015", word: "Hasenfuß", meaning: "ängstlicher Mensch, Feigling", category: "17./18. Jh.", type: "Person", origin: "Bildlicher Vergleich mit dem schreckhaften, schnell fliehenden Hasen; seit dem 17. Jh. belegt.", example: "„Sei doch kein solcher Hasenfuß und schau nach!“" },
+        { id: "w016", word: "Windbeutel", meaning: "leichtfertiger, unzuverlässiger Mensch oder Aufschneider", category: "17./18. Jh.", type: "Person", origin: "Ursprünglich aus der Bäckerei (luftiges Brandteiggebäck); übertragen auf Menschen ohne Substanz.", example: "„Der feine Herr entpuppte sich als rechter Windbeutel.“" },
+        { id: "w017", word: "Griesgram", meaning: "mürrischer, stets unzufriedener Mensch", category: "17./18. Jh.", type: "Person", origin: "Althochdeutsch „grisgramon“ (mit den Zähnen knirschen); seit dem 18. Jh. für missmutige Personen.", example: "„Seit dem Regen sitzt er wie ein alter Griesgram am Fenster.“" },
+        { id: "w018", word: "Augenweide", meaning: "etwas außerordentlich Schönes, an dem man sich nicht sattsehen kann", category: "17./18. Jh.", type: "Substantiv", origin: "Poetische Bildung des 17./18. Jh.: eine „Weide“ (Nahrung, Genuss) für die Augen.", example: "„Der blühende Schlossgarten war eine wahre Augenweide.“" },
+        { id: "w019", word: "Lappalie", meaning: "geringfügige, unbedeutende Kleinigkeit oder Nebensache", category: "17./18. Jh.", type: "Alltag", origin: "Abgeleitet von „Lappe/Lappen“ im Sinne von etwas Wertlosem, mit lateinisierender Endung.", example: "„Über solch eine Lappalie müssen wir doch nicht streiten.“" },
+        { id: "w020", word: "Halunke", meaning: "durchtriebener Schurke, Gauner oder Spitzbube", category: "17./18. Jh.", type: "Person", origin: "Aus tschechisch „holomek“ (nackter/armer Kerl, Knecht), im 17. Jh. ins Deutsche übernommen.", example: "„Der Halunke hat sich klammheimlich aus dem Staub gemacht.“" },
+        { id: "w021", word: "Papperlapapp", meaning: "Ausruf der Ablehnung: „Unsinn!“, „Gerede!“, „Quatsch!“", category: "17./18. Jh.", type: "Ausruf", origin: "Lautmalerisch aus „plappern“ gebildet, um leeres Geschwätz abzutun.", example: "„Papperlapapp, davon will ich nichts mehr hören!“" },
+        { id: "w022", word: "jemanden ins Bockshorn jagen", meaning: "jemanden einschüchtern, in die Enge treiben oder verängstigen", category: "17./18. Jh.", type: "Redewendung", origin: "Seit dem 16./17. Jh. belegt; genaue Herkunft umstritten, wohl Bild für die Ausweglosigkeit in einem engen Horn.", example: "„Von so einem lauten Poltern lass ich mich nicht ins Bockshorn jagen.“" },
+
+        // ===== 19. Jh. / Biedermeier / Kaiserzeit (21 Wörter) =====
+        { id: "w023", word: "Backfisch", meaning: "junges Mädchen im Teenageralter (zwischen Kind und junger Frau)", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "In der Biedermeier- und Kaiserzeit sehr populär; wohl scherzhaft für einen Fisch, der noch zu klein zum Kochen ist.", example: "„Als junger Backfisch besuchte sie erstmals einen Ball.“" },
+        { id: "w024", word: "Gamaschenknopf", meaning: "ängstlicher, pingeliger oder pedantischer Mensch", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Scherzhafte Bezeichnung des 19. Jh., abgeleitet von den kleinen Knöpfen an den Schuhgamaschen.", example: "„Nimm es nicht so genau, sei kein solcher Gamaschenknopf!“" },
+        { id: "w025", word: "Duckmäuser", meaning: "schüchterner, unterwürfiger oder hinterhältig-heimlicher Mensch", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Aus „ducken“ und „mausen“ (heimlich schleichen); im 19. Jh. oft im bürgerlichen Alltag verwendet.", example: "„In der Versammlung saß er still wie ein Duckmäuser.“" },
+        { id: "w026", word: "Pfennigfuchser", meaning: "extrem sparsamer, kleinlicher oder geiziger Mensch", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Im 19. Jh. gebildetes Wort für jemanden, der selbst um jeden einzelnen Pfennig feilscht.", example: "„Der Kaufmann war ein richtiger Pfennigfuchser.“" },
+        { id: "w027", word: "katzbuckeln", meaning: "unterwürfig schmeicheln, sich dienernd verbeugen", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Verb", origin: "Bildlicher Vergleich mit einer Katze, die einen Buckel macht, um gestreichelt zu werden.", example: "„Vor dem Direktor begann er sofort zu katzbuckeln.“" },
+        { id: "w028", word: "Sommerfrische", meaning: "erholsamer Sommerurlaub auf dem Land oder in den Bergen", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Typischer Begriff des 19. Jh., als wohlhabende Städter die heiße Stadt im Sommer verließen.", example: "„Die Familie reist im Juli zur Sommerfrische an den Tegernsee.“" },
+        { id: "w029", word: "Weltschmerz", meaning: "tiefe Melancholie über die Unvollkommenheit der Welt", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Substantiv", origin: "Geprägt von Jean Paul im frühen 19. Jh.; wurde als deutsches Lehnwort international bekannt.", example: "„Der junge Dichter gab sich ganz seinem Weltschmerz hin.“" },
+        { id: "w030", word: "Hagestolz", meaning: "eingefleischter, unverheirateter Junggeselle", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Ursprünglich für den Besitzer eines kleinen Nebenguts („Hag“), der keine Familie gründen konnte.", example: "„Onkel Theodor blieb zeitlebens ein vergnügter Hagestolz.“" },
+        { id: "w031", word: "Stiesel", meaning: "unbeholfener, langweiliger oder ungeschliffener Kerl", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Im 19. Jh. im nord- und mitteldeutschen Raum verbreitet; Herkunft wohl lautmalerisch.", example: "„So ein Stiesel – hat er doch nicht einmal guten Tag gesagt!“" },
+        { id: "w032", word: "Blaustrumpf", meaning: "früher oft abwertende Bezeichnung für eine gebildete, belesene Frau", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Übersetzung von englisch „bluestocking“ aus Londoner Literatursalons des 18./19. Jh.", example: "„Im Salon nannte man sie bewundernd oder spöttisch einen Blaustrumpf.“" },
+        { id: "w033", word: "Steckenpferd", meaning: "Lieblingsbeschäftigung, Hobby oder wiederkehrendes Lieblingsthema", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Aus dem Kinderspielzeug (Pferdekopf auf einem Stock) übertragen auf persönliche Leidenschaften.", example: "„Das Sammeln alter Landkarten ist sein liebstes Steckenpferd.“" },
+        { id: "w034", word: "Federlesen", meaning: "übertriebene Umstände oder übervorsichtige Rücksichtnahme", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Redewendung", origin: "Aus der Redewendung „nicht viel Federlesens machen“ (nicht lange Federn vom Gewand ablesen).", example: "„Sie machte kein langes Federlesen und krempelte die Ärmel hoch.“" },
+        { id: "w035", word: "Flausen", meaning: "törichte Einfälle, unrealistische Ideen oder leere Ausreden", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Regional für kleine Wollflocken („Flusen“); übertragen auf luftige, unbrauchbare Gedanken.", example: "„Schlag dir diese Flausen lieber ganz schnell aus dem Kopf!“" },
+        { id: "w036", word: "Mätzchen", meaning: "albernes Getue, unnötige Faxen oder Ziererei", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Verkleinerungsform von „Matz“ (Koseform für Matthäus), früher auch für einen zahmen Vogel.", example: "„Jetzt mach keine Mätzchen und unterschreib endlich.“" },
+        { id: "w037", word: "Tamtam", meaning: "großer Rummel, übertriebenes Aufheben oder laute Reklame", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Nach dem asiatischen Flachgong „Tam-tam“, im 19. Jh. über das Französische verbreitet.", example: "„Wegen des kleinen Jubiläums wurde ein gewaltiges Tamtam gemacht.“" },
+        { id: "w038", word: "Klimbim", meaning: "nutzloses Zeug, auffälliger Schmuck oder lärmender Trubel", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Lautmalerische Bildung des späten 19. Jh. für klirrende, klimpernde Dinge.", example: "„Den ganzen Klimbim auf der Kommode habe ich verschenkt.“" },
+        { id: "w039", word: "Brimborium", meaning: "übertriebener Aufwand, umständliches Zeremoniell oder Getue", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Aus französisch „brimborion“ (Kleinigkeit, Gebetsgemurmel), im 19. Jh. sehr geläufig.", example: "„Lass das ganze Brimborium weg, wir feiern im kleinen Kreis.“" },
+        { id: "w040", word: "Hallodri", meaning: "leichtsinniger, vergnügungssüchtiger Mensch oder Tunichtgut", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Aus dem Bairisch-Österreichischen des 19. Jh., wohl scherzhaft zu griechisch „allotrios“ (fremdartig).", example: "„Der junge Hallodri tanzt die ganze Nacht auf der Kirchweih.“" },
+        { id: "w041", word: "Müßiggang", meaning: "untätiges Herumsitzen, Leben ohne Arbeit oder Pflichten", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Substantiv", origin: "Aus „Muße“; im bürgerlichen 19. Jh. stark moralisch bewertet („Müßiggang ist aller Laster Anfang“).", example: "„Nach einer Woche Müßiggang sehnte er sich nach der Werkstatt.“" },
+        { id: "w042", word: "Backwerk", meaning: "allerlei Gebäck, Kuchen, Torten oder feine Backwaren", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Traditionelle Sammelbezeichnung für Erzeugnisse der Backstube, im 19. Jh. häufig in Kochbüchern.", example: "„Zur Kaffeetafel wurde duftendes Backwerk aufgetragen.“" },
+        { id: "w043", word: "Grünschnabel", meaning: "junger, unerfahrener und oft vorlauter Mensch", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Nach jungen Vögeln mit noch weichen, gelblich-grünen Schnabelrändern.", example: "„Der Grünschnabel will uns alten Hasen die Welt erklären!“" },
+
+        // ===== Frühes 20. Jh. / Zwischenkriegszeit (21 Wörter) =====
+        { id: "w044", word: "knorke", meaning: "großartig, ausgezeichnet, fabelhaft", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Berliner Modewort der 1920er Jahre; genaue Herkunft ungeklärt, wohl aus dem Wortfeld „Knork/Knorren“.", example: "„Dein neuer Hut sieht wirklich knorke aus!“" },
+        { id: "w045", word: "Muckefuck", meaning: "Ersatzkaffee (meist aus Malz oder Zichorie) oder dünner Kaffee", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Volksetymologisch aus frz. „mocca faux“ (falscher Mokka), wahrscheinlicher aus rheinisch „Muckefuck“ (braune Brühe).", example: "„In den mageren Jahren gab es morgens nur Muckefuck.“" },
+        { id: "w046", word: "dufte", meaning: "super, sympathisch, prima oder angenehm", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Aus dem Rotwelschen („tow“ = gut), im frühen 20. Jh. über Berlin verbreitet.", example: "„Das ist echt ein dufte Kerl, auf den kannst du dich verlassen.“" },
+        { id: "w047", word: "kess", meaning: "frech, selbstbewusst, pfiffig und lebhaft", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Ursprünglich aus dem Jiddischen („chess“ = klug), in den 1920er Jahren im Berliner Alltag populär.", example: "„Sie warf ihm einen kessen Blick über den Rand ihrer Brille zu.“" },
+        { id: "w048", word: "schnieke", meaning: "schick, elegant, tadellos gekleidet oder modern", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Nord- und mitteldeutsch für „schön/glatt“, besonders in den 1920er/30er Jahren beliebt.", example: "„Für den Tanzabend hat er sich richtig schnieke gemacht.“" },
+        { id: "w049", word: "Flappe", meaning: "verdrießliches Gesicht, Schmollmund (eine Flappe ziehen)", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Umgangssprache des frühen 20. Jh., verwandt mit „Flunsch“ und „Klappe“.", example: "„Zieh keine solche Flappe, wir gehen ja bald heim.“" },
+        { id: "w050", word: "Kokolores", meaning: "Unsinn, Quatsch, albernes Gerede oder überflüssiges Getue", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Im frühen 20. Jh. populär geworden; möglicherweise Verballhornung einer lateinischen Formel.", example: "„Glaub nicht jeden Kokolores, der im Wirtshaus erzählt wird.“" },
+        { id: "w051", word: "Klamauk", meaning: "lärmender Unfug, grobe Komik oder lautes Durcheinander", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "In der Zwischenkriegszeit im Theater- und Alltagsjargon beliebt; lautmalerische Herkunft.", example: "„Auf dem Rummel herrschte ein herrlicher Klamauk.“" },
+        { id: "w052", word: "Stuss", meaning: "unsinniges Gerede, törichte Behauptung oder Quatsch", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Aus dem Westjiddischen („schtuss“ = Narrheit, Torheit), über die Großstadtsprache verbreitet.", example: "„Was der da wieder für einen Stuss verzapft!“" },
+        { id: "w053", word: "Mumpitz", meaning: "Unsinn, Schwindel oder dummes Zeug", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Im späten 19. und frühen 20. Jh. aufgekommen; wohl verwandt mit „Mumme“ (Schreckgestalt).", example: "„Das Ganze ist doch völliger Mumpitz!“" },
+        { id: "w054", word: "Larifari", meaning: "wertloses Gerede, Belanglosigkeiten oder Schlendrian", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Scherzhaft nach den alten Solmisationssilben „la-re-fa-re“ gebildet.", example: "„Ich habe keine Zeit für solches Larifari.“" },
+        { id: "w055", word: "Kuddelmuddel", meaning: "völliges Durcheinander, heillose Verwirrung", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Niederdeutsch „kuddeln“ (wuscheln, mischen) in spielerischer Verdopplung.", example: "„In seiner Schreibtischschublade herrschte ein totales Kuddelmuddel.“" },
+        { id: "w056", word: "Hokuspokus", meaning: "Zauberei, Taschenspielertrick oder verwirrendes Täuschungsmanöver", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Pseudolateinische Zauberformel, seit dem 17. Jh. bekannt und in der Neuzeit alltagssprachlich genutzt.", example: "„Das ist kein Hokuspokus, sondern schlichtes Handwerk.“" },
+        { id: "w057", word: "Remmidemmi", meaning: "wildes, ausgelassenes Treiben, lautes Fest oder Trubel", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Umgangssprache des frühen 20. Jh., wohl lautmalerische Bildung nach „rempeln“.", example: "„Als die Kapelle aufspielte, war sofort Remmidemmi im Saal.“" },
+        { id: "w058", word: "Tohuwabohu", meaning: "chaotisches Durcheinander, völlige Unordnung", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Aus dem Hebräischen („tohu wa-bohu“ = wüst und leer in der Schöpfungsgeschichte).", example: "„Nach dem Umzug sah das Wohnzimmer wie ein Tohuwabohu aus.“" },
+        { id: "w059", word: "Sperenzchen", meaning: "Ausflüchte, Widerstand, Umstände oder Zickereien", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Regional und im frühen 20. Jh. verbreitet, wohl zu lateinisch „sperare“ (hoffen) oder „sperren“.", example: "„Das Fahrrad macht schon wieder Sperenzchen beim Schalten.“" },
+        { id: "w060", word: "zappenduster", meaning: "stockdunkel, völlig finster (auch: aussichtslos)", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Wohl nach der Zapfenstreich-Stunde, wenn alle Lichter gelöscht wurden; seit ca. 1900 belegt.", example: "„Im Hausflur war es um Mitternacht zappenduster.“" },
+        { id: "w061", word: "Kumpel", meaning: "guter Kamerad, enger Freund (ursprünglich Bergmann)", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Person", origin: "Aus der Bergmannssprache des Ruhrgebiets, über „Kumpan“ zu „Geselle/Gefährte“.", example: "„Auf seine alten Kumpel kann er immer zählen.“" },
+        { id: "w062", word: "Flause im Kopf / Fatzke", meaning: "eingebildeter, eitler Geck oder Wichtigtuer (Fatzke)", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Person", origin: "Berliner Ausdruck des frühen 20. Jh., wohl zu „Fatz“ (Possenreißer).", example: "„Dieser geschniegelte Fatzke nimmt sich selbst viel zu wichtig.“" },
+        { id: "w063", word: "Schwof", meaning: "lockeres Tanzvergnügen, einfacher Tanzabend", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Studenten- und Umgangssprache des 19./20. Jh. zu „schwofen“ (tanzen, schwingen).", example: "„Am Samstag gehen wir zum Schwof ins Gemeindehaus.“" },
+        { id: "w064", word: "Ruckzuck", meaning: "sehr schnell, im Handumdrehen, sofort", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adverb", origin: "Lautmalerisch aus „Ruck“ und „Zuck“ als Tempo-Ausdruck.", example: "„Mit ein paar Helfern war der Tisch ruckzuck abgeräumt.“" },
+
+        // ===== Süddeutsch / Alemannisch / Schwäbisch (22 Wörter) =====
+        { id: "w065", word: "Freckling", meaning: "frecher, vorwitziger kleiner Kerl oder übermütiges Kind (auch Kosewort)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Regionale/alte Form, verwandt mit „Frechling“; im oberdeutschen/alemannischen Raum teils augenzwinkernd gebraucht.", example: "„Du kleiner Freckling hast schon wieder die Äpfel stibitzt!“" },
+        { id: "w066", word: "hudeln", meaning: "hastig und unsorgfältig arbeiten, überstürzt handeln", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Altes oberdeutsches Wort (urspr. „in Lumpen kleiden“ / „durchschütteln“), heute noch im Schwäbischen sehr lebendig.", example: "„Wer hudelt, der macht doppelte Arbeit.“" },
+        { id: "w067", word: "bappig", meaning: "klebrig, pappig oder unangenehm feucht-schwer", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Von „Bapp“ (Brei, Kleister); im süd- und westdeutschen Raum verbreitet.", example: "„Nach dem Honigbrot hat der Kleine ganz bappige Finger.“" },
+        { id: "w068", word: "bruddeln", meaning: "leise vor sich hin schimpfen, nörgeln oder murren", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Lautmalerisches schwäbisch-alemannisches Wort (verwandt mit „brodeln“).", example: "„Opa bruddelt wieder über das schlechte Wetter.“" },
+        { id: "w069", word: "gspusi", meaning: "heimliche Liebelei, Flirt oder romantische Beziehung", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Bairisch-österreichisch und süddeutsch, aus italienisch „sposo/sposa“ (Bräutigam/Braut).", example: "„Die beiden haben doch heimlich ein Gspusi miteinander.“" },
+        { id: "w070", word: "Gschäftlhuber", meaning: "wichtigtuerischer Mensch, der sich überall einmischt und geschäftig tut", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Zusammengesetzt aus „Gschäftl“ (kleines Geschäft) und dem häufigen Familiennamen „Huber“.", example: "„Der Gschäftlhuber will schon wieder jedem sagen, wie es geht.“" },
+        { id: "w071", word: "Schlawiner", meaning: "durchtriebener, aber meist liebenswerter Spitzbube oder Schelm", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Ursprünglich aus „Slowene“ im süddeutschen/österreichischen Raum; heute scherzhaft gemeint.", example: "„Ach, du bist mir vielleicht ein Schlawiner!“" },
+        { id: "w072", word: "Grantler", meaning: "chronisch mürrischer, nörgelnder Mensch", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Bairisch-österreichisch zu „grantig“ (übelgelaunt, verdrießlich).", example: "„Hinter seiner rauen Schale ist der alte Grantler ganz herzlich.“" },
+        { id: "w073", word: "Bazi", meaning: "Schlitzohr, Schelm oder gewitzter Tunichtgut", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Bairisch-schwäbischer Ausdruck, wohl abgeleitet von „bazen“ (herumstreifen) oder „Batzen“.", example: "„Den Bazi erkennst du schon an seinem spitzbübischen Grinsen.“" },
+        { id: "w074", word: "dappig", meaning: "ungeschickt, tollpatschig oder etwas unbeholfen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Süddeutsch zu „tappen“ (unsicher greifen oder gehen).", example: "„Stell dich nicht so dappig an mit dem Werkzeug!“" },
+        { id: "w075", word: "gschamig", meaning: "schüchtern, verlegen oder sehr bescheiden", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Oberdeutsch zu „Scham“ (sich schämend, zurückhaltend).", example: "„Vor den vielen Gästen war der Bub erst ganz gschamig.“" },
+        { id: "w076", word: "pfriemeln", meaning: "etwas Kleines mühsam und geduldig zurechtfummeln", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Nach dem „Pfriem“ (spitzes Werkzeug zum Stechen kleiner Löcher).", example: "„Ich muss den Faden noch durch das enge Nadelöhr pfriemeln.“" },
+        { id: "w077", word: "rätschen", meaning: "ausgiebig plaudern, tratschen oder klatschen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Nach der hölzernen „Rätsche“ (Knarre/Klapper), im Süddeutschen für lebhaftes Reden.", example: "„Die Nachbarinnen rätschen wieder am Gartenzaun.“" },
+        { id: "w078", word: "schlotzen", meaning: "genüsslich lutschen, saugen oder langsam trinken", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Sehr gebräuchlich im Schwäbischen (z. B. beim Bonbon oder einem Viertele Wein).", example: "„Im Sommer auf der Bank ein kühles Eis schlotzen – herrlich!“" },
+        { id: "w079", word: "stupfen", meaning: "leicht anstoßen, anstupsen oder neckend antippen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Schwäbisch-alemannisch für ein kurzes, sanftes Anstoßen.", example: "„Er stupfte mich unterm Tisch an, als der Pfarrer vorbeiging.“" },
+        { id: "w080", word: "vergelts Gott", meaning: "herzlicher Dank („möge Gott es dir lohnen“)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Ausruf", origin: "Traditionelle christlich geprägte Dankesformel im süddeutschen und alpinen Raum.", example: "„Vergelts Gott für die schnelle Hilfe beim Holzhacken!“" },
+        { id: "w081", word: "Gutsle", meaning: "kleine Weihnachtsplätzchen oder süßes Kleingebäck", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Typisch schwäbische Verkleinerungsform von „Gut“ (etwas Gutes).", example: "„Im Advent duftet das ganze Haus nach frischen Gutsle.“" },
+        { id: "w082", word: "Schafferin / schaffen", meaning: "fleißig arbeiten, etwas zustande bringen („schaffen“)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Im Süddeutschen das alltägliche Wort für „arbeiten“, tief in der Kultur verwurzelt.", example: "„Schaffe, schaffe, Häusle baue – so heißt es im Schwabenland.“" },
+        { id: "w083", word: "bressieren", meaning: "es sehr eilig haben, drängen oder pressieren", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Aus französisch „presser“ (drücken, drängen), im Süddeutschen eingebürgert.", example: "„Mir bressiert’s, der Zug fährt gleich ab!“" },
+        { id: "w084", word: "Lulatsch", meaning: "auffallend großer, oft etwas schlaksiger Mensch", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Seit dem 19./20. Jh. verbreitet (oft in „langer Lulatsch“), scherzhafte Bildung.", example: "„Aus dem kleinen Bub ist ein ganz schöner Lulatsch geworden.“" },
+        { id: "w085", word: "Krampf", meaning: "Quatsch, unnötiger Aufwand oder schlechte Arbeit (süddeutsch)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Im Bairisch-Schwäbischen neben der medizinischen Bedeutung auch für Unsinn/Misslungenes.", example: "„So ein Krampf, das hält ja keine zwei Tage!“" },
+        { id: "w086", word: "Muggeseggele", meaning: "winzig kleines Maß (wörtlich: das kleinste Maß der Schwaben)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Scherzhafter schwäbischer Ausdruck für „ein klitzekleines bisschen“.", example: "„Rück den Schrank noch ein Muggeseggele nach links.“" },
+
+        // ===== Mittel- & Norddeutsch (22 Wörter) =====
+        { id: "w087", word: "bräsig", meaning: "träge, behäbig, leicht begriffsstutzig oder selbstgefällig-langsam", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Niederdeutsch (bekannt durch Fritz Reuters Figur „Onkel Bräsig“ aus dem 19. Jh.).", example: "„Nach dem üppigen Mahl saß er ganz bräsig im Sessel.“" },
+        { id: "w088", word: "schusselig", meaning: "zerstreut, vergesslich und etwas ungeschickt", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Aus mitteldeutsch „Schussel“ (unordentlicher Mensch), zu „schießen“ (eilig umherfahren).", example: "„Vor lauter Aufregung war ich heute richtig schusselig.“" },
+        { id: "w089", word: "tüddelig", meaning: "leicht verwirrt, durcheinander oder vergesslich", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Norddeutsch zu „tüddeln“ (verwirren, verheddern, umständlich hantieren).", example: "„Die alte Dame wird manchmal etwas tüddelig mit den Namen.“" },
+        { id: "w090", word: "Dösbaddel", meaning: "schläfriger, begriffsstutziger oder verträumter Mensch", category: "Mittel- & Norddeutsch", type: "Person", origin: "Niederdeutsch aus „dösen“ (vor sich hin träumen) und „Baddel“ (ungeschickter Kerl).", example: "„Wach auf, du Dösbaddel, die Ampel ist grün!“" },
+        { id: "w091", word: "quasseln", meaning: "unaufhörlich, viel und oft belanglos reden", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Mittel- und norddeutsch, lautmalerische Bildung aus dem 19. Jh.", example: "„Die beiden haben die ganze Bahnfahrt über gequasselt.“" },
+        { id: "w092", word: "schnacken", meaning: "gemütlich reden, plaudern oder sich unterhalten", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Niederdeutsch „snacken“ (schwatzen, sprechen), ein Kernwort des Nordens.", example: "„Komm rein, wir schnacken eine Runde bei einer Tasse Tee.“" },
+        { id: "w093", word: "Klabautermann", meaning: "alter Seemannsgeist, der auf Schiffen poltert (auch Warnsignal)", category: "Mittel- & Norddeutsch", type: "Alltag", origin: "Niederdeutsch „klabastern“ (poltern, lärmen); bekanntes Motiv norddeutscher Sagen.", example: "„Wenn es im Rumpf knackt, ist der Klabautermann unterwegs.“" },
+        { id: "w094", word: "klönen", meaning: "in gemütlicher Runde plaudern und sich austauschen", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Plattdeutsch „klönen“ (gemütlich reden), besonders beliebt im Norden.", example: "„Am Sonntagabend sitzen wir gerne noch zum Klönen zusammen.“" },
+        { id: "w095", word: "knülle", meaning: "völlig erschöpft, hundemüde (auch: leicht angetrunken)", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Umgangssprache des Nordens und Ostens, verwandt mit „zerknüllt“.", example: "„Nach dem langen Umzug bin ich abends völlig knülle.“" },
+        { id: "w096", word: "luschig", meaning: "nachlässig, schlampig oder ohne rechten Elan", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Nord- und mitteldeutsch für eine oberflächliche Arbeitsweise.", example: "„Die Fugen sind ganz schön luschig verputzt.“" },
+        { id: "w097", word: "mucksch", meaning: "beleidigt, schmollend oder bockig", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Niederdeutsch „muksch“ (schmollend, still verärgert).", example: "„Weil er verloren hat, sitzt er jetzt mucksch in der Ecke.“" },
+        { id: "w098", word: "nölen", meaning: "langgezogen jammern, nörgeln oder unlustig herummäkeln", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Niederdeutsch/mitteldeutsch lautmalerisch für weinerliches Klagen.", example: "„Hör auf zu nölen, wir sind doch gleich da.“" },
+        { id: "w099", word: "plästern", meaning: "in Strömen regnen, heftig prasseln", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Nord- und westdeutsch, lautmalerisches Verb für starken Regen.", example: "„Kaum waren wir draußen, fing es an zu plästern.“" },
+        { id: "w100", word: "Schietwetter", meaning: "sehr schlechtes, nasskaltes und windiges Regenwetter", category: "Mittel- & Norddeutsch", type: "Alltag", origin: "Plattdeutsch „Schiet“ (Schmutz/Mist) + „Wetter“, norddeutscher Klassiker.", example: "„Bei so einem Schietwetter bleib ich lieber auf dem Sofa.“" },
+        { id: "w101", word: "schmökern", meaning: "gemütlich und vertieft in Büchern oder Zeitschriften lesen", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Von niederdeutsch „smöken“ (rauchen) – früher saßen Gelehrte mit Pfeife über alten Büchern.", example: "„Ich verbringe den Nachmittag damit, in alten Krimis zu schmökern.“" },
+        { id: "w102", word: "verkasematuckeln", meaning: "etwas umständlich erklären, aber auch: verzehren oder verarbeiten", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Scherzhafte Verballhornung des 19. Jh., vor allem im Rheinland und Norden beliebt.", example: "„Das musst du mir erst mal in Ruhe verkasematuckeln.“" },
+        { id: "w103", word: "wuppen", meaning: "eine schwierige Aufgabe tatkräftig meistern oder stemmen", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Nord- und mitteldeutsch für „schwungvoll hochheben/schaffen“.", example: "„Zusammen werden wir den Umzug schon wuppen!“" },
+        { id: "w104", word: "Quark (reden)", meaning: "Unsinn oder dummes Zeug (auch: eine Kleinigkeit)", category: "Mittel- & Norddeutsch", type: "Alltag", origin: "Mittel- und ostdeutsch übertragen von der weichen Speise auf gehaltloses Gerede.", example: "„Erzähl doch keinen Quark, das stimmt überhaupt nicht!“" },
+        { id: "w105", word: "pingelig", meaning: "übertrieben genau, kleinlich oder überempfindlich", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Mittel- und westdeutsch (aus „peinlich“ im Sinne von „sehr genau“).", example: "„Beim Falten der Servietten ist sie furchtbar pingelig.“" },
+        { id: "w106", word: "flunkern", meaning: "harmlos lügen, ein bisschen schwindeln oder übertreiben", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Niederdeutsch ursprünglich für „flackern, schimmern“; übertragen auf ausgeschmückte Geschichten.", example: "„Ein bisschen flunkern beim Anglerlatein gehört doch dazu.“" },
+        { id: "w107", word: "Pillepalle", meaning: "völlige Kleinigkeit, etwas ganz Einfaches oder Unwichtiges", category: "Mittel- & Norddeutsch", type: "Alltag", origin: "Umgangssprachliche Verdopplung aus dem mittel- und norddeutschen Raum.", example: "„Diese kleine Rechnung ist doch reine Pillepalle.“" },
+        { id: "w108", word: "schlappen / schlurfen", meaning: "gemächlich und geräuschvoll mit den Füßen über den Boden gehen", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Aus „Schlappen“ (lose Hausschuhe); im Alltag weit verbreitet.", example: "„Morgens schlappt er erst einmal barfuß zur Kaffeemaschine.“" }
+      ];
+
+      /* ============================================================
+         2. STATE & LOCALSTORAGE
+      ============================================================ */
+      const STORAGE_KEYS = {
+        theme: "vw_theme_v1",
+        sr: "vw_sr_progress_v1",
+        stats: "vw_stats_v1",
+        custom: "vw_custom_words_v1"
+      };
+
+      const BOX_INTERVALS_MS = {
+        1: 1000 * 60 * 10,           // 10 Minuten
+        2: 1000 * 60 * 60 * 24,      // 1 Tag
+        3: 1000 * 60 * 60 * 24 * 3,  // 3 Tage
+        4: 1000 * 60 * 60 * 24 * 7,  // 7 Tage
+        5: 1000 * 60 * 60 * 24 * 21  // 21 Tage
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // ignore storage quota errors
+        }
+      }
+
+      let customWords = loadJSON(STORAGE_KEYS.custom, []);
+      let srProgress = loadJSON(STORAGE_KEYS.sr, {}); // { [id]: { box: 0..5, nextDue: timestamp, learned: bool } }
+      let stats = loadJSON(STORAGE_KEYS.stats, { streak: 0, correct: 0, total: 0 });
+
+      let activeTab = "quiz";
+      let quizFilter = "Alle";
+      let fcFilter = "Alle";
+      let fcOnlyDue = true;
+      let glossaryFilter = "Alle";
+
+      let currentQuizWord = null;
+      let quizAnswered = false;
+
+      let currentFcWord = null;
+      let fcFlipped = false;
+
+      function getAllWords() {
+        return [...BASE_WORDS, ...customWords];
+      }
+
+      function getWordSR(id) {
+        if (!srProgress[id]) {
+          srProgress[id] = { box: 0, nextDue: 0, learned: false };
+        }
+        return srProgress[id];
+      }
+
+      function isLearned(id) {
+        const s = srProgress[id];
+        return Boolean(s && (s.learned || s.box >= 3));
+      }
+
+      function isDue(id) {
+        const s = getWordSR(id);
+        return s.nextDue <= Date.now();
+      }
+
+      function getFilteredWords(filter) {
+        const all = getAllWords();
+        if (filter === "Alle") return all;
+        return all.filter((w) => w.category === filter);
+      }
+
+      function getCategoryTagClass(cat) {
+        if (cat.startsWith("17.")) return "tag-epoche-17";
+        if (cat.startsWith("19.")) return "tag-epoche-19";
+        if (cat.startsWith("Frühes")) return "tag-epoche-20";
+        if (cat.startsWith("Süddeutsch")) return "tag-sued";
+        if (cat.startsWith("Mittel-")) return "tag-nord";
+        return "tag-eigen";
+      }
+
+      function renderTagsHTML(wordObj) {
+        const catClass = getCategoryTagClass(wordObj.category);
+        const typeTag = wordObj.type
+          ? `<span class="tag tag-type">${escapeHTML(wordObj.type)}</span>`
+          : "";
+        return `<span class="tag ${catClass}">${escapeHTML(wordObj.category)}</span>${typeTag}`;
+      }
+
+      function escapeHTML(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      /* ============================================================
+         3. THEME (LIGHT / DARK)
+      ============================================================ */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        saveJSON(STORAGE_KEYS.theme, theme);
+        if (theme === "dark") {
+          themeIcon.textContent = "☀️";
+          themeText.textContent = "Light Mode";
+        } else {
+          themeIcon.textContent = "🌙";
+          themeText.textContent = "Dark Mode";
+        }
+      }
+
+      const savedTheme = loadJSON(STORAGE_KEYS.theme, null);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* ============================================================
+         4. TAGESWORT & STATISTIKEN
+      ============================================================ */
+      function renderWOTD() {
+        const all = getAllWords();
+        if (!all.length) return;
+        const d = new Date();
+        const seed = d.getFullYear() * 1000 + (d.getMonth() + 1) * 40 + d.getDate();
+        const w = all[seed % all.length];
+        document.getElementById("wotdTags").innerHTML = renderTagsHTML(w);
+        document.getElementById("wotdWord").textContent = w.word;
+        document.getElementById("wotdMeaning").textContent = w.meaning;
+        document.getElementById("wotdOrigin").textContent = w.origin || "";
+      }
+
+      function renderStats() {
+        const all = getAllWords();
+        const learnedCount = all.filter((w) => isLearned(w.id)).length;
+        const pct = all.length ? Math.round((learnedCount / all.length) * 100) : 0;
+
+        document.getElementById("statStreak").textContent = stats.streak;
+        document.getElementById("statQuizCount").textContent = `${stats.total} Quiz`;
+        document.getElementById("statAccuracy").textContent =
+          stats.total > 0 ? `${Math.round((stats.correct / stats.total) * 100)} %` : "–";
+
+        document.getElementById("statLearnedPct").textContent = `${pct} %`;
+        document.getElementById("statLearnedCount").textContent = `${learnedCount} / ${all.length}`;
+        document.getElementById("statProgressFill").style.width = `${pct}%`;
+      }
+
+      /* ============================================================
+         5. FILTER-CHIPS HELFER
+      ============================================================ */
+      function buildFilterBar(containerId, activeValue, onSelect, includeCustom) {
+        const container = document.getElementById(containerId);
+        const cats = [...CATEGORIES];
+        if (includeCustom && customWords.some((w) => w.category === "Eigene Wörter")) {
+          cats.push("Eigene Wörter");
+        }
+        container.innerHTML = "";
+        cats.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `chip ${cat === activeValue ? "active" : ""}`;
+          btn.textContent = cat === "19. Jh. / Biedermeier / Kaiserzeit"
+            ? "19. Jh."
+            : cat === "Frühes 20. Jh. / Zwischenkriegszeit"
+              ? "Frühes 20. Jh."
+              : cat === "Süddeutsch / Alemannisch / Schwäbisch"
+                ? "Süddeutsch / Schwäb."
+                : cat;
+          btn.title = cat;
+          btn.addEventListener("click", () => onSelect(cat));
+          container.appendChild(btn);
+        });
+      }
+
+      /* ============================================================
+         6. TABS NAVIGATION
+      ============================================================ */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = {
+        quiz: document.getElementById("panel-quiz"),
+        flashcards: document.getElementById("panel-flashcards"),
+        glossary: document.getElementById("panel-glossary"),
+        custom: document.getElementById("panel-custom")
+      };
+
+      function switchTab(tab) {
+        activeTab = tab;
+        tabBtns.forEach((btn) => {
+          const isAct = btn.dataset.tab === tab;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-selected", String(isAct));
+        });
+        Object.keys(tabPanels).forEach((k) => {
+          tabPanels[k].classList.toggle("active", k === tab);
+        });
+        if (tab === "flashcards") {
+          renderFcFilters();
+          loadNextFlashcard();
+        } else if (tab === "glossary") {
+          renderGlossaryFilters();
+          renderGlossary();
+        } else if (tab === "custom") {
+          renderCustomWords();
+        } else if (tab === "quiz") {
+          renderQuizFilters();
+          if (!currentQuizWord) nextQuizQuestion();
+        }
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      /* ============================================================
+         7. TAB 1: QUIZ (MULTIPLE CHOICE)
+      ============================================================ */
+      function renderQuizFilters() {
+        buildFilterBar("quizFilters", quizFilter, (cat) => {
+          quizFilter = cat;
+          renderQuizFilters();
+          nextQuizQuestion();
+        }, true);
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function nextQuizQuestion() {
+        quizAnswered = false;
+        let pool = getFilteredWords(quizFilter);
+        if (!pool.length) pool = getAllWords();
+
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        if (pool.length > 1 && currentQuizWord && next.id === currentQuizWord.id) {
+          next = pool[(pool.indexOf(next) + 1) % pool.length];
+        }
+        currentQuizWord = next;
+
+        const all = getAllWords();
+        const distractors = shuffle(all.filter((w) => w.id !== next.id)).slice(0, 3);
+        const options = shuffle([next, ...distractors]);
+
+        document.getElementById("quizTags").innerHTML = renderTagsHTML(next);
+        document.getElementById("quizWord").textContent = next.word;
+        document.getElementById("quizEtym").classList.add("hidden");
+        document.getElementById("quizNextBtn").classList.add("hidden");
+        document.getElementById("quizFeedback").textContent = "";
+        document.getElementById("quizFeedback").className = "quiz-feedback-label";
+
+        const optsEl = document.getElementById("quizOptions");
+        optsEl.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option";
+          btn.dataset.id = opt.id;
+          btn.innerHTML = `<span class="quiz-opt-key">${letters[idx]}</span><span>${escapeHTML(opt.meaning)}</span>`;
+          btn.addEventListener("click", () => handleQuizAnswer(btn, opt.id === next.id));
+          optsEl.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(clickedBtn, isCorrect) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+
+        const buttons = document.querySelectorAll("#quizOptions .quiz-option");
+        buttons.forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.id === currentQuizWord.id) {
+            b.classList.add("correct");
+          }
+        });
+
+        const feedback = document.getElementById("quizFeedback");
+        stats.total += 1;
+
+        if (isCorrect) {
+          stats.correct += 1;
+          stats.streak += 1;
+          feedback.textContent = "Richtig! Sehr gut! ✓";
+          feedback.classList.add("ok");
+          const s = getWordSR(currentQuizWord.id);
+          if (s.box < 3) {
+            s.box = Math.max(s.box, 1);
+            s.learned = true;
+          }
+          saveJSON(STORAGE_KEYS.sr, srProgress);
+        } else {
+          clickedBtn.classList.add("wrong");
+          stats.streak = 0;
+          feedback.textContent = "Leider daneben – merk es dir!";
+          feedback.classList.add("no");
+        }
+
+        saveJSON(STORAGE_KEYS.stats, stats);
+        renderStats();
+
+        document.getElementById("quizEtymText").textContent = currentQuizWord.origin || "Keine Herkunftsangabe hinterlegt.";
+        document.getElementById("quizExampleText").textContent = currentQuizWord.example || "–";
+        document.getElementById("quizEtym").classList.remove("hidden");
+        document.getElementById("quizNextBtn").classList.remove("hidden");
+      }
+
+      document.getElementById("quizNextBtn").addEventListener("click", nextQuizQuestion);
+
+      /* ============================================================
+         8. TAB 2: KARTEIKARTEN (3D-FLIP + SPACED REPETITION)
+      ============================================================ */
+      const fcCard = document.getElementById("fcCard");
+      const fcContainer = document.getElementById("fcContainer");
+      const fcEmptyState = document.getElementById("fcEmptyState");
+      const fcFlipPrompt = document.getElementById("fcFlipPrompt");
+      const fcActions = document.getElementById("fcActions");
+      const fcModeToggle = document.getElementById("fcModeToggle");
+
+      function renderFcFilters() {
+        buildFilterBar("fcFilters", fcFilter, (cat) => {
+          fcFilter = cat;
+          renderFcFilters();
+          loadNextFlashcard();
+        }, true);
+      }
+
+      function setFlipped(state) {
+        fcFlipped = state;
+        fcCard.classList.toggle("is-flipped", state);
+        fcFlipPrompt.classList.toggle("hidden", state);
+        fcActions.classList.toggle("hidden", !state);
+      }
+
+      function loadNextFlashcard() {
+        const pool = getFilteredWords(fcFilter);
+        const duePool = pool.filter((w) => isDue(w.id));
+
+        fcModeToggle.textContent = fcOnlyDue ? "Modus: Nur fällige" : "Modus: Alle Karten";
+        document.getElementById("fcStatus").textContent =
+          `Fällig in Auswahl: ${duePool.length} von ${pool.length}`;
+
+        const activePool = fcOnlyDue ? duePool : pool;
+
+        if (!activePool.length) {
+          fcContainer.classList.add("hidden");
+          fcEmptyState.classList.remove("hidden");
+          currentFcWord = null;
+          return;
+        }
+
+        fcContainer.classList.remove("hidden");
+        fcEmptyState.classList.add("hidden");
+
+        // Sortiere nach Fälligkeit/Box für sinnvolles Spaced Repetition
+        const sorted = [...activePool].sort((a, b) => {
+          const sa = getWordSR(a.id);
+          const sb = getWordSR(b.id);
+          return sa.nextDue - sb.nextDue || sa.box - sb.box;
+        });
+
+        let candidate = sorted[0];
+        if (sorted.length > 1 && currentFcWord && candidate.id === currentFcWord.id) {
+          candidate = sorted[1];
+        }
+        currentFcWord = candidate;
+
+        const sr = getWordSR(candidate.id);
+        const boxLabel = sr.box === 0 ? "Box 0 · Neu" : `Box ${sr.box} / 5${sr.learned ? " · Gelernt" : ""}`;
+
+        document.getElementById("fcFrontTags").innerHTML = renderTagsHTML(candidate);
+        document.getElementById("fcWordFront").textContent = candidate.word;
+        document.getElementById("fcBoxFront").textContent = boxLabel;
+
+        document.getElementById("fcWordBack").textContent = candidate.word;
+        document.getElementById("fcBoxBack").textContent = boxLabel;
+        document.getElementById("fcMeaningBack").textContent = candidate.meaning;
+        document.getElementById("fcEtymBack").textContent = candidate.origin || "Keine Herkunftsangabe hinterlegt.";
+        document.getElementById("fcExampleBack").textContent = candidate.example || "–";
+
+        setFlipped(false);
+      }
+
+      function gradeFlashcard(grade) {
+        if (!currentFcWord) return;
+        const sr = getWordSR(currentFcWord.id);
+        const now = Date.now();
+
+        if (grade === "again") {
+          sr.box = 1;
+          sr.learned = false;
+          sr.nextDue = now + BOX_INTERVALS_MS[1];
+          showToast("Bald wiederholen (Box 1)");
+        } else if (grade === "hard") {
+          sr.box = Math.max(1, Math.min(3, sr.box === 0 ? 2 : sr.box));
+          sr.nextDue = now + BOX_INTERVALS_MS[sr.box];
+          showToast(`Später üben (Box ${sr.box})`);
+        } else if (grade === "good") {
+          sr.box = Math.min(5, sr.box + 1);
+          if (sr.box < 3) sr.box = 3;
+          sr.learned = true;
+          sr.nextDue = now + BOX_INTERVALS_MS[sr.box];
+          showToast(`Als gelernt gemerkt! (Box ${sr.box})`);
+        }
+
+        saveJSON(STORAGE_KEYS.sr, srProgress);
+        renderStats();
+        loadNextFlashcard();
+      }
+
+      fcCard.addEventListener("click", () => setFlipped(!fcFlipped));
+      document.getElementById("fcFlipBtn").addEventListener("click", () => setFlipped(true));
+
+      document.querySelectorAll("#fcActions .sr-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          gradeFlashcard(btn.dataset.grade);
+        });
+      });
+
+      fcModeToggle.addEventListener("click", () => {
+        fcOnlyDue = !fcOnlyDue;
+        loadNextFlashcard();
+      });
+
+      document.getElementById("fcPracticeAllBtn").addEventListener("click", () => {
+        fcOnlyDue = false;
+        loadNextFlashcard();
+      });
+
+      document.getElementById("fcResetBtn").addEventListener("click", () => {
+        if (window.confirm("Möchtest du deinen gesamten Karteikarten-Lernstand wirklich zurücksetzen?")) {
+          srProgress = {};
+          saveJSON(STORAGE_KEYS.sr, srProgress);
+          renderStats();
+          loadNextFlashcard();
+          showToast("Lernstand zurückgesetzt");
+        }
+      });
+
+      // Leertaste zum Umdrehen im Karteikarten-Tab
+      document.addEventListener("keydown", (e) => {
+        if (activeTab !== "flashcards" || !currentFcWord) return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          setFlipped(!fcFlipped);
+        }
+      });
+
+      /* ============================================================
+         9. TAB 3: GLOSSAR
+      ============================================================ */
+      const glossarySearch = document.getElementById("glossarySearch");
+      const glossaryStatusFilter = document.getElementById("glossaryStatusFilter");
+
+      function renderGlossaryFilters() {
+        buildFilterBar("glossaryFilters", glossaryFilter, (cat) => {
+          glossaryFilter = cat;
+          renderGlossaryFilters();
+          renderGlossary();
+        }, true);
+      }
+
+      function renderGlossary() {
+        const q = glossarySearch.value.trim().toLowerCase();
+        const status = glossaryStatusFilter.value;
+        let items = getFilteredWords(glossaryFilter);
+
+        if (status === "learned") {
+          items = items.filter((w) => isLearned(w.id));
+        } else if (status === "open") {
+          items = items.filter((w) => !isLearned(w.id));
+        }
+
+        if (q) {
+          items = items.filter((w) =>
+            w.word.toLowerCase().includes(q) ||
+            w.meaning.toLowerCase().includes(q) ||
+            (w.origin || "").toLowerCase().includes(q) ||
+            (w.example || "").toLowerCase().includes(q) ||
+            (w.category || "").toLowerCase().includes(q)
+          );
+        }
+
+        document.getElementById("glossaryMeta").textContent = `${items.length} Einträge gefunden`;
+        const listEl = document.getElementById("glossaryList");
+        listEl.innerHTML = "";
+
+        if (!items.length) {
+          listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-subtle);">Keine passenden Wörter gefunden.</div>`;
+          return;
+        }
+
+        items.forEach((w) => {
+          const learned = isLearned(w.id);
+          const item = document.createElement("article");
+          item.className = `glossary-item ${learned ? "is-learned" : ""}`;
+          item.innerHTML = `
+            <div class="glossary-item-top">
+              <div class="glossary-word">${escapeHTML(w.word)}</div>
+              <div class="tags-row">${renderTagsHTML(w)}</div>
+            </div>
+            <div class="glossary-meaning">${escapeHTML(w.meaning)}</div>
+            <div class="glossary-details">
+              <div><strong>Herkunft:</strong> ${escapeHTML(w.origin || "–")}</div>
+              ${w.example ? `<div><strong>Beispiel:</strong> <em>${escapeHTML(w.example)}</em></div>` : ""}
+            </div>
+            <div class="glossary-actions">
+              <button type="button" class="btn btn-sm ${learned ? "btn-secondary" : "btn-primary"}" data-toggle-learned="${escapeHTML(w.id)}">
+                ${learned ? "✓ Gelernt (zurücksetzen)" : "Als gelernt markieren"}
+              </button>
+            </div>
+          `;
+          item.querySelector("[data-toggle-learned]").addEventListener("click", () => {
+            const sr = getWordSR(w.id);
+            if (isLearned(w.id)) {
+              sr.box = 0;
+              sr.learned = false;
+              sr.nextDue = 0;
+              showToast(`„${w.word}“ zurückgesetzt`);
+            } else {
+              sr.box = 3;
+              sr.learned = true;
+              sr.nextDue = Date.now() + BOX_INTERVALS_MS[3];
+              showToast(`„${w.word}“ als gelernt markiert`);
+            }
+            saveJSON(STORAGE_KEYS.sr, srProgress);
+            renderStats();
+            renderGlossary();
+          });
+          listEl.appendChild(item);
+        });
+      }
+
+      glossarySearch.addEventListener("input", renderGlossary);
+      glossaryStatusFilter.addEventListener("change", renderGlossary);
+
+      /* ============================================================
+         10. TAB 4: EIGENE WÖRTER
+      ============================================================ */
+      const customForm = document.getElementById("customWordForm");
+
+      customForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const word = document.getElementById("cwWord").value.trim();
+        const meaning = document.getElementById("cwMeaning").value.trim();
+        const category = document.getElementById("cwCategory").value;
+        const type = document.getElementById("cwType").value.trim() || "Alltag";
+        const origin = document.getElementById("cwOrigin").value.trim();
+        const example = document.getElementById("cwExample").value.trim();
+
+        if (!word || !meaning) return;
+
+        const newWord = {
+          id: "c_" + Date.now(),
+          word,
+          meaning,
+          category,
+          type,
+          origin: origin || "Eigenes Wort",
+          example
+        };
+
+        customWords.unshift(newWord);
+        saveJSON(STORAGE_KEYS.custom, customWords);
+        customForm.reset();
+        document.getElementById("cwType").value = "Alltag";
+
+        renderStats();
+        renderCustomWords();
+        showToast(`„${word}“ gespeichert!`);
+      });
+
+      function renderCustomWords() {
+        const listEl = document.getElementById("customWordsList");
+        listEl.innerHTML = "";
+
+        if (!customWords.length) {
+          listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-subtle);">Du hast noch keine eigenen Wörter hinzugefügt.</div>`;
+          return;
+        }
+
+        customWords.forEach((w) => {
+          const item = document.createElement("article");
+          item.className = "glossary-item";
+          item.innerHTML = `
+            <div class="glossary-item-top">
+              <div class="glossary-word">${escapeHTML(w.word)}</div>
+              <div class="tags-row">${renderTagsHTML(w)}</div>
+            </div>
+            <div class="glossary-meaning">${escapeHTML(w.meaning)}</div>
+            <div class="glossary-details">
+              <div><strong>Herkunft:</strong> ${escapeHTML(w.origin || "–")}</div>
+              ${w.example ? `<div><strong>Beispiel:</strong> <em>${escapeHTML(w.example)}</em></div>` : ""}
+            </div>
+            <div class="glossary-actions">
+              <button type="button" class="btn btn-danger btn-sm" data-delete-id="${escapeHTML(w.id)}">Löschen</button>
+            </div>
+          `;
+          item.querySelector("[data-delete-id]").addEventListener("click", () => {
+            customWords = customWords.filter((cw) => cw.id !== w.id);
+            delete srProgress[w.id];
+            saveJSON(STORAGE_KEYS.custom, customWords);
+            saveJSON(STORAGE_KEYS.sr, srProgress);
+            renderStats();
+            renderCustomWords();
+            showToast(`„${w.word}“ gelöscht`);
+          });
+          listEl.appendChild(item);
+        });
+      }
+
+      /* ============================================================
+         11. INITIALISIERUNG
+      ============================================================ */
+      renderWOTD();
+      renderStats();
+      renderQuizFilters();
+      nextQuizQuestion();
+    })();
+  </script>
+</body>
+</html>
