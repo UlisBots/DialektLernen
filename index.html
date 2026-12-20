@@ -415,6 +415,7 @@
     .tag-sued      { background: #dcfce7; color: #166534; }
     .tag-nord      { background: #e0f2fe; color: #075985; }
     .tag-eigen     { background: var(--accent-soft); color: var(--accent-text); }
+    .tag-region    { background: var(--indigo-soft); color: var(--indigo-text); font-weight: 700; }
     .tag-type      { background: var(--surface-alt); color: var(--text-subtle); border: 1px solid var(--border); font-weight: 600; }
 
     [data-theme="dark"] .tag-epoche-17 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
@@ -458,6 +459,42 @@
     }
 
     [data-theme="dark"] .chip.active {
+      color: #0b1120;
+    }
+
+    .sub-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: -8px 0 16px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      align-items: center;
+    }
+
+    .sub-filter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      margin-right: 4px;
+    }
+
+    .chip-sub {
+      padding: 4px 10px;
+      font-size: 0.76rem;
+    }
+
+    .chip-sub.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .chip-sub.active {
       color: #0b1120;
     }
 
@@ -991,7 +1028,7 @@
     <header class="top-bar">
       <div class="brand">
         <h1>Vergessene Worte &amp; Dialekte</h1>
-        <p id="wordCountSubtitle">168 kuratierte Begriffe vom 17. Jh. bis zur regionalen Mundart</p>
+        <p id="wordCountSubtitle">Wortschatz wird geladen …</p>
       </div>
       <button type="button" id="themeToggle" class="theme-toggle" aria-label="Farbschema umschalten">
         <span id="themeIcon">🌙</span>
@@ -1044,6 +1081,7 @@
     ============================================================ -->
     <main id="panel-quiz" class="tab-panel active" role="tabpanel">
       <div id="quizFilters" class="filter-bar" aria-label="Kategorie für das Quiz wählen"></div>
+      <div id="quizSubFilters" class="sub-filter-bar hidden" aria-label="Region im Südwesten wählen"></div>
 
       <div class="card">
         <div id="quizTags" class="tags-row"></div>
@@ -1069,6 +1107,7 @@
     ============================================================ -->
     <section id="panel-flashcards" class="tab-panel" role="tabpanel">
       <div id="fcFilters" class="filter-bar" aria-label="Kategorie für Karteikarten wählen"></div>
+      <div id="fcSubFilters" class="sub-filter-bar hidden" aria-label="Region im Südwesten wählen"></div>
 
       <div class="fc-toolbar">
         <div id="fcStatus" class="fc-status">Fällig: 0 Karten</div>
@@ -1144,6 +1183,7 @@
       </div>
 
       <div id="glossaryFilters" class="filter-bar" aria-label="Kategorie für Glossar wählen"></div>
+      <div id="glossarySubFilters" class="sub-filter-bar hidden" aria-label="Region im Südwesten wählen"></div>
       <div id="glossaryMeta" class="glossary-meta">0 Einträge</div>
       <div id="glossaryList" class="glossary-list"></div>
     </section>
@@ -1206,208 +1246,27 @@
       "use strict";
 
       /* ============================================================
-         1. DATENBANK: 168 KURATIERTE WÖRTER
-         Schwerpunkte:
-         - 17./18. Jh. (22)
-         - 19. Jh. / Biedermeier / Kaiserzeit (21)
-         - Frühes 20. Jh. / Zwischenkriegszeit (21)
-         - Süddeutsch / Alemannisch / Schwäbisch (82)
-         - Mittel- & Norddeutsch (22)
+         1. DATENBANK (ausgelagert in ./words.json)
       ============================================================ */
+      const SOUTHWEST_CATEGORY = "Süddeutsch / Alemannisch / Schwäbisch";
       const CATEGORIES = [
         "Alle",
         "17./18. Jh.",
         "19. Jh. / Biedermeier / Kaiserzeit",
         "Frühes 20. Jh. / Zwischenkriegszeit",
-        "Süddeutsch / Alemannisch / Schwäbisch",
+        SOUTHWEST_CATEGORY,
         "Mittel- & Norddeutsch"
       ];
-
-      const BASE_WORDS = [
-        // ===== 17./18. Jh. (22 Wörter) =====
-        { id: "w001", word: "oh jemine", meaning: "Ausruf des Erschreckens, Erstaunens oder Bedauerns", category: "17./18. Jh.", type: "Ausruf", origin: "Euphemismus des 17./18. Jh., abgeleitet aus dem lateinischen „Jesu Domine“ (Herr Jesus).", example: "„Oh jemine, jetzt habe ich den Schlüssel auf dem Tisch liegen lassen!“" },
-        { id: "w002", word: "potzblitz", meaning: "Ausruf der Überraschung, Verwunderung oder leichten Empörung", category: "17./18. Jh.", type: "Ausruf", origin: "Verhüllende Nebenform von „Gottes Blitz“, seit dem 17. Jh. als scherzhafter Fluch belegt.", example: "„Potzblitz, der alte Kirchturm ist ja frisch gestrichen!“" },
-        { id: "w003", word: "sapperlot", meaning: "Ausruf des Staunens, Ärgers oder der Bewunderung", category: "17./18. Jh.", type: "Ausruf", origin: "Entstellt aus französisch „sacré nom“ / „sacré bleu“, im Deutschen seit dem 18. Jh. gebräuchlich.", example: "„Sapperlot, das war aber ein gewagter Sprung!“" },
-        { id: "w004", word: "Mummenschanz", meaning: "Maskentreiben, Verkleidungsspiel oder theatralisches Getue", category: "17./18. Jh.", type: "Alltag", origin: "Seit dem 16./17. Jh. für maskierte Umzüge und Glücksspiele im Fasching; von „mummen“ (verkleiden).", example: "„Hör auf mit diesem Mummenschanz und sag mir die Wahrheit.“" },
-        { id: "w005", word: "sich befleißigen", meaning: "sich eifrig bemühen, Fleiß und Sorgfalt aufwenden", category: "17./18. Jh.", type: "Verb", origin: "Gehobene Wendung der Barock- und Aufklärungszeit, abgeleitet von „Fleiß“.", example: "„Er befleißigte sich einer ausgesuchten Höflichkeit.“" },
-        { id: "w006", word: "jmd. über den Löffel barbieren", meaning: "jemanden dreist übervorteilen, betrügen oder übers Ohr hauen", category: "17./18. Jh.", type: "Redewendung", origin: "Alte Redensart: Bader schoben zahnlosen Kunden beim Rasieren einen Löffel in die Backe, um straffe Haut zu bekommen.", example: "„Lass dich beim Pferdekauf bloß nicht über den Löffel barbieren!“" },
-        { id: "w007", word: "ach du grüne Neune", meaning: "Ausruf des Schreckens, Staunens oder der Bestürzung", category: "17./18. Jh.", type: "Ausruf", origin: "Vermutlich aus der Berliner Spielersprache oder vom Gasthof „Zur grünen Neune“ aus dem 18. Jh.", example: "„Ach du grüne Neune, es fängt schon wieder an zu schütten!“" },
-        { id: "w008", word: "blümerant", meaning: "unwohl, schwindelig, leicht übel oder flau im Magen", category: "17./18. Jh.", type: "Adjektiv", origin: "Aus französisch „bleu mourant“ (sterbendes Blau), im 18. Jh. ins Deutsche entlehnt.", example: "„Mir wird ganz blümerant, wenn ich von hier oben hinunterblicke.“" },
-        { id: "w009", word: "Kinkerlitzchen", meaning: "wertloser Tand, unnützer Zierrat oder nichtige Kleinigkeiten", category: "17./18. Jh.", type: "Alltag", origin: "Seit dem 18. Jh. belegt, vermutlich zu französisch „quincaillerie“ (Kurzwaren, Metallkram).", example: "„Verschwende dein Geld nicht für solche Kinkerlitzchen.“" },
-        { id: "w010", word: "Fisimatenten", meaning: "Ausflüchte, Faxen, Umstände oder dumme Streiche", category: "17./18. Jh.", type: "Alltag", origin: "Seit dem 16./17. Jh. belegt; volksetymologisch oft mit „visitez ma tente“ erklärt, wohl eher zu lat. „visum“.", example: "„Mach keine Fisimatenten und komm endlich zum Essen.“" },
-        { id: "w011", word: "Schabernack", meaning: "harmloser, oft neckischer Streich oder mutwillige Neckerei", category: "17./18. Jh.", type: "Alltag", origin: "Mittelhochdeutsch für eine raue Pelzmütze; ab dem 17. Jh. im Sinne von „Possen reißen“ genutzt.", example: "„Die Kinder haben wieder allerhand Schabernack im Sinn.“" },
-        { id: "w012", word: "Plunder", meaning: "wertloses Zeug, altes Gerümpel oder unnötiger Kram", category: "17./18. Jh.", type: "Alltag", origin: "Ursprünglich für Lumpen, Kleider und Hausrat; im 17. Jh. abwertend für alten Kram.", example: "„Auf dem Dachboden liegt nur noch alter Plunder.“" },
-        { id: "w013", word: "Haderlump", meaning: "heruntergekommener Mensch, Lump oder unzuverlässiger Kerl", category: "17./18. Jh.", type: "Person", origin: "Zusammengesetzt aus „Hader“ (Lumpen) und „Lump“; ursprünglich Bezeichnung für den Lumpensammler.", example: "„Diesem Haderlump würde ich keinen Groschen anvertrauen.“" },
-        { id: "w014", word: "Maulaffe", meaning: "jemand, der mit offenem Mund gafft und untätig herumsteht", category: "17./18. Jh.", type: "Person", origin: "Bekannt aus der Wendung „Maulaffen feilhalten“; bezog sich auf hölzerne Kienspanhalter in Kopfform.", example: "„Steh nicht herum und halte Maulaffen feil – pack lieber mit an!“" },
-        { id: "w015", word: "Hasenfuß", meaning: "ängstlicher Mensch, Feigling", category: "17./18. Jh.", type: "Person", origin: "Bildlicher Vergleich mit dem schreckhaften, schnell fliehenden Hasen; seit dem 17. Jh. belegt.", example: "„Sei doch kein solcher Hasenfuß und schau nach!“" },
-        { id: "w016", word: "Windbeutel", meaning: "leichtfertiger, unzuverlässiger Mensch oder Aufschneider", category: "17./18. Jh.", type: "Person", origin: "Ursprünglich aus der Bäckerei (luftiges Brandteiggebäck); übertragen auf Menschen ohne Substanz.", example: "„Der feine Herr entpuppte sich als rechter Windbeutel.“" },
-        { id: "w017", word: "Griesgram", meaning: "mürrischer, stets unzufriedener Mensch", category: "17./18. Jh.", type: "Person", origin: "Althochdeutsch „grisgramon“ (mit den Zähnen knirschen); seit dem 18. Jh. für missmutige Personen.", example: "„Seit dem Regen sitzt er wie ein alter Griesgram am Fenster.“" },
-        { id: "w018", word: "Augenweide", meaning: "etwas außerordentlich Schönes, an dem man sich nicht sattsehen kann", category: "17./18. Jh.", type: "Substantiv", origin: "Poetische Bildung des 17./18. Jh.: eine „Weide“ (Nahrung, Genuss) für die Augen.", example: "„Der blühende Schlossgarten war eine wahre Augenweide.“" },
-        { id: "w019", word: "Lappalie", meaning: "geringfügige, unbedeutende Kleinigkeit oder Nebensache", category: "17./18. Jh.", type: "Alltag", origin: "Abgeleitet von „Lappe/Lappen“ im Sinne von etwas Wertlosem, mit lateinisierender Endung.", example: "„Über solch eine Lappalie müssen wir doch nicht streiten.“" },
-        { id: "w020", word: "Halunke", meaning: "durchtriebener Schurke, Gauner oder Spitzbube", category: "17./18. Jh.", type: "Person", origin: "Aus tschechisch „holomek“ (nackter/armer Kerl, Knecht), im 17. Jh. ins Deutsche übernommen.", example: "„Der Halunke hat sich klammheimlich aus dem Staub gemacht.“" },
-        { id: "w021", word: "Papperlapapp", meaning: "Ausruf der Ablehnung: „Unsinn!“, „Gerede!“, „Quatsch!“", category: "17./18. Jh.", type: "Ausruf", origin: "Lautmalerisch aus „plappern“ gebildet, um leeres Geschwätz abzutun.", example: "„Papperlapapp, davon will ich nichts mehr hören!“" },
-        { id: "w022", word: "jemanden ins Bockshorn jagen", meaning: "jemanden einschüchtern, in die Enge treiben oder verängstigen", category: "17./18. Jh.", type: "Redewendung", origin: "Seit dem 16./17. Jh. belegt; genaue Herkunft umstritten, wohl Bild für die Ausweglosigkeit in einem engen Horn.", example: "„Von so einem lauten Poltern lass ich mich nicht ins Bockshorn jagen.“" },
-
-        // ===== 19. Jh. / Biedermeier / Kaiserzeit (21 Wörter) =====
-        { id: "w023", word: "Backfisch", meaning: "junges Mädchen im Teenageralter (zwischen Kind und junger Frau)", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "In der Biedermeier- und Kaiserzeit sehr populär; wohl scherzhaft für einen Fisch, der noch zu klein zum Kochen ist.", example: "„Als junger Backfisch besuchte sie erstmals einen Ball.“" },
-        { id: "w024", word: "Gamaschenknopf", meaning: "ängstlicher, pingeliger oder pedantischer Mensch", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Scherzhafte Bezeichnung des 19. Jh., abgeleitet von den kleinen Knöpfen an den Schuhgamaschen.", example: "„Nimm es nicht so genau, sei kein solcher Gamaschenknopf!“" },
-        { id: "w025", word: "Duckmäuser", meaning: "schüchterner, unterwürfiger oder hinterhältig-heimlicher Mensch", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Aus „ducken“ und „mausen“ (heimlich schleichen); im 19. Jh. oft im bürgerlichen Alltag verwendet.", example: "„In der Versammlung saß er still wie ein Duckmäuser.“" },
-        { id: "w026", word: "Pfennigfuchser", meaning: "extrem sparsamer, kleinlicher oder geiziger Mensch", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Im 19. Jh. gebildetes Wort für jemanden, der selbst um jeden einzelnen Pfennig feilscht.", example: "„Der Kaufmann war ein richtiger Pfennigfuchser.“" },
-        { id: "w027", word: "katzbuckeln", meaning: "unterwürfig schmeicheln, sich dienernd verbeugen", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Verb", origin: "Bildlicher Vergleich mit einer Katze, die einen Buckel macht, um gestreichelt zu werden.", example: "„Vor dem Direktor begann er sofort zu katzbuckeln.“" },
-        { id: "w028", word: "Sommerfrische", meaning: "erholsamer Sommerurlaub auf dem Land oder in den Bergen", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Typischer Begriff des 19. Jh., als wohlhabende Städter die heiße Stadt im Sommer verließen.", example: "„Die Familie reist im Juli zur Sommerfrische an den Tegernsee.“" },
-        { id: "w029", word: "Weltschmerz", meaning: "tiefe Melancholie über die Unvollkommenheit der Welt", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Substantiv", origin: "Geprägt von Jean Paul im frühen 19. Jh.; wurde als deutsches Lehnwort international bekannt.", example: "„Der junge Dichter gab sich ganz seinem Weltschmerz hin.“" },
-        { id: "w030", word: "Hagestolz", meaning: "eingefleischter, unverheirateter Junggeselle", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Ursprünglich für den Besitzer eines kleinen Nebenguts („Hag“), der keine Familie gründen konnte.", example: "„Onkel Theodor blieb zeitlebens ein vergnügter Hagestolz.“" },
-        { id: "w031", word: "Stiesel", meaning: "unbeholfener, langweiliger oder ungeschliffener Kerl", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Im 19. Jh. im nord- und mitteldeutschen Raum verbreitet; Herkunft wohl lautmalerisch.", example: "„So ein Stiesel – hat er doch nicht einmal guten Tag gesagt!“" },
-        { id: "w032", word: "Blaustrumpf", meaning: "früher oft abwertende Bezeichnung für eine gebildete, belesene Frau", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Übersetzung von englisch „bluestocking“ aus Londoner Literatursalons des 18./19. Jh.", example: "„Im Salon nannte man sie bewundernd oder spöttisch einen Blaustrumpf.“" },
-        { id: "w033", word: "Steckenpferd", meaning: "Lieblingsbeschäftigung, Hobby oder wiederkehrendes Lieblingsthema", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Aus dem Kinderspielzeug (Pferdekopf auf einem Stock) übertragen auf persönliche Leidenschaften.", example: "„Das Sammeln alter Landkarten ist sein liebstes Steckenpferd.“" },
-        { id: "w034", word: "Federlesen", meaning: "übertriebene Umstände oder übervorsichtige Rücksichtnahme", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Redewendung", origin: "Aus der Redewendung „nicht viel Federlesens machen“ (nicht lange Federn vom Gewand ablesen).", example: "„Sie machte kein langes Federlesen und krempelte die Ärmel hoch.“" },
-        { id: "w035", word: "Flausen", meaning: "törichte Einfälle, unrealistische Ideen oder leere Ausreden", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Regional für kleine Wollflocken („Flusen“); übertragen auf luftige, unbrauchbare Gedanken.", example: "„Schlag dir diese Flausen lieber ganz schnell aus dem Kopf!“" },
-        { id: "w036", word: "Mätzchen", meaning: "albernes Getue, unnötige Faxen oder Ziererei", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Verkleinerungsform von „Matz“ (Koseform für Matthäus), früher auch für einen zahmen Vogel.", example: "„Jetzt mach keine Mätzchen und unterschreib endlich.“" },
-        { id: "w037", word: "Tamtam", meaning: "großer Rummel, übertriebenes Aufheben oder laute Reklame", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Nach dem asiatischen Flachgong „Tam-tam“, im 19. Jh. über das Französische verbreitet.", example: "„Wegen des kleinen Jubiläums wurde ein gewaltiges Tamtam gemacht.“" },
-        { id: "w038", word: "Klimbim", meaning: "nutzloses Zeug, auffälliger Schmuck oder lärmender Trubel", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Lautmalerische Bildung des späten 19. Jh. für klirrende, klimpernde Dinge.", example: "„Den ganzen Klimbim auf der Kommode habe ich verschenkt.“" },
-        { id: "w039", word: "Brimborium", meaning: "übertriebener Aufwand, umständliches Zeremoniell oder Getue", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Aus französisch „brimborion“ (Kleinigkeit, Gebetsgemurmel), im 19. Jh. sehr geläufig.", example: "„Lass das ganze Brimborium weg, wir feiern im kleinen Kreis.“" },
-        { id: "w040", word: "Hallodri", meaning: "leichtsinniger, vergnügungssüchtiger Mensch oder Tunichtgut", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Aus dem Bairisch-Österreichischen des 19. Jh., wohl scherzhaft zu griechisch „allotrios“ (fremdartig).", example: "„Der junge Hallodri tanzt die ganze Nacht auf der Kirchweih.“" },
-        { id: "w041", word: "Müßiggang", meaning: "untätiges Herumsitzen, Leben ohne Arbeit oder Pflichten", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Substantiv", origin: "Aus „Muße“; im bürgerlichen 19. Jh. stark moralisch bewertet („Müßiggang ist aller Laster Anfang“).", example: "„Nach einer Woche Müßiggang sehnte er sich nach der Werkstatt.“" },
-        { id: "w042", word: "Backwerk", meaning: "allerlei Gebäck, Kuchen, Torten oder feine Backwaren", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Alltag", origin: "Traditionelle Sammelbezeichnung für Erzeugnisse der Backstube, im 19. Jh. häufig in Kochbüchern.", example: "„Zur Kaffeetafel wurde duftendes Backwerk aufgetragen.“" },
-        { id: "w043", word: "Grünschnabel", meaning: "junger, unerfahrener und oft vorlauter Mensch", category: "19. Jh. / Biedermeier / Kaiserzeit", type: "Person", origin: "Nach jungen Vögeln mit noch weichen, gelblich-grünen Schnabelrändern.", example: "„Der Grünschnabel will uns alten Hasen die Welt erklären!“" },
-
-        // ===== Frühes 20. Jh. / Zwischenkriegszeit (21 Wörter) =====
-        { id: "w044", word: "knorke", meaning: "großartig, ausgezeichnet, fabelhaft", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Berliner Modewort der 1920er Jahre; genaue Herkunft ungeklärt, wohl aus dem Wortfeld „Knork/Knorren“.", example: "„Dein neuer Hut sieht wirklich knorke aus!“" },
-        { id: "w045", word: "Muckefuck", meaning: "Ersatzkaffee (meist aus Malz oder Zichorie) oder dünner Kaffee", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Volksetymologisch aus frz. „mocca faux“ (falscher Mokka), wahrscheinlicher aus rheinisch „Muckefuck“ (braune Brühe).", example: "„In den mageren Jahren gab es morgens nur Muckefuck.“" },
-        { id: "w046", word: "dufte", meaning: "super, sympathisch, prima oder angenehm", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Aus dem Rotwelschen („tow“ = gut), im frühen 20. Jh. über Berlin verbreitet.", example: "„Das ist echt ein dufte Kerl, auf den kannst du dich verlassen.“" },
-        { id: "w047", word: "kess", meaning: "frech, selbstbewusst, pfiffig und lebhaft", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Ursprünglich aus dem Jiddischen („chess“ = klug), in den 1920er Jahren im Berliner Alltag populär.", example: "„Sie warf ihm einen kessen Blick über den Rand ihrer Brille zu.“" },
-        { id: "w048", word: "schnieke", meaning: "schick, elegant, tadellos gekleidet oder modern", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Nord- und mitteldeutsch für „schön/glatt“, besonders in den 1920er/30er Jahren beliebt.", example: "„Für den Tanzabend hat er sich richtig schnieke gemacht.“" },
-        { id: "w049", word: "Flappe", meaning: "verdrießliches Gesicht, Schmollmund (eine Flappe ziehen)", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Umgangssprache des frühen 20. Jh., verwandt mit „Flunsch“ und „Klappe“.", example: "„Zieh keine solche Flappe, wir gehen ja bald heim.“" },
-        { id: "w050", word: "Kokolores", meaning: "Unsinn, Quatsch, albernes Gerede oder überflüssiges Getue", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Im frühen 20. Jh. populär geworden; möglicherweise Verballhornung einer lateinischen Formel.", example: "„Glaub nicht jeden Kokolores, der im Wirtshaus erzählt wird.“" },
-        { id: "w051", word: "Klamauk", meaning: "lärmender Unfug, grobe Komik oder lautes Durcheinander", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "In der Zwischenkriegszeit im Theater- und Alltagsjargon beliebt; lautmalerische Herkunft.", example: "„Auf dem Rummel herrschte ein herrlicher Klamauk.“" },
-        { id: "w052", word: "Stuss", meaning: "unsinniges Gerede, törichte Behauptung oder Quatsch", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Aus dem Westjiddischen („schtuss“ = Narrheit, Torheit), über die Großstadtsprache verbreitet.", example: "„Was der da wieder für einen Stuss verzapft!“" },
-        { id: "w053", word: "Mumpitz", meaning: "Unsinn, Schwindel oder dummes Zeug", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Im späten 19. und frühen 20. Jh. aufgekommen; wohl verwandt mit „Mumme“ (Schreckgestalt).", example: "„Das Ganze ist doch völliger Mumpitz!“" },
-        { id: "w054", word: "Larifari", meaning: "wertloses Gerede, Belanglosigkeiten oder Schlendrian", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Scherzhaft nach den alten Solmisationssilben „la-re-fa-re“ gebildet.", example: "„Ich habe keine Zeit für solches Larifari.“" },
-        { id: "w055", word: "Kuddelmuddel", meaning: "völliges Durcheinander, heillose Verwirrung", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Niederdeutsch „kuddeln“ (wuscheln, mischen) in spielerischer Verdopplung.", example: "„In seiner Schreibtischschublade herrschte ein totales Kuddelmuddel.“" },
-        { id: "w056", word: "Hokuspokus", meaning: "Zauberei, Taschenspielertrick oder verwirrendes Täuschungsmanöver", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Pseudolateinische Zauberformel, seit dem 17. Jh. bekannt und in der Neuzeit alltagssprachlich genutzt.", example: "„Das ist kein Hokuspokus, sondern schlichtes Handwerk.“" },
-        { id: "w057", word: "Remmidemmi", meaning: "wildes, ausgelassenes Treiben, lautes Fest oder Trubel", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Umgangssprache des frühen 20. Jh., wohl lautmalerische Bildung nach „rempeln“.", example: "„Als die Kapelle aufspielte, war sofort Remmidemmi im Saal.“" },
-        { id: "w058", word: "Tohuwabohu", meaning: "chaotisches Durcheinander, völlige Unordnung", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Aus dem Hebräischen („tohu wa-bohu“ = wüst und leer in der Schöpfungsgeschichte).", example: "„Nach dem Umzug sah das Wohnzimmer wie ein Tohuwabohu aus.“" },
-        { id: "w059", word: "Sperenzchen", meaning: "Ausflüchte, Widerstand, Umstände oder Zickereien", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Regional und im frühen 20. Jh. verbreitet, wohl zu lateinisch „sperare“ (hoffen) oder „sperren“.", example: "„Das Fahrrad macht schon wieder Sperenzchen beim Schalten.“" },
-        { id: "w060", word: "zappenduster", meaning: "stockdunkel, völlig finster (auch: aussichtslos)", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adjektiv", origin: "Wohl nach der Zapfenstreich-Stunde, wenn alle Lichter gelöscht wurden; seit ca. 1900 belegt.", example: "„Im Hausflur war es um Mitternacht zappenduster.“" },
-        { id: "w061", word: "Kumpel", meaning: "guter Kamerad, enger Freund (ursprünglich Bergmann)", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Person", origin: "Aus der Bergmannssprache des Ruhrgebiets, über „Kumpan“ zu „Geselle/Gefährte“.", example: "„Auf seine alten Kumpel kann er immer zählen.“" },
-        { id: "w062", word: "Flause im Kopf / Fatzke", meaning: "eingebildeter, eitler Geck oder Wichtigtuer (Fatzke)", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Person", origin: "Berliner Ausdruck des frühen 20. Jh., wohl zu „Fatz“ (Possenreißer).", example: "„Dieser geschniegelte Fatzke nimmt sich selbst viel zu wichtig.“" },
-        { id: "w063", word: "Schwof", meaning: "lockeres Tanzvergnügen, einfacher Tanzabend", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Alltag", origin: "Studenten- und Umgangssprache des 19./20. Jh. zu „schwofen“ (tanzen, schwingen).", example: "„Am Samstag gehen wir zum Schwof ins Gemeindehaus.“" },
-        { id: "w064", word: "Ruckzuck", meaning: "sehr schnell, im Handumdrehen, sofort", category: "Frühes 20. Jh. / Zwischenkriegszeit", type: "Adverb", origin: "Lautmalerisch aus „Ruck“ und „Zuck“ als Tempo-Ausdruck.", example: "„Mit ein paar Helfern war der Tisch ruckzuck abgeräumt.“" },
-
-        // ===== Süddeutsch / Alemannisch / Schwäbisch (22 Wörter) =====
-        { id: "w065", word: "Freckling", meaning: "frecher, vorwitziger kleiner Kerl oder übermütiges Kind (auch Kosewort)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Regionale/alte Form, verwandt mit „Frechling“; im oberdeutschen/alemannischen Raum teils augenzwinkernd gebraucht.", example: "„Du kleiner Freckling hast schon wieder die Äpfel stibitzt!“" },
-        { id: "w066", word: "hudeln", meaning: "hastig und unsorgfältig arbeiten, überstürzt handeln", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Altes oberdeutsches Wort (urspr. „in Lumpen kleiden“ / „durchschütteln“), heute noch im Schwäbischen sehr lebendig.", example: "„Wer hudelt, der macht doppelte Arbeit.“" },
-        { id: "w067", word: "bappig", meaning: "klebrig, pappig oder unangenehm feucht-schwer", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Von „Bapp“ (Brei, Kleister); im süd- und westdeutschen Raum verbreitet.", example: "„Nach dem Honigbrot hat der Kleine ganz bappige Finger.“" },
-        { id: "w068", word: "bruddeln", meaning: "leise vor sich hin schimpfen, nörgeln oder murren", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Lautmalerisches schwäbisch-alemannisches Wort (verwandt mit „brodeln“).", example: "„Opa bruddelt wieder über das schlechte Wetter.“" },
-        { id: "w069", word: "gspusi", meaning: "heimliche Liebelei, Flirt oder romantische Beziehung", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Bairisch-österreichisch und süddeutsch, aus italienisch „sposo/sposa“ (Bräutigam/Braut).", example: "„Die beiden haben doch heimlich ein Gspusi miteinander.“" },
-        { id: "w070", word: "Gschäftlhuber", meaning: "wichtigtuerischer Mensch, der sich überall einmischt und geschäftig tut", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Zusammengesetzt aus „Gschäftl“ (kleines Geschäft) und dem häufigen Familiennamen „Huber“.", example: "„Der Gschäftlhuber will schon wieder jedem sagen, wie es geht.“" },
-        { id: "w071", word: "Schlawiner", meaning: "durchtriebener, aber meist liebenswerter Spitzbube oder Schelm", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Ursprünglich aus „Slowene“ im süddeutschen/österreichischen Raum; heute scherzhaft gemeint.", example: "„Ach, du bist mir vielleicht ein Schlawiner!“" },
-        { id: "w072", word: "Grantler", meaning: "chronisch mürrischer, nörgelnder Mensch", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Bairisch-österreichisch zu „grantig“ (übelgelaunt, verdrießlich).", example: "„Hinter seiner rauen Schale ist der alte Grantler ganz herzlich.“" },
-        { id: "w073", word: "Bazi", meaning: "Schlitzohr, Schelm oder gewitzter Tunichtgut", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Bairisch-schwäbischer Ausdruck, wohl abgeleitet von „bazen“ (herumstreifen) oder „Batzen“.", example: "„Den Bazi erkennst du schon an seinem spitzbübischen Grinsen.“" },
-        { id: "w074", word: "dappig", meaning: "ungeschickt, tollpatschig oder etwas unbeholfen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Süddeutsch zu „tappen“ (unsicher greifen oder gehen).", example: "„Stell dich nicht so dappig an mit dem Werkzeug!“" },
-        { id: "w075", word: "gschamig", meaning: "schüchtern, verlegen oder sehr bescheiden", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Oberdeutsch zu „Scham“ (sich schämend, zurückhaltend).", example: "„Vor den vielen Gästen war der Bub erst ganz gschamig.“" },
-        { id: "w076", word: "pfriemeln", meaning: "etwas Kleines mühsam und geduldig zurechtfummeln", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Nach dem „Pfriem“ (spitzes Werkzeug zum Stechen kleiner Löcher).", example: "„Ich muss den Faden noch durch das enge Nadelöhr pfriemeln.“" },
-        { id: "w077", word: "rätschen", meaning: "ausgiebig plaudern, tratschen oder klatschen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Nach der hölzernen „Rätsche“ (Knarre/Klapper), im Süddeutschen für lebhaftes Reden.", example: "„Die Nachbarinnen rätschen wieder am Gartenzaun.“" },
-        { id: "w078", word: "schlotzen", meaning: "genüsslich lutschen, saugen oder langsam trinken", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Sehr gebräuchlich im Schwäbischen (z. B. beim Bonbon oder einem Viertele Wein).", example: "„Im Sommer auf der Bank ein kühles Eis schlotzen – herrlich!“" },
-        { id: "w079", word: "stupfen", meaning: "leicht anstoßen, anstupsen oder neckend antippen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Schwäbisch-alemannisch für ein kurzes, sanftes Anstoßen.", example: "„Er stupfte mich unterm Tisch an, als der Pfarrer vorbeiging.“" },
-        { id: "w080", word: "vergelts Gott", meaning: "herzlicher Dank („möge Gott es dir lohnen“)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Ausruf", origin: "Traditionelle christlich geprägte Dankesformel im süddeutschen und alpinen Raum.", example: "„Vergelts Gott für die schnelle Hilfe beim Holzhacken!“" },
-        { id: "w081", word: "Gutsle", meaning: "kleine Weihnachtsplätzchen oder süßes Kleingebäck", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Typisch schwäbische Verkleinerungsform von „Gut“ (etwas Gutes).", example: "„Im Advent duftet das ganze Haus nach frischen Gutsle.“" },
-        { id: "w082", word: "Schafferin / schaffen", meaning: "fleißig arbeiten, etwas zustande bringen („schaffen“)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Im Süddeutschen das alltägliche Wort für „arbeiten“, tief in der Kultur verwurzelt.", example: "„Schaffe, schaffe, Häusle baue – so heißt es im Schwabenland.“" },
-        { id: "w083", word: "bressieren", meaning: "es sehr eilig haben, drängen oder pressieren", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Aus französisch „presser“ (drücken, drängen), im Süddeutschen eingebürgert.", example: "„Mir bressiert’s, der Zug fährt gleich ab!“" },
-        { id: "w084", word: "Lulatsch", meaning: "auffallend großer, oft etwas schlaksiger Mensch", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Seit dem 19./20. Jh. verbreitet (oft in „langer Lulatsch“), scherzhafte Bildung.", example: "„Aus dem kleinen Bub ist ein ganz schöner Lulatsch geworden.“" },
-        { id: "w085", word: "Krampf", meaning: "Quatsch, unnötiger Aufwand oder schlechte Arbeit (süddeutsch)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Im Bairisch-Schwäbischen neben der medizinischen Bedeutung auch für Unsinn/Misslungenes.", example: "„So ein Krampf, das hält ja keine zwei Tage!“" },
-        { id: "w086", word: "Muggeseggele", meaning: "winzig kleines Maß (wörtlich: das kleinste Maß der Schwaben)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Scherzhafter schwäbischer Ausdruck für „ein klitzekleines bisschen“.", example: "„Rück den Schrank noch ein Muggeseggele nach links.“" },
-
-        // ===== Mittel- & Norddeutsch (22 Wörter) =====
-        { id: "w087", word: "bräsig", meaning: "träge, behäbig, leicht begriffsstutzig oder selbstgefällig-langsam", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Niederdeutsch (bekannt durch Fritz Reuters Figur „Onkel Bräsig“ aus dem 19. Jh.).", example: "„Nach dem üppigen Mahl saß er ganz bräsig im Sessel.“" },
-        { id: "w088", word: "schusselig", meaning: "zerstreut, vergesslich und etwas ungeschickt", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Aus mitteldeutsch „Schussel“ (unordentlicher Mensch), zu „schießen“ (eilig umherfahren).", example: "„Vor lauter Aufregung war ich heute richtig schusselig.“" },
-        { id: "w089", word: "tüddelig", meaning: "leicht verwirrt, durcheinander oder vergesslich", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Norddeutsch zu „tüddeln“ (verwirren, verheddern, umständlich hantieren).", example: "„Die alte Dame wird manchmal etwas tüddelig mit den Namen.“" },
-        { id: "w090", word: "Dösbaddel", meaning: "schläfriger, begriffsstutziger oder verträumter Mensch", category: "Mittel- & Norddeutsch", type: "Person", origin: "Niederdeutsch aus „dösen“ (vor sich hin träumen) und „Baddel“ (ungeschickter Kerl).", example: "„Wach auf, du Dösbaddel, die Ampel ist grün!“" },
-        { id: "w091", word: "quasseln", meaning: "unaufhörlich, viel und oft belanglos reden", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Mittel- und norddeutsch, lautmalerische Bildung aus dem 19. Jh.", example: "„Die beiden haben die ganze Bahnfahrt über gequasselt.“" },
-        { id: "w092", word: "schnacken", meaning: "gemütlich reden, plaudern oder sich unterhalten", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Niederdeutsch „snacken“ (schwatzen, sprechen), ein Kernwort des Nordens.", example: "„Komm rein, wir schnacken eine Runde bei einer Tasse Tee.“" },
-        { id: "w093", word: "Klabautermann", meaning: "alter Seemannsgeist, der auf Schiffen poltert (auch Warnsignal)", category: "Mittel- & Norddeutsch", type: "Alltag", origin: "Niederdeutsch „klabastern“ (poltern, lärmen); bekanntes Motiv norddeutscher Sagen.", example: "„Wenn es im Rumpf knackt, ist der Klabautermann unterwegs.“" },
-        { id: "w094", word: "klönen", meaning: "in gemütlicher Runde plaudern und sich austauschen", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Plattdeutsch „klönen“ (gemütlich reden), besonders beliebt im Norden.", example: "„Am Sonntagabend sitzen wir gerne noch zum Klönen zusammen.“" },
-        { id: "w095", word: "knülle", meaning: "völlig erschöpft, hundemüde (auch: leicht angetrunken)", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Umgangssprache des Nordens und Ostens, verwandt mit „zerknüllt“.", example: "„Nach dem langen Umzug bin ich abends völlig knülle.“" },
-        { id: "w096", word: "luschig", meaning: "nachlässig, schlampig oder ohne rechten Elan", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Nord- und mitteldeutsch für eine oberflächliche Arbeitsweise.", example: "„Die Fugen sind ganz schön luschig verputzt.“" },
-        { id: "w097", word: "mucksch", meaning: "beleidigt, schmollend oder bockig", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Niederdeutsch „muksch“ (schmollend, still verärgert).", example: "„Weil er verloren hat, sitzt er jetzt mucksch in der Ecke.“" },
-        { id: "w098", word: "nölen", meaning: "langgezogen jammern, nörgeln oder unlustig herummäkeln", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Niederdeutsch/mitteldeutsch lautmalerisch für weinerliches Klagen.", example: "„Hör auf zu nölen, wir sind doch gleich da.“" },
-        { id: "w099", word: "plästern", meaning: "in Strömen regnen, heftig prasseln", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Nord- und westdeutsch, lautmalerisches Verb für starken Regen.", example: "„Kaum waren wir draußen, fing es an zu plästern.“" },
-        { id: "w100", word: "Schietwetter", meaning: "sehr schlechtes, nasskaltes und windiges Regenwetter", category: "Mittel- & Norddeutsch", type: "Alltag", origin: "Plattdeutsch „Schiet“ (Schmutz/Mist) + „Wetter“, norddeutscher Klassiker.", example: "„Bei so einem Schietwetter bleib ich lieber auf dem Sofa.“" },
-        { id: "w101", word: "schmökern", meaning: "gemütlich und vertieft in Büchern oder Zeitschriften lesen", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Von niederdeutsch „smöken“ (rauchen) – früher saßen Gelehrte mit Pfeife über alten Büchern.", example: "„Ich verbringe den Nachmittag damit, in alten Krimis zu schmökern.“" },
-        { id: "w102", word: "verkasematuckeln", meaning: "etwas umständlich erklären, aber auch: verzehren oder verarbeiten", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Scherzhafte Verballhornung des 19. Jh., vor allem im Rheinland und Norden beliebt.", example: "„Das musst du mir erst mal in Ruhe verkasematuckeln.“" },
-        { id: "w103", word: "wuppen", meaning: "eine schwierige Aufgabe tatkräftig meistern oder stemmen", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Nord- und mitteldeutsch für „schwungvoll hochheben/schaffen“.", example: "„Zusammen werden wir den Umzug schon wuppen!“" },
-        { id: "w104", word: "Quark (reden)", meaning: "Unsinn oder dummes Zeug (auch: eine Kleinigkeit)", category: "Mittel- & Norddeutsch", type: "Alltag", origin: "Mittel- und ostdeutsch übertragen von der weichen Speise auf gehaltloses Gerede.", example: "„Erzähl doch keinen Quark, das stimmt überhaupt nicht!“" },
-        { id: "w105", word: "pingelig", meaning: "übertrieben genau, kleinlich oder überempfindlich", category: "Mittel- & Norddeutsch", type: "Adjektiv", origin: "Mittel- und westdeutsch (aus „peinlich“ im Sinne von „sehr genau“).", example: "„Beim Falten der Servietten ist sie furchtbar pingelig.“" },
-        { id: "w106", word: "flunkern", meaning: "harmlos lügen, ein bisschen schwindeln oder übertreiben", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Niederdeutsch ursprünglich für „flackern, schimmern“; übertragen auf ausgeschmückte Geschichten.", example: "„Ein bisschen flunkern beim Anglerlatein gehört doch dazu.“" },
-        { id: "w107", word: "Pillepalle", meaning: "völlige Kleinigkeit, etwas ganz Einfaches oder Unwichtiges", category: "Mittel- & Norddeutsch", type: "Alltag", origin: "Umgangssprachliche Verdopplung aus dem mittel- und norddeutschen Raum.", example: "„Diese kleine Rechnung ist doch reine Pillepalle.“" },
-        { id: "w108", word: "schlappen / schlurfen", meaning: "gemächlich und geräuschvoll mit den Füßen über den Boden gehen", category: "Mittel- & Norddeutsch", type: "Verb", origin: "Aus „Schlappen“ (lose Hausschuhe); im Alltag weit verbreitet.", example: "„Morgens schlappt er erst einmal barfuß zur Kaffeemaschine.“" },
-
-        // ===== Erweiterung: Schwäbisch (20 Wörter: w109–w128) =====
-        { id: "w109", word: "Breschdling", meaning: "Erdbeere (meist die rote Gartenerdbeere)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – abgeleitet von „Brustling“/„Prestling“, traditionelle Bezeichnung für die Erdbeere im Schwabenland.", example: "„Im Juni holen wir auf dem Markt frische Breschdling mit Rahm.“" },
-        { id: "w110", word: "Grombiera", meaning: "Kartoffeln (wörtlich „Grundbirnen“)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – Zusammensetzung aus „Grund“ und „Birne“ (Erdapfel), in ganz Württemberg geläufig.", example: "„Zum Sonntagsschnitzel gibt es hausgemachten Grombierasalat.“" },
-        { id: "w111", word: "Guck", meaning: "Papiertüte oder Einkaufstüte", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – altes oberdeutsches Wort für einen Beutel oder eine Spitztüte (verwandt mit „Gucke“).", example: "„Nimm beim Bäcker noch eine Guck für die Brezeln mit.“" },
-        { id: "w112", word: "Kehrwoche", meaning: "wöchentlich wechselnde Pflicht, Treppenhaus, Kellerflur und Gehweg zu reinigen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – seit Jahrhunderten gewachsene Hausordnungskultur in Württemberg, erstmals im 15. Jh. belegt.", example: "„Diese Woche haben wir Kehrwoche – vergiss die Treppe nicht!“" },
-        { id: "w113", word: "Bettel", meaning: "billiger Kram, wertloses Zeug oder lästige Kleinigkeit", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – abgeleitet von „Bettel“ (armseliger Besitz), oft abwertend für mindere Ware.", example: "„Schmeiß den alten Bettel doch endlich in den Müll.“" },
-        { id: "w114", word: "Grasdaggl", meaning: "einfältiger, etwas begriffsstutziger Mensch (meist scherzhaft)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Schwäbisch – populäres schwäbisches Neck- und Schimpfwort (wohl zusammengesetzt aus „Gras“ und „Dackel“).", example: "„Ach, du Grasdaggl, das hättest du dir doch denken können!“" },
-        { id: "w115", word: "Seckel", meaning: "Dummkopf, grober Kerl oder Tropf (oft auch augenzwinkernd)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Schwäbisch – ursprünglich „Säckel“ (Geldbeutel), im Dialekt als derbe, teils liebevolle Bezeichnung verbreitet.", example: "„Sei kein so ein Seckel und hilf mir kurz beim Tragen!“" },
-        { id: "w116", word: "lupfen", meaning: "etwas kurz anheben, hochheben oder lüften", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Schwäbisch – altes oberdeutsches Verb (verwandt mit „Luft“), bis heute im Südwesten völlig alltäglich.", example: "„Kannst du mal kurz die Kiste lupfen, damit ich drunter fegen kann?“" },
-        { id: "w117", word: "gell", meaning: "bestätigende Rückfrage am Satzende („nicht wahr?“, „stimmt’s?“)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Ausruf", origin: "Schwäbisch – verkürzt aus dem Konjunktiv „gelte“ (es möge gelten), im gesamten Südwesten allgegenwärtig.", example: "„Heute ist ein herrliches Wetter, gell?“" },
-        { id: "w118", word: "Schätzle", meaning: "liebevolle Anrede für Partnerin, Partner oder ein sehr liebes Kind", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Schwäbisch – Verkleinerungsform von „Schatz“ mit dem typischen schwäbischen Suffix „-le“.", example: "„Komm her, mein Schätzle, der Kaffee ist schon fertig.“" },
-        { id: "w119", word: "Bubele", meaning: "kleiner Junge oder liebes Kind (Koseform)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Schwäbisch – Diminutiv zu oberdeutsch „Bub“ (Junge), herzlich im Familienalltag gebraucht.", example: "„Unser Bubele läuft jetzt schon ganz stolz ohne Hilfe.“" },
-        { id: "w120", word: "Glomp", meaning: "Gerümpel, kaputtes Zeug oder wertlose Ware", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – verwandt mit „Klumpen“ und „Lump“; abwertend für unbrauchbare Dinge.", example: "„Auf dem Dachboden steht nur noch altes Glomp herum.“" },
-        { id: "w121", word: "Hafen", meaning: "Kochtopf, Schüssel oder bauchiges Gefäß", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – altes oberdeutsches Wort (daraus auch „Hafner“ für Töpfer), unabhängig von der Bedeutung „Schiffshafen“.", example: "„Stell den großen Hafen mit der Suppe schon mal auf den Herd.“" },
-        { id: "w122", word: "Mädle", meaning: "Mädchen oder junge Frau", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Schwäbisch – Verkleinerungsform von „Magd“/„Maid“ mit typischer „-le“-Endung.", example: "„Das Mädle von nebenan spielt wunderbar Geige.“" },
-        { id: "w123", word: "Ranzen", meaning: "dicker Bauch (umgangssprachlich) oder auch Schulranzen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – ursprünglich „Reisesack, Beutel“; scherzhaft auf einen gut gefüllten Bauch übertragen.", example: "„Nach den drei Maultaschen spannt mir ganz schön der Ranzen.“" },
-        { id: "w124", word: "stier", meaning: "pleite, blank oder ohne Geld (auch: starr, finster)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Schwäbisch – in der Mundart neben „starr“ oft als Redensart „stier sein“ für leere Kasse verwendet.", example: "„Vor dem Zahltag bin ich diesmal leider völlig stier.“" },
-        { id: "w125", word: "Vesper", meaning: "kräftige Zwischenmahlzeit, meist kalt mit Brot, Wurst und Käse", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – aus lateinisch „vespera“ (Abend), bezeichnet im Südwesten sowohl die Brotzeit als auch das Abendessen.", example: "„Nach der Wanderung freuen wir uns auf ein ordentliches Vesper.“" },
-        { id: "w126", word: "Häfele", meaning: "kleiner Topf, kleine Tasse oder Schüsselchen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – Verkleinerungsform von „Hafen“ (Topf), bekannt aus dem Spruch „Jedes Häfele findt sei Deckele“.", example: "„Trink erst noch ein Häfele warmen Tee gegen den Husten.“" },
-        { id: "w127", word: "Gosche", meaning: "Mund oder vorlaute, lockere Klappe", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Schwäbisch – oberdeutsches Wort aus dem 17. Jh., oft derb oder augenzwinkernd für ein großes Mundwerk.", example: "„Halt jetzt mal kurz die Gosche und hör zu!“" },
-        { id: "w128", word: "latschig", meaning: "schlaff, energielos oder auch weich und labbrig", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Schwäbisch – abgeleitet von „latschen“ (schwerfällig gehen), beschreibt fehlende Spannung oder Festigkeit.", example: "„Der Salat ist heute leider ganz latschig geworden.“" },
-
-        // ===== Erweiterung: Badisch (20 Wörter: w129–w148) =====
-        { id: "w129", word: "Bibbele", meaning: "Küken (auch Kosewort für ein kleines Kind oder einen lieben Menschen)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – lautmalerisch nach dem Piepen der Küken; in Baden auch ein vertrautes Wort im Alltag.", example: "„Im Hof rennen schon die ersten gelben Bibbele hinter der Henne her.“" },
-        { id: "w130", word: "Schluri", meaning: "unordentlicher, leichtsinniger oder unzuverlässiger Mensch", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Badisch – verwandt mit „schlurfen“/„schludern“, im Südwesten und im Elsass verbreitet.", example: "„Der Schluri hat schon wieder seine Werkzeugkiste stehen lassen.“" },
-        { id: "w131", word: "Lappi", meaning: "einfältiger, gutmütiger oder etwas unbeholfener Mensch", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Badisch – oberdeutsches Neckwort, ursprünglich für einen kraftlosen oder trägen Kerl.", example: "„Lass dir von dem Lappi bloß nichts aufschwatzen.“" },
-        { id: "w132", word: "Schugger", meaning: "Polizist oder Polizei (nordbadisch / kurpfälzisch)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Badisch – aus dem Rotwelschen/Jiddischen („schokern“ = beobachten/aufpassen), im Raum Mannheim–Karlsruhe bekannt.", example: "„Fahr langsam, vorne an der Ecke stehen die Schugger!“" },
-        { id: "w133", word: "Alla", meaning: "vielseitiger Ausruf für „also gut“, „auf geht’s“ oder „tschüss“", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Ausruf", origin: "Badisch – aus französisch „allez!“ (los, vorwärts), markanter Klassiker in Baden und der Kurpfalz.", example: "„Alla, dann machen wir uns mal auf den Heimweg!“" },
-        { id: "w134", word: "Bussle", meaning: "Kuss oder kleines Küsschen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – regionale Verkleinerungsform zu „Bussi“/„Buss“ (oberdeutsches Wort für Kuss).", example: "„Gib der Oma zum Abschied noch schnell ein Bussle.“" },
-        { id: "w135", word: "kratteln", meaning: "mühsam klettern, sich hochziehen oder unbeholfen kraxeln", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Badisch – südwestdeutsches Verb für langsames oder kraftaufwendiges Klettern.", example: "„Die Kinder kratteln am liebsten bis ganz oben in den Apfelbaum.“" },
-        { id: "w136", word: "brägeln", meaning: "scharf anbraten oder krachend brutzeln (besonders Bratkartoffeln)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Badisch – abgeleitet von „braten“, im gesamten badischen Raum für knusprige Pfannengerichte.", example: "„Sonntags brägelt mein Vater immer eine Pfanne voller Kartoffeln.“" },
-        { id: "w137", word: "Schorle", meaning: "Mischung aus Wein oder Fruchtsaft mit Mineralwasser", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – im 19. Jh. im Südwesten entstanden (wohl von „Schurlemurle“), fester Bestandteil der Weinkultur.", example: "„Auf dem Weinfest bestellen wir erst mal eine kalte Weißweinschorle.“" },
-        { id: "w138", word: "Weck", meaning: "Brötchen (klassisches Weißgebäck)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – altes Wort für keilförmiges Gebäck („Weck“), Standardbegriff in Baden und angrenzenden Regionen.", example: "„Ich hole schnell vier frische Weck für das Frühstück.“" },
-        { id: "w139", word: "Schippel", meaning: "kleiner Haufen, Büschel oder kleine Menge von etwas", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – zu „Schopf“/„schippen“ (zusammenhäufen), anschauliches Alltagswort für kleine Portionen.", example: "„Auf dem Tisch lag noch ein Schippel Nüsse von gestern.“" },
-        { id: "w140", word: "strunzen", meaning: "angeben, prahlen oder großspurig auftreten", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Badisch – im Südwesten und Rheinland verbreitet für übertriebenes Selbstlob.", example: "„Er strunzt die ganze Zeit mit seinem neuen Fahrrad.“" },
-        { id: "w141", word: "Wuzz", meaning: "kleines Schwein oder schmutziger, kleckernder Mensch (oft scherzhaft)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Person", origin: "Badisch – lautmalerisches Lockwort für Schweine („wutz“), im Familienalltag liebevoll fürs dreckige Kind.", example: "„Nach dem Spielen im Matsch siehst du aus wie eine kleine Wuzz!“" },
-        { id: "w142", word: "Gockel", meaning: "Hahn (im übertragenen Sinn auch ein eitler, stolzierender Mann)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – lautmalerisch nach dem Krähen; im Südwesten fest im Wortschatz verankert.", example: "„Schon um fünf Uhr morgens hat der Gockel im Nachbargarten gekräht.“" },
-        { id: "w143", word: "Siedfleisch", meaning: "mageres Rindfleisch, das langsam in Brühe gegart wird", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – typisches Traditionsgericht der badischen Küche, oft mit Meerrettichsoße serviert.", example: "„Zu Weihnachten gibt es bei uns ganz klassisch Siedfleisch mit Meerrettich.“" },
-        { id: "w144", word: "gautschen", meaning: "schaukeln, wippen oder sanft hin- und herbewegen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Badisch – oberdeutsch-alemannisches Verb (auch als alter Buchdruckerbrauch für die Taufe bekannt).", example: "„Die Kinder gautschen den ganzen Nachmittag auf der Gartenschaukel.“" },
-        { id: "w145", word: "Zores", meaning: "Ärger, Streit, Durcheinander oder großer Aufruhr", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – aus dem Jiddischen („tsures“ = Sorgen, Nöte), in Nordbaden und der Kurpfalz sehr geläufig.", example: "„Lass uns heute Abend bloß keinen Zores anfangen.“" },
-        { id: "w146", word: "bammeln", meaning: "baumeln, locker herunterhängen oder schwingen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Badisch – regionale Nebenform zu „baumeln“, im Südwesten besonders in der gesprochenen Sprache.", example: "„Die Kinder ließen ihre Füße vom Steg ins Wasser bammeln.“" },
-        { id: "w147", word: "Blunze", meaning: "Blutwurst (scherzhaft auch für eine etwas unbeholfene Person)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Badisch – oberdeutsches Wort für die dunkle Kochwurst, regional auch im Elsass und in Schwaben bekannt.", example: "„Zur Schlachtplatte gehört eine ordentliche Scheibe Blunze dazu.“" },
-        { id: "w148", word: "knitz", meaning: "gefeimt, schlau, gewitzt oder spitzbübisch", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Badisch – altes oberdeutsches Adjektiv für pfiffige, leicht durchtriebene Klugheit.", example: "„Das ist ein ganz knitzes Kerlchen, dem entgeht nichts.“" },
-
-        // ===== Erweiterung: Alemannisch (20 Wörter: w149–w168) =====
-        { id: "w149", word: "Anke", meaning: "Butter (traditionelles Wort im Alemannischen)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – althochdeutsch „ancho“ (Salbe, Butter), noch heute in Südbaden, am Bodensee und in der Schweiz gebräuchlich.", example: "„Streich dir noch ein wenig frische Anke auf den warmen Zopf.“" },
-        { id: "w150", word: "Chriesi", meaning: "Kirsche (süß oder sauer)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – aus lateinisch „cerasia“, im Markgräflerland, Hochrhein und in der Schweiz typisch.", example: "„Im Sommer pflücken wir die süßen Chriesi direkt vom Baum.“" },
-        { id: "w151", word: "Bölle", meaning: "Zwiebel (sowohl Speise- als auch Blumenzwiebel)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – verwandt mit „Bolle“ (runder Knollen), verbreitet in Südbaden und der Schweiz.", example: "„Für die Zwiebelwähe schneiden wir zuerst einen großen Korb Bölle.“" },
-        { id: "w152", word: "Zvieri", meaning: "kleiner Nachmittagsimbiss gegen vier Uhr", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – gebildet aus „zu vier (Uhr)“, festes Ritual im südbadischen und schweizerischen Alltag.", example: "„Um vier Uhr treffen sich alle Kinder zum Zvieri mit Apfel und Brot.“" },
-        { id: "w153", word: "Znüni", meaning: "kleine Vormittagsbrotzeit gegen neun Uhr", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – gebildet aus „zu neun (Uhr)“, das Gegenstück zum nachmittäglichen Zvieri.", example: "„In der Schulpause packen die Kinder ihr Znüni aus.“" },
-        { id: "w154", word: "Gschwellti", meaning: "Pellkartoffeln (in der Schale gekochte Kartoffeln)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – von „schwellen“ (aufquellen beim Kochen), beliebter Klassiker in Südbaden und der Schweiz.", example: "„Zum Raclette servieren wir heute nur Gschwellti und Essiggurken.“" },
-        { id: "w155", word: "Rösti", meaning: "knusprig gebratener Kartoffelfladen aus geriebenen Kartoffeln", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – zu „rösten“, ursprünglich ein Bauernfrühstück im alemannisch-schweizerischen Raum.", example: "„Die goldbraune Rösti duftet in der ganzen Küche.“" },
-        { id: "w156", word: "gluschtig", meaning: "appetitlich, verlockend oder Lust auf etwas machend", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Alemannisch – von „Gelüst“/„Lust“, beschreibt sowohl leckere Speisen als auch plötzlichen Heißhunger.", example: "„Der warme Zwetschgenkuchen sieht aber richtig gluschtig aus!“" },
-        { id: "w157", word: "heikel", meaning: "wählerisch, empfindlich oder besonders anspruchsvoll (oft beim Essen)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Alemannisch – im Südwesten und im Alpenraum sehr gebräuchlich für pingeliges Essverhalten oder delikate Aufgaben.", example: "„Bei Suppen ist der Kleine leider ziemlich heikel.“" },
-        { id: "w158", word: "luege", meaning: "schauen, gucken oder nach etwas sehen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Alemannisch – altes germanisches Verb (verwandt mit englisch „to look“), Kernwort des Alemannischen.", example: "„Ich geh mal kurz luege, ob die Post schon da ist.“" },
-        { id: "w159", word: "ade", meaning: "Abschiedsgruß („auf Wiedersehen“, „lebe wohl“)", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Ausruf", origin: "Alemannisch – aus französisch „adieu“ (mit Gott), im Schwarzwald, Schwaben und der Schweiz sehr verbreitet.", example: "„Ade miteinander, wir sehen uns nächsten Sonntag wieder!“" },
-        { id: "w160", word: "brieggen", meaning: "weinen, schluchzen oder laut jammern", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Verb", origin: "Alemannisch – lautmalerisches Dialektverb im badisch-alemannischen Raum und in der Schweiz.", example: "„Wegen dem kleinen Kratzer musst du doch nicht gleich brieggen.“" },
-        { id: "w161", word: "chli", meaning: "klein, wenig oder ein bisschen", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Alemannisch – abgeschwächte Dialektform von „klein“, häufig auch als Füllwort („e chli“) verwendet.", example: "„Warte noch e chli, ich ziehe nur schnell die Jacke an.“" },
-        { id: "w162", word: "Gschmeiß", meaning: "lästige Kleinigkeiten, Insekten oder nerviges Zeug", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – ursprünglich „ausgeworfenes Zeug“ (zu „schmeißen“), heute oft scherzhaft für Mücken oder Kram.", example: "„Abends am Weiher hat man wieder das ganze Gschmeiß um den Kopf.“" },
-        { id: "w163", word: "Tätscher", meaning: "kleiner Fladen, Kartoffelpuffer oder auch ein sanfter Klaps", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – von „tatschen“/„tätschen“ (flachklopfen), anschaulich für platt gedrückte Küchlein.", example: "„Zum Abendessen gibt es heute knusprige Kartoffeltätscher mit Apfelmus.“" },
-        { id: "w164", word: "verrupft", meaning: "zerzaust, abgenutzt oder mitgenommen aussehend", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Alemannisch – zu „rupfen“ (ausreißen, zerren), beschreibt sowohl Haare als auch abgetragene Kleidung.", example: "„Nach dem langen Sturm sah der alte Hut ganz verrupft aus.“" },
-        { id: "w165", word: "schüch", meaning: "scheu, schüchtern oder zurückhaltend", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Alemannisch – Dialektform von „scheu“ mit erhaltenem altem Auslaut, im ganzen Südwesten verständlich.", example: "„Unser Kater ist gegenüber Fremden am Anfang ziemlich schüch.“" },
-        { id: "w166", word: "Hüsli", meaning: "kleines Haus oder (umgangssprachlich) die Toilette", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – Verkleinerungsform von „Haus“ mit alemannischer „-li“-Endung und altem „ü“-Laut.", example: "„Im Garten steht ein gemütliches hölzernes Hüsli für die Geräte.“" },
-        { id: "w167", word: "Bitzgi", meaning: "Kerngehäuse eines Apfels oder einer Birne", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Alltag", origin: "Alemannisch – verwandt mit „Batzen“/„Beiß-Rest“, im Raum Bodensee, Südbaden und Schweiz bekannt.", example: "„Wirf das Bitzgi vom Apfel bitte auf den Kompost.“" },
-        { id: "w168", word: "pflotschnass", meaning: "völlig durchnässt, klitschnass bis auf die Haut", category: "Süddeutsch / Alemannisch / Schwäbisch", type: "Adjektiv", origin: "Alemannisch – lautmalerische Verstärkung zu „pflotschen“ (im Wasser platschen/matschen).", example: "„Ohne Regenschirm bin ich nach dem Heimweg pflotschnass angekommen.“" }
+      const REGION_FILTERS = [
+        "Alle Regionen",
+        "Schwäbisch",
+        "Badisch",
+        "Alemannisch",
+        "Schweizerisch",
+        "Sonstiges Süddeutsch"
       ];
+
+      let BASE_WORDS = [];
 
       /* ============================================================
          2. STATE & LOCALSTORAGE
@@ -1450,9 +1309,12 @@
 
       let activeTab = "quiz";
       let quizFilter = "Alle";
+      let quizRegion = "Alle Regionen";
       let fcFilter = "Alle";
+      let fcRegion = "Alle Regionen";
       let fcOnlyDue = true;
       let glossaryFilter = "Alle";
+      let glossaryRegion = "Alle Regionen";
 
       let currentQuizWord = null;
       let quizAnswered = false;
@@ -1481,10 +1343,13 @@
         return s.nextDue <= Date.now();
       }
 
-      function getFilteredWords(filter) {
+      function getFilteredWords(filter, regionFilter = "Alle Regionen") {
         const all = getAllWords();
-        if (filter === "Alle") return all;
-        return all.filter((w) => w.category === filter);
+        let list = filter === "Alle" ? all : all.filter((w) => w.category === filter);
+        if (filter === SOUTHWEST_CATEGORY && regionFilter && regionFilter !== "Alle Regionen") {
+          list = list.filter((w) => (w.region || "Sonstiges Süddeutsch") === regionFilter);
+        }
+        return list;
       }
 
       function getCategoryTagClass(cat) {
@@ -1498,10 +1363,13 @@
 
       function renderTagsHTML(wordObj) {
         const catClass = getCategoryTagClass(wordObj.category);
+        const regionTag = wordObj.region
+          ? `<span class="tag tag-region">${escapeHTML(wordObj.region)}</span>`
+          : "";
         const typeTag = wordObj.type
           ? `<span class="tag tag-type">${escapeHTML(wordObj.type)}</span>`
           : "";
-        return `<span class="tag ${catClass}">${escapeHTML(wordObj.category)}</span>${typeTag}`;
+        return `<span class="tag ${catClass}">${escapeHTML(wordObj.category)}</span>${regionTag}${typeTag}`;
       }
 
       function escapeHTML(str) {
@@ -1611,6 +1479,30 @@
         });
       }
 
+      function buildSubFilterBar(containerId, activeCategory, activeRegion, onSelect) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        if (activeCategory !== SOUTHWEST_CATEGORY) {
+          container.classList.add("hidden");
+          container.innerHTML = "";
+          return;
+        }
+        const southwestWords = getFilteredWords(SOUTHWEST_CATEGORY, "Alle Regionen");
+        container.classList.remove("hidden");
+        container.innerHTML = `<span class="sub-filter-label">Region:</span>`;
+        REGION_FILTERS.forEach((reg) => {
+          const count = reg === "Alle Regionen"
+            ? southwestWords.length
+            : southwestWords.filter((w) => (w.region || "Sonstiges Süddeutsch") === reg).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `chip chip-sub ${reg === activeRegion ? "active" : ""}`;
+          btn.textContent = `${reg} (${count})`;
+          btn.addEventListener("click", () => onSelect(reg));
+          container.appendChild(btn);
+        });
+      }
+
       /* ============================================================
          6. TABS NAVIGATION
       ============================================================ */
@@ -1656,9 +1548,15 @@
       function renderQuizFilters() {
         buildFilterBar("quizFilters", quizFilter, (cat) => {
           quizFilter = cat;
+          if (cat !== SOUTHWEST_CATEGORY) quizRegion = "Alle Regionen";
           renderQuizFilters();
           nextQuizQuestion();
         }, true);
+        buildSubFilterBar("quizSubFilters", quizFilter, quizRegion, (reg) => {
+          quizRegion = reg;
+          renderQuizFilters();
+          nextQuizQuestion();
+        });
       }
 
       function shuffle(arr) {
@@ -1672,7 +1570,7 @@
 
       function nextQuizQuestion() {
         quizAnswered = false;
-        let pool = getFilteredWords(quizFilter);
+        let pool = getFilteredWords(quizFilter, quizRegion);
         if (!pool.length) pool = getAllWords();
 
         let next = pool[Math.floor(Math.random() * pool.length)];
@@ -1764,9 +1662,15 @@
       function renderFcFilters() {
         buildFilterBar("fcFilters", fcFilter, (cat) => {
           fcFilter = cat;
+          if (cat !== SOUTHWEST_CATEGORY) fcRegion = "Alle Regionen";
           renderFcFilters();
           loadNextFlashcard();
         }, true);
+        buildSubFilterBar("fcSubFilters", fcFilter, fcRegion, (reg) => {
+          fcRegion = reg;
+          renderFcFilters();
+          loadNextFlashcard();
+        });
       }
 
       function setFlipped(state) {
@@ -1777,7 +1681,7 @@
       }
 
       function loadNextFlashcard() {
-        const pool = getFilteredWords(fcFilter);
+        const pool = getFilteredWords(fcFilter, fcRegion);
         const duePool = pool.filter((w) => isDue(w.id));
 
         fcModeToggle.textContent = fcOnlyDue ? "Modus: Nur fällige" : "Modus: Alle Karten";
@@ -1902,15 +1806,21 @@
       function renderGlossaryFilters() {
         buildFilterBar("glossaryFilters", glossaryFilter, (cat) => {
           glossaryFilter = cat;
+          if (cat !== SOUTHWEST_CATEGORY) glossaryRegion = "Alle Regionen";
           renderGlossaryFilters();
           renderGlossary();
         }, true);
+        buildSubFilterBar("glossarySubFilters", glossaryFilter, glossaryRegion, (reg) => {
+          glossaryRegion = reg;
+          renderGlossaryFilters();
+          renderGlossary();
+        });
       }
 
       function renderGlossary() {
         const q = glossarySearch.value.trim().toLowerCase();
         const status = glossaryStatusFilter.value;
-        let items = getFilteredWords(glossaryFilter);
+        let items = getFilteredWords(glossaryFilter, glossaryRegion);
 
         if (status === "learned") {
           items = items.filter((w) => isLearned(w.id));
@@ -1924,7 +1834,8 @@
             w.meaning.toLowerCase().includes(q) ||
             (w.origin || "").toLowerCase().includes(q) ||
             (w.example || "").toLowerCase().includes(q) ||
-            (w.category || "").toLowerCase().includes(q)
+            (w.category || "").toLowerCase().includes(q) ||
+            (w.region || "").toLowerCase().includes(q)
           );
         }
 
@@ -2057,16 +1968,44 @@
       }
 
       /* ============================================================
-         11. INITIALISIERUNG
+         11. INITIALISIERUNG (Wortschatz aus words.json laden)
       ============================================================ */
-      const subtitleEl = document.getElementById("wordCountSubtitle");
-      if (subtitleEl) {
-        subtitleEl.textContent = `${BASE_WORDS.length} kuratierte Begriffe vom 17. Jh. bis zur regionalen Mundart`;
+      async function initApp() {
+        const subtitleEl = document.getElementById("wordCountSubtitle");
+        try {
+          const response = await fetch("./words.json", { cache: "no-cache" });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          if (!Array.isArray(data)) {
+            throw new Error("Ungültiges JSON-Format");
+          }
+          BASE_WORDS = data;
+          if (subtitleEl) {
+            subtitleEl.textContent = `${BASE_WORDS.length} kuratierte Begriffe vom 17. Jh. bis zur regionalen Mundart`;
+          }
+          renderWOTD();
+          renderStats();
+          renderQuizFilters();
+          nextQuizQuestion();
+        } catch (err) {
+          console.error("Fehler beim Laden von words.json:", err);
+          if (subtitleEl) {
+            subtitleEl.textContent = "words.json konnte nicht geladen werden";
+          }
+          document.getElementById("quizWord").textContent = "Wortschatz nicht geladen";
+          document.getElementById("quizOptions").innerHTML =
+            `<div class="card" style="color:var(--text-muted); font-size:0.92rem; line-height:1.5;">
+              Die ausgelagerte Datei <code>words.json</code> konnte nicht geladen werden.
+              Öffne die App über <strong>GitHub Pages</strong> oder einen lokalen HTTP-Server (z. B. <code>python3 -m http.server</code>).
+            </div>`;
+          renderStats();
+          renderQuizFilters();
+        }
       }
-      renderWOTD();
-      renderStats();
-      renderQuizFilters();
-      nextQuizQuestion();
+
+      initApp();
     })();
   </script>
 </body>

@@ -1,0 +1,2596 @@
+[
+  {
+    "id": "w001",
+    "word": "oh jemine",
+    "meaning": "Ausruf des Erschreckens, Erstaunens oder Bedauerns",
+    "category": "17./18. Jh.",
+    "type": "Ausruf",
+    "origin": "Euphemismus des 17./18. Jh., abgeleitet aus dem lateinischen „Jesu Domine“ (Herr Jesus).",
+    "example": "„Oh jemine, jetzt habe ich den Schlüssel auf dem Tisch liegen lassen!“"
+  },
+  {
+    "id": "w002",
+    "word": "potzblitz",
+    "meaning": "Ausruf der Überraschung, Verwunderung oder leichten Empörung",
+    "category": "17./18. Jh.",
+    "type": "Ausruf",
+    "origin": "Verhüllende Nebenform von „Gottes Blitz“, seit dem 17. Jh. als scherzhafter Fluch belegt.",
+    "example": "„Potzblitz, der alte Kirchturm ist ja frisch gestrichen!“"
+  },
+  {
+    "id": "w003",
+    "word": "sapperlot",
+    "meaning": "Ausruf des Staunens, Ärgers oder der Bewunderung",
+    "category": "17./18. Jh.",
+    "type": "Ausruf",
+    "origin": "Entstellt aus französisch „sacré nom“ / „sacré bleu“, im Deutschen seit dem 18. Jh. gebräuchlich.",
+    "example": "„Sapperlot, das war aber ein gewagter Sprung!“"
+  },
+  {
+    "id": "w004",
+    "word": "Mummenschanz",
+    "meaning": "Maskentreiben, Verkleidungsspiel oder theatralisches Getue",
+    "category": "17./18. Jh.",
+    "type": "Alltag",
+    "origin": "Seit dem 16./17. Jh. für maskierte Umzüge und Glücksspiele im Fasching; von „mummen“ (verkleiden).",
+    "example": "„Hör auf mit diesem Mummenschanz und sag mir die Wahrheit.“"
+  },
+  {
+    "id": "w005",
+    "word": "sich befleißigen",
+    "meaning": "sich eifrig bemühen, Fleiß und Sorgfalt aufwenden",
+    "category": "17./18. Jh.",
+    "type": "Verb",
+    "origin": "Gehobene Wendung der Barock- und Aufklärungszeit, abgeleitet von „Fleiß“.",
+    "example": "„Er befleißigte sich einer ausgesuchten Höflichkeit.“"
+  },
+  {
+    "id": "w006",
+    "word": "jmd. über den Löffel barbieren",
+    "meaning": "jemanden dreist übervorteilen, betrügen oder übers Ohr hauen",
+    "category": "17./18. Jh.",
+    "type": "Redewendung",
+    "origin": "Alte Redensart: Bader schoben zahnlosen Kunden beim Rasieren einen Löffel in die Backe, um straffe Haut zu bekommen.",
+    "example": "„Lass dich beim Pferdekauf bloß nicht über den Löffel barbieren!“"
+  },
+  {
+    "id": "w007",
+    "word": "ach du grüne Neune",
+    "meaning": "Ausruf des Schreckens, Staunens oder der Bestürzung",
+    "category": "17./18. Jh.",
+    "type": "Ausruf",
+    "origin": "Vermutlich aus der Berliner Spielersprache oder vom Gasthof „Zur grünen Neune“ aus dem 18. Jh.",
+    "example": "„Ach du grüne Neune, es fängt schon wieder an zu schütten!“"
+  },
+  {
+    "id": "w008",
+    "word": "blümerant",
+    "meaning": "unwohl, schwindelig, leicht übel oder flau im Magen",
+    "category": "17./18. Jh.",
+    "type": "Adjektiv",
+    "origin": "Aus französisch „bleu mourant“ (sterbendes Blau), im 18. Jh. ins Deutsche entlehnt.",
+    "example": "„Mir wird ganz blümerant, wenn ich von hier oben hinunterblicke.“"
+  },
+  {
+    "id": "w009",
+    "word": "Kinkerlitzchen",
+    "meaning": "wertloser Tand, unnützer Zierrat oder nichtige Kleinigkeiten",
+    "category": "17./18. Jh.",
+    "type": "Alltag",
+    "origin": "Seit dem 18. Jh. belegt, vermutlich zu französisch „quincaillerie“ (Kurzwaren, Metallkram).",
+    "example": "„Verschwende dein Geld nicht für solche Kinkerlitzchen.“"
+  },
+  {
+    "id": "w010",
+    "word": "Fisimatenten",
+    "meaning": "Ausflüchte, Faxen, Umstände oder dumme Streiche",
+    "category": "17./18. Jh.",
+    "type": "Alltag",
+    "origin": "Seit dem 16./17. Jh. belegt; volksetymologisch oft mit „visitez ma tente“ erklärt, wohl eher zu lat. „visum“.",
+    "example": "„Mach keine Fisimatenten und komm endlich zum Essen.“"
+  },
+  {
+    "id": "w011",
+    "word": "Schabernack",
+    "meaning": "harmloser, oft neckischer Streich oder mutwillige Neckerei",
+    "category": "17./18. Jh.",
+    "type": "Alltag",
+    "origin": "Mittelhochdeutsch für eine raue Pelzmütze; ab dem 17. Jh. im Sinne von „Possen reißen“ genutzt.",
+    "example": "„Die Kinder haben wieder allerhand Schabernack im Sinn.“"
+  },
+  {
+    "id": "w012",
+    "word": "Plunder",
+    "meaning": "wertloses Zeug, altes Gerümpel oder unnötiger Kram",
+    "category": "17./18. Jh.",
+    "type": "Alltag",
+    "origin": "Ursprünglich für Lumpen, Kleider und Hausrat; im 17. Jh. abwertend für alten Kram.",
+    "example": "„Auf dem Dachboden liegt nur noch alter Plunder.“"
+  },
+  {
+    "id": "w013",
+    "word": "Haderlump",
+    "meaning": "heruntergekommener Mensch, Lump oder unzuverlässiger Kerl",
+    "category": "17./18. Jh.",
+    "type": "Person",
+    "origin": "Zusammengesetzt aus „Hader“ (Lumpen) und „Lump“; ursprünglich Bezeichnung für den Lumpensammler.",
+    "example": "„Diesem Haderlump würde ich keinen Groschen anvertrauen.“"
+  },
+  {
+    "id": "w014",
+    "word": "Maulaffe",
+    "meaning": "jemand, der mit offenem Mund gafft und untätig herumsteht",
+    "category": "17./18. Jh.",
+    "type": "Person",
+    "origin": "Bekannt aus der Wendung „Maulaffen feilhalten“; bezog sich auf hölzerne Kienspanhalter in Kopfform.",
+    "example": "„Steh nicht herum und halte Maulaffen feil – pack lieber mit an!“"
+  },
+  {
+    "id": "w015",
+    "word": "Hasenfuß",
+    "meaning": "ängstlicher Mensch, Feigling",
+    "category": "17./18. Jh.",
+    "type": "Person",
+    "origin": "Bildlicher Vergleich mit dem schreckhaften, schnell fliehenden Hasen; seit dem 17. Jh. belegt.",
+    "example": "„Sei doch kein solcher Hasenfuß und schau nach!“"
+  },
+  {
+    "id": "w016",
+    "word": "Windbeutel",
+    "meaning": "leichtfertiger, unzuverlässiger Mensch oder Aufschneider",
+    "category": "17./18. Jh.",
+    "type": "Person",
+    "origin": "Ursprünglich aus der Bäckerei (luftiges Brandteiggebäck); übertragen auf Menschen ohne Substanz.",
+    "example": "„Der feine Herr entpuppte sich als rechter Windbeutel.“"
+  },
+  {
+    "id": "w017",
+    "word": "Griesgram",
+    "meaning": "mürrischer, stets unzufriedener Mensch",
+    "category": "17./18. Jh.",
+    "type": "Person",
+    "origin": "Althochdeutsch „grisgramon“ (mit den Zähnen knirschen); seit dem 18. Jh. für missmutige Personen.",
+    "example": "„Seit dem Regen sitzt er wie ein alter Griesgram am Fenster.“"
+  },
+  {
+    "id": "w018",
+    "word": "Augenweide",
+    "meaning": "etwas außerordentlich Schönes, an dem man sich nicht sattsehen kann",
+    "category": "17./18. Jh.",
+    "type": "Substantiv",
+    "origin": "Poetische Bildung des 17./18. Jh.: eine „Weide“ (Nahrung, Genuss) für die Augen.",
+    "example": "„Der blühende Schlossgarten war eine wahre Augenweide.“"
+  },
+  {
+    "id": "w019",
+    "word": "Lappalie",
+    "meaning": "geringfügige, unbedeutende Kleinigkeit oder Nebensache",
+    "category": "17./18. Jh.",
+    "type": "Alltag",
+    "origin": "Abgeleitet von „Lappe/Lappen“ im Sinne von etwas Wertlosem, mit lateinisierender Endung.",
+    "example": "„Über solch eine Lappalie müssen wir doch nicht streiten.“"
+  },
+  {
+    "id": "w020",
+    "word": "Halunke",
+    "meaning": "durchtriebener Schurke, Gauner oder Spitzbube",
+    "category": "17./18. Jh.",
+    "type": "Person",
+    "origin": "Aus tschechisch „holomek“ (nackter/armer Kerl, Knecht), im 17. Jh. ins Deutsche übernommen.",
+    "example": "„Der Halunke hat sich klammheimlich aus dem Staub gemacht.“"
+  },
+  {
+    "id": "w021",
+    "word": "Papperlapapp",
+    "meaning": "Ausruf der Ablehnung: „Unsinn!“, „Gerede!“, „Quatsch!“",
+    "category": "17./18. Jh.",
+    "type": "Ausruf",
+    "origin": "Lautmalerisch aus „plappern“ gebildet, um leeres Geschwätz abzutun.",
+    "example": "„Papperlapapp, davon will ich nichts mehr hören!“"
+  },
+  {
+    "id": "w022",
+    "word": "jemanden ins Bockshorn jagen",
+    "meaning": "jemanden einschüchtern, in die Enge treiben oder verängstigen",
+    "category": "17./18. Jh.",
+    "type": "Redewendung",
+    "origin": "Seit dem 16./17. Jh. belegt; genaue Herkunft umstritten, wohl Bild für die Ausweglosigkeit in einem engen Horn.",
+    "example": "„Von so einem lauten Poltern lass ich mich nicht ins Bockshorn jagen.“"
+  },
+  {
+    "id": "w023",
+    "word": "Backfisch",
+    "meaning": "junges Mädchen im Teenageralter (zwischen Kind und junger Frau)",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "In der Biedermeier- und Kaiserzeit sehr populär; wohl scherzhaft für einen Fisch, der noch zu klein zum Kochen ist.",
+    "example": "„Als junger Backfisch besuchte sie erstmals einen Ball.“"
+  },
+  {
+    "id": "w024",
+    "word": "Gamaschenknopf",
+    "meaning": "ängstlicher, pingeliger oder pedantischer Mensch",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "Scherzhafte Bezeichnung des 19. Jh., abgeleitet von den kleinen Knöpfen an den Schuhgamaschen.",
+    "example": "„Nimm es nicht so genau, sei kein solcher Gamaschenknopf!“"
+  },
+  {
+    "id": "w025",
+    "word": "Duckmäuser",
+    "meaning": "schüchterner, unterwürfiger oder hinterhältig-heimlicher Mensch",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "Aus „ducken“ und „mausen“ (heimlich schleichen); im 19. Jh. oft im bürgerlichen Alltag verwendet.",
+    "example": "„In der Versammlung saß er still wie ein Duckmäuser.“"
+  },
+  {
+    "id": "w026",
+    "word": "Pfennigfuchser",
+    "meaning": "extrem sparsamer, kleinlicher oder geiziger Mensch",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "Im 19. Jh. gebildetes Wort für jemanden, der selbst um jeden einzelnen Pfennig feilscht.",
+    "example": "„Der Kaufmann war ein richtiger Pfennigfuchser.“"
+  },
+  {
+    "id": "w027",
+    "word": "katzbuckeln",
+    "meaning": "unterwürfig schmeicheln, sich dienernd verbeugen",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Verb",
+    "origin": "Bildlicher Vergleich mit einer Katze, die einen Buckel macht, um gestreichelt zu werden.",
+    "example": "„Vor dem Direktor begann er sofort zu katzbuckeln.“"
+  },
+  {
+    "id": "w028",
+    "word": "Sommerfrische",
+    "meaning": "erholsamer Sommerurlaub auf dem Land oder in den Bergen",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Alltag",
+    "origin": "Typischer Begriff des 19. Jh., als wohlhabende Städter die heiße Stadt im Sommer verließen.",
+    "example": "„Die Familie reist im Juli zur Sommerfrische an den Tegernsee.“"
+  },
+  {
+    "id": "w029",
+    "word": "Weltschmerz",
+    "meaning": "tiefe Melancholie über die Unvollkommenheit der Welt",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Substantiv",
+    "origin": "Geprägt von Jean Paul im frühen 19. Jh.; wurde als deutsches Lehnwort international bekannt.",
+    "example": "„Der junge Dichter gab sich ganz seinem Weltschmerz hin.“"
+  },
+  {
+    "id": "w030",
+    "word": "Hagestolz",
+    "meaning": "eingefleischter, unverheirateter Junggeselle",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "Ursprünglich für den Besitzer eines kleinen Nebenguts („Hag“), der keine Familie gründen konnte.",
+    "example": "„Onkel Theodor blieb zeitlebens ein vergnügter Hagestolz.“"
+  },
+  {
+    "id": "w031",
+    "word": "Stiesel",
+    "meaning": "unbeholfener, langweiliger oder ungeschliffener Kerl",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "Im 19. Jh. im nord- und mitteldeutschen Raum verbreitet; Herkunft wohl lautmalerisch.",
+    "example": "„So ein Stiesel – hat er doch nicht einmal guten Tag gesagt!“"
+  },
+  {
+    "id": "w032",
+    "word": "Blaustrumpf",
+    "meaning": "früher oft abwertende Bezeichnung für eine gebildete, belesene Frau",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "Übersetzung von englisch „bluestocking“ aus Londoner Literatursalons des 18./19. Jh.",
+    "example": "„Im Salon nannte man sie bewundernd oder spöttisch einen Blaustrumpf.“"
+  },
+  {
+    "id": "w033",
+    "word": "Steckenpferd",
+    "meaning": "Lieblingsbeschäftigung, Hobby oder wiederkehrendes Lieblingsthema",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Alltag",
+    "origin": "Aus dem Kinderspielzeug (Pferdekopf auf einem Stock) übertragen auf persönliche Leidenschaften.",
+    "example": "„Das Sammeln alter Landkarten ist sein liebstes Steckenpferd.“"
+  },
+  {
+    "id": "w034",
+    "word": "Federlesen",
+    "meaning": "übertriebene Umstände oder übervorsichtige Rücksichtnahme",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Redewendung",
+    "origin": "Aus der Redewendung „nicht viel Federlesens machen“ (nicht lange Federn vom Gewand ablesen).",
+    "example": "„Sie machte kein langes Federlesen und krempelte die Ärmel hoch.“"
+  },
+  {
+    "id": "w035",
+    "word": "Flausen",
+    "meaning": "törichte Einfälle, unrealistische Ideen oder leere Ausreden",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Alltag",
+    "origin": "Regional für kleine Wollflocken („Flusen“); übertragen auf luftige, unbrauchbare Gedanken.",
+    "example": "„Schlag dir diese Flausen lieber ganz schnell aus dem Kopf!“"
+  },
+  {
+    "id": "w036",
+    "word": "Mätzchen",
+    "meaning": "albernes Getue, unnötige Faxen oder Ziererei",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Alltag",
+    "origin": "Verkleinerungsform von „Matz“ (Koseform für Matthäus), früher auch für einen zahmen Vogel.",
+    "example": "„Jetzt mach keine Mätzchen und unterschreib endlich.“"
+  },
+  {
+    "id": "w037",
+    "word": "Tamtam",
+    "meaning": "großer Rummel, übertriebenes Aufheben oder laute Reklame",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Alltag",
+    "origin": "Nach dem asiatischen Flachgong „Tam-tam“, im 19. Jh. über das Französische verbreitet.",
+    "example": "„Wegen des kleinen Jubiläums wurde ein gewaltiges Tamtam gemacht.“"
+  },
+  {
+    "id": "w038",
+    "word": "Klimbim",
+    "meaning": "nutzloses Zeug, auffälliger Schmuck oder lärmender Trubel",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Alltag",
+    "origin": "Lautmalerische Bildung des späten 19. Jh. für klirrende, klimpernde Dinge.",
+    "example": "„Den ganzen Klimbim auf der Kommode habe ich verschenkt.“"
+  },
+  {
+    "id": "w039",
+    "word": "Brimborium",
+    "meaning": "übertriebener Aufwand, umständliches Zeremoniell oder Getue",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Alltag",
+    "origin": "Aus französisch „brimborion“ (Kleinigkeit, Gebetsgemurmel), im 19. Jh. sehr geläufig.",
+    "example": "„Lass das ganze Brimborium weg, wir feiern im kleinen Kreis.“"
+  },
+  {
+    "id": "w040",
+    "word": "Hallodri",
+    "meaning": "leichtsinniger, vergnügungssüchtiger Mensch oder Tunichtgut",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "Aus dem Bairisch-Österreichischen des 19. Jh., wohl scherzhaft zu griechisch „allotrios“ (fremdartig).",
+    "example": "„Der junge Hallodri tanzt die ganze Nacht auf der Kirchweih.“"
+  },
+  {
+    "id": "w041",
+    "word": "Müßiggang",
+    "meaning": "untätiges Herumsitzen, Leben ohne Arbeit oder Pflichten",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Substantiv",
+    "origin": "Aus „Muße“; im bürgerlichen 19. Jh. stark moralisch bewertet („Müßiggang ist aller Laster Anfang“).",
+    "example": "„Nach einer Woche Müßiggang sehnte er sich nach der Werkstatt.“"
+  },
+  {
+    "id": "w042",
+    "word": "Backwerk",
+    "meaning": "allerlei Gebäck, Kuchen, Torten oder feine Backwaren",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Alltag",
+    "origin": "Traditionelle Sammelbezeichnung für Erzeugnisse der Backstube, im 19. Jh. häufig in Kochbüchern.",
+    "example": "„Zur Kaffeetafel wurde duftendes Backwerk aufgetragen.“"
+  },
+  {
+    "id": "w043",
+    "word": "Grünschnabel",
+    "meaning": "junger, unerfahrener und oft vorlauter Mensch",
+    "category": "19. Jh. / Biedermeier / Kaiserzeit",
+    "type": "Person",
+    "origin": "Nach jungen Vögeln mit noch weichen, gelblich-grünen Schnabelrändern.",
+    "example": "„Der Grünschnabel will uns alten Hasen die Welt erklären!“"
+  },
+  {
+    "id": "w044",
+    "word": "knorke",
+    "meaning": "großartig, ausgezeichnet, fabelhaft",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Adjektiv",
+    "origin": "Berliner Modewort der 1920er Jahre; genaue Herkunft ungeklärt, wohl aus dem Wortfeld „Knork/Knorren“.",
+    "example": "„Dein neuer Hut sieht wirklich knorke aus!“"
+  },
+  {
+    "id": "w045",
+    "word": "Muckefuck",
+    "meaning": "Ersatzkaffee (meist aus Malz oder Zichorie) oder dünner Kaffee",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Volksetymologisch aus frz. „mocca faux“ (falscher Mokka), wahrscheinlicher aus rheinisch „Muckefuck“ (braune Brühe).",
+    "example": "„In den mageren Jahren gab es morgens nur Muckefuck.“"
+  },
+  {
+    "id": "w046",
+    "word": "dufte",
+    "meaning": "super, sympathisch, prima oder angenehm",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Adjektiv",
+    "origin": "Aus dem Rotwelschen („tow“ = gut), im frühen 20. Jh. über Berlin verbreitet.",
+    "example": "„Das ist echt ein dufte Kerl, auf den kannst du dich verlassen.“"
+  },
+  {
+    "id": "w047",
+    "word": "kess",
+    "meaning": "frech, selbstbewusst, pfiffig und lebhaft",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Adjektiv",
+    "origin": "Ursprünglich aus dem Jiddischen („chess“ = klug), in den 1920er Jahren im Berliner Alltag populär.",
+    "example": "„Sie warf ihm einen kessen Blick über den Rand ihrer Brille zu.“"
+  },
+  {
+    "id": "w048",
+    "word": "schnieke",
+    "meaning": "schick, elegant, tadellos gekleidet oder modern",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Adjektiv",
+    "origin": "Nord- und mitteldeutsch für „schön/glatt“, besonders in den 1920er/30er Jahren beliebt.",
+    "example": "„Für den Tanzabend hat er sich richtig schnieke gemacht.“"
+  },
+  {
+    "id": "w049",
+    "word": "Flappe",
+    "meaning": "verdrießliches Gesicht, Schmollmund (eine Flappe ziehen)",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Umgangssprache des frühen 20. Jh., verwandt mit „Flunsch“ und „Klappe“.",
+    "example": "„Zieh keine solche Flappe, wir gehen ja bald heim.“"
+  },
+  {
+    "id": "w050",
+    "word": "Kokolores",
+    "meaning": "Unsinn, Quatsch, albernes Gerede oder überflüssiges Getue",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Im frühen 20. Jh. populär geworden; möglicherweise Verballhornung einer lateinischen Formel.",
+    "example": "„Glaub nicht jeden Kokolores, der im Wirtshaus erzählt wird.“"
+  },
+  {
+    "id": "w051",
+    "word": "Klamauk",
+    "meaning": "lärmender Unfug, grobe Komik oder lautes Durcheinander",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "In der Zwischenkriegszeit im Theater- und Alltagsjargon beliebt; lautmalerische Herkunft.",
+    "example": "„Auf dem Rummel herrschte ein herrlicher Klamauk.“"
+  },
+  {
+    "id": "w052",
+    "word": "Stuss",
+    "meaning": "unsinniges Gerede, törichte Behauptung oder Quatsch",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Aus dem Westjiddischen („schtuss“ = Narrheit, Torheit), über die Großstadtsprache verbreitet.",
+    "example": "„Was der da wieder für einen Stuss verzapft!“"
+  },
+  {
+    "id": "w053",
+    "word": "Mumpitz",
+    "meaning": "Unsinn, Schwindel oder dummes Zeug",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Im späten 19. und frühen 20. Jh. aufgekommen; wohl verwandt mit „Mumme“ (Schreckgestalt).",
+    "example": "„Das Ganze ist doch völliger Mumpitz!“"
+  },
+  {
+    "id": "w054",
+    "word": "Larifari",
+    "meaning": "wertloses Gerede, Belanglosigkeiten oder Schlendrian",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Scherzhaft nach den alten Solmisationssilben „la-re-fa-re“ gebildet.",
+    "example": "„Ich habe keine Zeit für solches Larifari.“"
+  },
+  {
+    "id": "w055",
+    "word": "Kuddelmuddel",
+    "meaning": "völliges Durcheinander, heillose Verwirrung",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Niederdeutsch „kuddeln“ (wuscheln, mischen) in spielerischer Verdopplung.",
+    "example": "„In seiner Schreibtischschublade herrschte ein totales Kuddelmuddel.“"
+  },
+  {
+    "id": "w056",
+    "word": "Hokuspokus",
+    "meaning": "Zauberei, Taschenspielertrick oder verwirrendes Täuschungsmanöver",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Pseudolateinische Zauberformel, seit dem 17. Jh. bekannt und in der Neuzeit alltagssprachlich genutzt.",
+    "example": "„Das ist kein Hokuspokus, sondern schlichtes Handwerk.“"
+  },
+  {
+    "id": "w057",
+    "word": "Remmidemmi",
+    "meaning": "wildes, ausgelassenes Treiben, lautes Fest oder Trubel",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Umgangssprache des frühen 20. Jh., wohl lautmalerische Bildung nach „rempeln“.",
+    "example": "„Als die Kapelle aufspielte, war sofort Remmidemmi im Saal.“"
+  },
+  {
+    "id": "w058",
+    "word": "Tohuwabohu",
+    "meaning": "chaotisches Durcheinander, völlige Unordnung",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Aus dem Hebräischen („tohu wa-bohu“ = wüst und leer in der Schöpfungsgeschichte).",
+    "example": "„Nach dem Umzug sah das Wohnzimmer wie ein Tohuwabohu aus.“"
+  },
+  {
+    "id": "w059",
+    "word": "Sperenzchen",
+    "meaning": "Ausflüchte, Widerstand, Umstände oder Zickereien",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Regional und im frühen 20. Jh. verbreitet, wohl zu lateinisch „sperare“ (hoffen) oder „sperren“.",
+    "example": "„Das Fahrrad macht schon wieder Sperenzchen beim Schalten.“"
+  },
+  {
+    "id": "w060",
+    "word": "zappenduster",
+    "meaning": "stockdunkel, völlig finster (auch: aussichtslos)",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Adjektiv",
+    "origin": "Wohl nach der Zapfenstreich-Stunde, wenn alle Lichter gelöscht wurden; seit ca. 1900 belegt.",
+    "example": "„Im Hausflur war es um Mitternacht zappenduster.“"
+  },
+  {
+    "id": "w061",
+    "word": "Kumpel",
+    "meaning": "guter Kamerad, enger Freund (ursprünglich Bergmann)",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Person",
+    "origin": "Aus der Bergmannssprache des Ruhrgebiets, über „Kumpan“ zu „Geselle/Gefährte“.",
+    "example": "„Auf seine alten Kumpel kann er immer zählen.“"
+  },
+  {
+    "id": "w062",
+    "word": "Flause im Kopf / Fatzke",
+    "meaning": "eingebildeter, eitler Geck oder Wichtigtuer (Fatzke)",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Person",
+    "origin": "Berliner Ausdruck des frühen 20. Jh., wohl zu „Fatz“ (Possenreißer).",
+    "example": "„Dieser geschniegelte Fatzke nimmt sich selbst viel zu wichtig.“"
+  },
+  {
+    "id": "w063",
+    "word": "Schwof",
+    "meaning": "lockeres Tanzvergnügen, einfacher Tanzabend",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Alltag",
+    "origin": "Studenten- und Umgangssprache des 19./20. Jh. zu „schwofen“ (tanzen, schwingen).",
+    "example": "„Am Samstag gehen wir zum Schwof ins Gemeindehaus.“"
+  },
+  {
+    "id": "w064",
+    "word": "Ruckzuck",
+    "meaning": "sehr schnell, im Handumdrehen, sofort",
+    "category": "Frühes 20. Jh. / Zwischenkriegszeit",
+    "type": "Adverb",
+    "origin": "Lautmalerisch aus „Ruck“ und „Zuck“ als Tempo-Ausdruck.",
+    "example": "„Mit ein paar Helfern war der Tisch ruckzuck abgeräumt.“"
+  },
+  {
+    "id": "w065",
+    "word": "Freckling",
+    "meaning": "frecher, vorwitziger kleiner Kerl oder übermütiges Kind (auch Kosewort)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Regionale/alte Form, verwandt mit „Frechling“; im oberdeutschen/alemannischen Raum teils augenzwinkernd gebraucht.",
+    "example": "„Du kleiner Freckling hast schon wieder die Äpfel stibitzt!“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w066",
+    "word": "hudeln",
+    "meaning": "hastig und unsorgfältig arbeiten, überstürzt handeln",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Altes oberdeutsches Wort (urspr. „in Lumpen kleiden“ / „durchschütteln“), heute noch im Schwäbischen sehr lebendig.",
+    "example": "„Wer hudelt, der macht doppelte Arbeit.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w067",
+    "word": "bappig",
+    "meaning": "klebrig, pappig oder unangenehm feucht-schwer",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Von „Bapp“ (Brei, Kleister); im süd- und westdeutschen Raum verbreitet.",
+    "example": "„Nach dem Honigbrot hat der Kleine ganz bappige Finger.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w068",
+    "word": "bruddeln",
+    "meaning": "leise vor sich hin schimpfen, nörgeln oder murren",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Lautmalerisches schwäbisch-alemannisches Wort (verwandt mit „brodeln“).",
+    "example": "„Opa bruddelt wieder über das schlechte Wetter.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w069",
+    "word": "gspusi",
+    "meaning": "heimliche Liebelei, Flirt oder romantische Beziehung",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Bairisch-österreichisch und süddeutsch, aus italienisch „sposo/sposa“ (Bräutigam/Braut).",
+    "example": "„Die beiden haben doch heimlich ein Gspusi miteinander.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w070",
+    "word": "Gschäftlhuber",
+    "meaning": "wichtigtuerischer Mensch, der sich überall einmischt und geschäftig tut",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Zusammengesetzt aus „Gschäftl“ (kleines Geschäft) und dem häufigen Familiennamen „Huber“.",
+    "example": "„Der Gschäftlhuber will schon wieder jedem sagen, wie es geht.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w071",
+    "word": "Schlawiner",
+    "meaning": "durchtriebener, aber meist liebenswerter Spitzbube oder Schelm",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Ursprünglich aus „Slowene“ im süddeutschen/österreichischen Raum; heute scherzhaft gemeint.",
+    "example": "„Ach, du bist mir vielleicht ein Schlawiner!“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w072",
+    "word": "Grantler",
+    "meaning": "chronisch mürrischer, nörgelnder Mensch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Bairisch-österreichisch zu „grantig“ (übelgelaunt, verdrießlich).",
+    "example": "„Hinter seiner rauen Schale ist der alte Grantler ganz herzlich.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w073",
+    "word": "Bazi",
+    "meaning": "Schlitzohr, Schelm oder gewitzter Tunichtgut",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Bairisch-schwäbischer Ausdruck, wohl abgeleitet von „bazen“ (herumstreifen) oder „Batzen“.",
+    "example": "„Den Bazi erkennst du schon an seinem spitzbübischen Grinsen.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w074",
+    "word": "dappig",
+    "meaning": "ungeschickt, tollpatschig oder etwas unbeholfen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Süddeutsch zu „tappen“ (unsicher greifen oder gehen).",
+    "example": "„Stell dich nicht so dappig an mit dem Werkzeug!“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w075",
+    "word": "gschamig",
+    "meaning": "schüchtern, verlegen oder sehr bescheiden",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Oberdeutsch zu „Scham“ (sich schämend, zurückhaltend).",
+    "example": "„Vor den vielen Gästen war der Bub erst ganz gschamig.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w076",
+    "word": "pfriemeln",
+    "meaning": "etwas Kleines mühsam und geduldig zurechtfummeln",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Nach dem „Pfriem“ (spitzes Werkzeug zum Stechen kleiner Löcher).",
+    "example": "„Ich muss den Faden noch durch das enge Nadelöhr pfriemeln.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w077",
+    "word": "rätschen",
+    "meaning": "ausgiebig plaudern, tratschen oder klatschen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Nach der hölzernen „Rätsche“ (Knarre/Klapper), im Süddeutschen für lebhaftes Reden.",
+    "example": "„Die Nachbarinnen rätschen wieder am Gartenzaun.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w078",
+    "word": "schlotzen",
+    "meaning": "genüsslich lutschen, saugen oder langsam trinken",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Sehr gebräuchlich im Schwäbischen (z. B. beim Bonbon oder einem Viertele Wein).",
+    "example": "„Im Sommer auf der Bank ein kühles Eis schlotzen – herrlich!“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w079",
+    "word": "stupfen",
+    "meaning": "leicht anstoßen, anstupsen oder neckend antippen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Schwäbisch-alemannisch für ein kurzes, sanftes Anstoßen.",
+    "example": "„Er stupfte mich unterm Tisch an, als der Pfarrer vorbeiging.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w080",
+    "word": "vergelts Gott",
+    "meaning": "herzlicher Dank („möge Gott es dir lohnen“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Ausruf",
+    "origin": "Traditionelle christlich geprägte Dankesformel im süddeutschen und alpinen Raum.",
+    "example": "„Vergelts Gott für die schnelle Hilfe beim Holzhacken!“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w081",
+    "word": "Gutsle",
+    "meaning": "kleine Weihnachtsplätzchen oder süßes Kleingebäck",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Typisch schwäbische Verkleinerungsform von „Gut“ (etwas Gutes).",
+    "example": "„Im Advent duftet das ganze Haus nach frischen Gutsle.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w082",
+    "word": "Schafferin / schaffen",
+    "meaning": "fleißig arbeiten, etwas zustande bringen („schaffen“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Im Süddeutschen das alltägliche Wort für „arbeiten“, tief in der Kultur verwurzelt.",
+    "example": "„Schaffe, schaffe, Häusle baue – so heißt es im Schwabenland.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w083",
+    "word": "bressieren",
+    "meaning": "es sehr eilig haben, drängen oder pressieren",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Aus französisch „presser“ (drücken, drängen), im Süddeutschen eingebürgert.",
+    "example": "„Mir bressiert’s, der Zug fährt gleich ab!“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w084",
+    "word": "Lulatsch",
+    "meaning": "auffallend großer, oft etwas schlaksiger Mensch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Seit dem 19./20. Jh. verbreitet (oft in „langer Lulatsch“), scherzhafte Bildung.",
+    "example": "„Aus dem kleinen Bub ist ein ganz schöner Lulatsch geworden.“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w085",
+    "word": "Krampf",
+    "meaning": "Quatsch, unnötiger Aufwand oder schlechte Arbeit (süddeutsch)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Im Bairisch-Schwäbischen neben der medizinischen Bedeutung auch für Unsinn/Misslungenes.",
+    "example": "„So ein Krampf, das hält ja keine zwei Tage!“",
+    "region": "Sonstiges Süddeutsch"
+  },
+  {
+    "id": "w086",
+    "word": "Muggeseggele",
+    "meaning": "winzig kleines Maß (wörtlich: das kleinste Maß der Schwaben)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Scherzhafter schwäbischer Ausdruck für „ein klitzekleines bisschen“.",
+    "example": "„Rück den Schrank noch ein Muggeseggele nach links.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w087",
+    "word": "bräsig",
+    "meaning": "träge, behäbig, leicht begriffsstutzig oder selbstgefällig-langsam",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Adjektiv",
+    "origin": "Niederdeutsch (bekannt durch Fritz Reuters Figur „Onkel Bräsig“ aus dem 19. Jh.).",
+    "example": "„Nach dem üppigen Mahl saß er ganz bräsig im Sessel.“"
+  },
+  {
+    "id": "w088",
+    "word": "schusselig",
+    "meaning": "zerstreut, vergesslich und etwas ungeschickt",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Adjektiv",
+    "origin": "Aus mitteldeutsch „Schussel“ (unordentlicher Mensch), zu „schießen“ (eilig umherfahren).",
+    "example": "„Vor lauter Aufregung war ich heute richtig schusselig.“"
+  },
+  {
+    "id": "w089",
+    "word": "tüddelig",
+    "meaning": "leicht verwirrt, durcheinander oder vergesslich",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Adjektiv",
+    "origin": "Norddeutsch zu „tüddeln“ (verwirren, verheddern, umständlich hantieren).",
+    "example": "„Die alte Dame wird manchmal etwas tüddelig mit den Namen.“"
+  },
+  {
+    "id": "w090",
+    "word": "Dösbaddel",
+    "meaning": "schläfriger, begriffsstutziger oder verträumter Mensch",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Person",
+    "origin": "Niederdeutsch aus „dösen“ (vor sich hin träumen) und „Baddel“ (ungeschickter Kerl).",
+    "example": "„Wach auf, du Dösbaddel, die Ampel ist grün!“"
+  },
+  {
+    "id": "w091",
+    "word": "quasseln",
+    "meaning": "unaufhörlich, viel und oft belanglos reden",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Mittel- und norddeutsch, lautmalerische Bildung aus dem 19. Jh.",
+    "example": "„Die beiden haben die ganze Bahnfahrt über gequasselt.“"
+  },
+  {
+    "id": "w092",
+    "word": "schnacken",
+    "meaning": "gemütlich reden, plaudern oder sich unterhalten",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Niederdeutsch „snacken“ (schwatzen, sprechen), ein Kernwort des Nordens.",
+    "example": "„Komm rein, wir schnacken eine Runde bei einer Tasse Tee.“"
+  },
+  {
+    "id": "w093",
+    "word": "Klabautermann",
+    "meaning": "alter Seemannsgeist, der auf Schiffen poltert (auch Warnsignal)",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Alltag",
+    "origin": "Niederdeutsch „klabastern“ (poltern, lärmen); bekanntes Motiv norddeutscher Sagen.",
+    "example": "„Wenn es im Rumpf knackt, ist der Klabautermann unterwegs.“"
+  },
+  {
+    "id": "w094",
+    "word": "klönen",
+    "meaning": "in gemütlicher Runde plaudern und sich austauschen",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Plattdeutsch „klönen“ (gemütlich reden), besonders beliebt im Norden.",
+    "example": "„Am Sonntagabend sitzen wir gerne noch zum Klönen zusammen.“"
+  },
+  {
+    "id": "w095",
+    "word": "knülle",
+    "meaning": "völlig erschöpft, hundemüde (auch: leicht angetrunken)",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Adjektiv",
+    "origin": "Umgangssprache des Nordens und Ostens, verwandt mit „zerknüllt“.",
+    "example": "„Nach dem langen Umzug bin ich abends völlig knülle.“"
+  },
+  {
+    "id": "w096",
+    "word": "luschig",
+    "meaning": "nachlässig, schlampig oder ohne rechten Elan",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Adjektiv",
+    "origin": "Nord- und mitteldeutsch für eine oberflächliche Arbeitsweise.",
+    "example": "„Die Fugen sind ganz schön luschig verputzt.“"
+  },
+  {
+    "id": "w097",
+    "word": "mucksch",
+    "meaning": "beleidigt, schmollend oder bockig",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Adjektiv",
+    "origin": "Niederdeutsch „muksch“ (schmollend, still verärgert).",
+    "example": "„Weil er verloren hat, sitzt er jetzt mucksch in der Ecke.“"
+  },
+  {
+    "id": "w098",
+    "word": "nölen",
+    "meaning": "langgezogen jammern, nörgeln oder unlustig herummäkeln",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Niederdeutsch/mitteldeutsch lautmalerisch für weinerliches Klagen.",
+    "example": "„Hör auf zu nölen, wir sind doch gleich da.“"
+  },
+  {
+    "id": "w099",
+    "word": "plästern",
+    "meaning": "in Strömen regnen, heftig prasseln",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Nord- und westdeutsch, lautmalerisches Verb für starken Regen.",
+    "example": "„Kaum waren wir draußen, fing es an zu plästern.“"
+  },
+  {
+    "id": "w100",
+    "word": "Schietwetter",
+    "meaning": "sehr schlechtes, nasskaltes und windiges Regenwetter",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Alltag",
+    "origin": "Plattdeutsch „Schiet“ (Schmutz/Mist) + „Wetter“, norddeutscher Klassiker.",
+    "example": "„Bei so einem Schietwetter bleib ich lieber auf dem Sofa.“"
+  },
+  {
+    "id": "w101",
+    "word": "schmökern",
+    "meaning": "gemütlich und vertieft in Büchern oder Zeitschriften lesen",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Von niederdeutsch „smöken“ (rauchen) – früher saßen Gelehrte mit Pfeife über alten Büchern.",
+    "example": "„Ich verbringe den Nachmittag damit, in alten Krimis zu schmökern.“"
+  },
+  {
+    "id": "w102",
+    "word": "verkasematuckeln",
+    "meaning": "etwas umständlich erklären, aber auch: verzehren oder verarbeiten",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Scherzhafte Verballhornung des 19. Jh., vor allem im Rheinland und Norden beliebt.",
+    "example": "„Das musst du mir erst mal in Ruhe verkasematuckeln.“"
+  },
+  {
+    "id": "w103",
+    "word": "wuppen",
+    "meaning": "eine schwierige Aufgabe tatkräftig meistern oder stemmen",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Nord- und mitteldeutsch für „schwungvoll hochheben/schaffen“.",
+    "example": "„Zusammen werden wir den Umzug schon wuppen!“"
+  },
+  {
+    "id": "w104",
+    "word": "Quark (reden)",
+    "meaning": "Unsinn oder dummes Zeug (auch: eine Kleinigkeit)",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Alltag",
+    "origin": "Mittel- und ostdeutsch übertragen von der weichen Speise auf gehaltloses Gerede.",
+    "example": "„Erzähl doch keinen Quark, das stimmt überhaupt nicht!“"
+  },
+  {
+    "id": "w105",
+    "word": "pingelig",
+    "meaning": "übertrieben genau, kleinlich oder überempfindlich",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Adjektiv",
+    "origin": "Mittel- und westdeutsch (aus „peinlich“ im Sinne von „sehr genau“).",
+    "example": "„Beim Falten der Servietten ist sie furchtbar pingelig.“"
+  },
+  {
+    "id": "w106",
+    "word": "flunkern",
+    "meaning": "harmlos lügen, ein bisschen schwindeln oder übertreiben",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Niederdeutsch ursprünglich für „flackern, schimmern“; übertragen auf ausgeschmückte Geschichten.",
+    "example": "„Ein bisschen flunkern beim Anglerlatein gehört doch dazu.“"
+  },
+  {
+    "id": "w107",
+    "word": "Pillepalle",
+    "meaning": "völlige Kleinigkeit, etwas ganz Einfaches oder Unwichtiges",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Alltag",
+    "origin": "Umgangssprachliche Verdopplung aus dem mittel- und norddeutschen Raum.",
+    "example": "„Diese kleine Rechnung ist doch reine Pillepalle.“"
+  },
+  {
+    "id": "w108",
+    "word": "schlappen / schlurfen",
+    "meaning": "gemächlich und geräuschvoll mit den Füßen über den Boden gehen",
+    "category": "Mittel- & Norddeutsch",
+    "type": "Verb",
+    "origin": "Aus „Schlappen“ (lose Hausschuhe); im Alltag weit verbreitet.",
+    "example": "„Morgens schlappt er erst einmal barfuß zur Kaffeemaschine.“"
+  },
+  {
+    "id": "w109",
+    "word": "Breschdling",
+    "meaning": "Erdbeere (meist die rote Gartenerdbeere)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – abgeleitet von „Brustling“/„Prestling“, traditionelle Bezeichnung für die Erdbeere im Schwabenland.",
+    "example": "„Im Juni holen wir auf dem Markt frische Breschdling mit Rahm.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w110",
+    "word": "Grombiera",
+    "meaning": "Kartoffeln (wörtlich „Grundbirnen“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – Zusammensetzung aus „Grund“ und „Birne“ (Erdapfel), in ganz Württemberg geläufig.",
+    "example": "„Zum Sonntagsschnitzel gibt es hausgemachten Grombierasalat.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w111",
+    "word": "Guck",
+    "meaning": "Papiertüte oder Einkaufstüte",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – altes oberdeutsches Wort für einen Beutel oder eine Spitztüte (verwandt mit „Gucke“).",
+    "example": "„Nimm beim Bäcker noch eine Guck für die Brezeln mit.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w112",
+    "word": "Kehrwoche",
+    "meaning": "wöchentlich wechselnde Pflicht, Treppenhaus, Kellerflur und Gehweg zu reinigen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – seit Jahrhunderten gewachsene Hausordnungskultur in Württemberg, erstmals im 15. Jh. belegt.",
+    "example": "„Diese Woche haben wir Kehrwoche – vergiss die Treppe nicht!“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w113",
+    "word": "Bettel",
+    "meaning": "billiger Kram, wertloses Zeug oder lästige Kleinigkeit",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – abgeleitet von „Bettel“ (armseliger Besitz), oft abwertend für mindere Ware.",
+    "example": "„Schmeiß den alten Bettel doch endlich in den Müll.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w114",
+    "word": "Grasdaggl",
+    "meaning": "einfältiger, etwas begriffsstutziger Mensch (meist scherzhaft)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Schwäbisch – populäres schwäbisches Neck- und Schimpfwort (wohl zusammengesetzt aus „Gras“ und „Dackel“).",
+    "example": "„Ach, du Grasdaggl, das hättest du dir doch denken können!“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w115",
+    "word": "Seckel",
+    "meaning": "Dummkopf, grober Kerl oder Tropf (oft auch augenzwinkernd)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Schwäbisch – ursprünglich „Säckel“ (Geldbeutel), im Dialekt als derbe, teils liebevolle Bezeichnung verbreitet.",
+    "example": "„Sei kein so ein Seckel und hilf mir kurz beim Tragen!“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w116",
+    "word": "lupfen",
+    "meaning": "etwas kurz anheben, hochheben oder lüften",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Schwäbisch – altes oberdeutsches Verb (verwandt mit „Luft“), bis heute im Südwesten völlig alltäglich.",
+    "example": "„Kannst du mal kurz die Kiste lupfen, damit ich drunter fegen kann?“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w117",
+    "word": "gell",
+    "meaning": "bestätigende Rückfrage am Satzende („nicht wahr?“, „stimmt’s?“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Ausruf",
+    "origin": "Schwäbisch – verkürzt aus dem Konjunktiv „gelte“ (es möge gelten), im gesamten Südwesten allgegenwärtig.",
+    "example": "„Heute ist ein herrliches Wetter, gell?“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w118",
+    "word": "Schätzle",
+    "meaning": "liebevolle Anrede für Partnerin, Partner oder ein sehr liebes Kind",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Schwäbisch – Verkleinerungsform von „Schatz“ mit dem typischen schwäbischen Suffix „-le“.",
+    "example": "„Komm her, mein Schätzle, der Kaffee ist schon fertig.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w119",
+    "word": "Bubele",
+    "meaning": "kleiner Junge oder liebes Kind (Koseform)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Schwäbisch – Diminutiv zu oberdeutsch „Bub“ (Junge), herzlich im Familienalltag gebraucht.",
+    "example": "„Unser Bubele läuft jetzt schon ganz stolz ohne Hilfe.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w120",
+    "word": "Glomp",
+    "meaning": "Gerümpel, kaputtes Zeug oder wertlose Ware",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – verwandt mit „Klumpen“ und „Lump“; abwertend für unbrauchbare Dinge.",
+    "example": "„Auf dem Dachboden steht nur noch altes Glomp herum.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w121",
+    "word": "Hafen",
+    "meaning": "Kochtopf, Schüssel oder bauchiges Gefäß",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – altes oberdeutsches Wort (daraus auch „Hafner“ für Töpfer), unabhängig von der Bedeutung „Schiffshafen“.",
+    "example": "„Stell den großen Hafen mit der Suppe schon mal auf den Herd.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w122",
+    "word": "Mädle",
+    "meaning": "Mädchen oder junge Frau",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Schwäbisch – Verkleinerungsform von „Magd“/„Maid“ mit typischer „-le“-Endung.",
+    "example": "„Das Mädle von nebenan spielt wunderbar Geige.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w123",
+    "word": "Ranzen",
+    "meaning": "dicker Bauch (umgangssprachlich) oder auch Schulranzen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – ursprünglich „Reisesack, Beutel“; scherzhaft auf einen gut gefüllten Bauch übertragen.",
+    "example": "„Nach den drei Maultaschen spannt mir ganz schön der Ranzen.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w124",
+    "word": "stier",
+    "meaning": "pleite, blank oder ohne Geld (auch: starr, finster)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Schwäbisch – in der Mundart neben „starr“ oft als Redensart „stier sein“ für leere Kasse verwendet.",
+    "example": "„Vor dem Zahltag bin ich diesmal leider völlig stier.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w125",
+    "word": "Vesper",
+    "meaning": "kräftige Zwischenmahlzeit, meist kalt mit Brot, Wurst und Käse",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – aus lateinisch „vespera“ (Abend), bezeichnet im Südwesten sowohl die Brotzeit als auch das Abendessen.",
+    "example": "„Nach der Wanderung freuen wir uns auf ein ordentliches Vesper.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w126",
+    "word": "Häfele",
+    "meaning": "kleiner Topf, kleine Tasse oder Schüsselchen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – Verkleinerungsform von „Hafen“ (Topf), bekannt aus dem Spruch „Jedes Häfele findt sei Deckele“.",
+    "example": "„Trink erst noch ein Häfele warmen Tee gegen den Husten.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w127",
+    "word": "Gosche",
+    "meaning": "Mund oder vorlaute, lockere Klappe",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – oberdeutsches Wort aus dem 17. Jh., oft derb oder augenzwinkernd für ein großes Mundwerk.",
+    "example": "„Halt jetzt mal kurz die Gosche und hör zu!“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w128",
+    "word": "latschig",
+    "meaning": "schlaff, energielos oder auch weich und labbrig",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Schwäbisch – abgeleitet von „latschen“ (schwerfällig gehen), beschreibt fehlende Spannung oder Festigkeit.",
+    "example": "„Der Salat ist heute leider ganz latschig geworden.“",
+    "region": "Schwäbisch"
+  },
+  {
+    "id": "w129",
+    "word": "Bibbele",
+    "meaning": "Küken (auch Kosewort für ein kleines Kind oder einen lieben Menschen)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – lautmalerisch nach dem Piepen der Küken; in Baden auch ein vertrautes Wort im Alltag.",
+    "example": "„Im Hof rennen schon die ersten gelben Bibbele hinter der Henne her.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w130",
+    "word": "Schluri",
+    "meaning": "unordentlicher, leichtsinniger oder unzuverlässiger Mensch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Badisch – verwandt mit „schlurfen“/„schludern“, im Südwesten und im Elsass verbreitet.",
+    "example": "„Der Schluri hat schon wieder seine Werkzeugkiste stehen lassen.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w131",
+    "word": "Lappi",
+    "meaning": "einfältiger, gutmütiger oder etwas unbeholfener Mensch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Badisch – oberdeutsches Neckwort, ursprünglich für einen kraftlosen oder trägen Kerl.",
+    "example": "„Lass dir von dem Lappi bloß nichts aufschwatzen.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w132",
+    "word": "Schugger",
+    "meaning": "Polizist oder Polizei (nordbadisch / kurpfälzisch)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Badisch – aus dem Rotwelschen/Jiddischen („schokern“ = beobachten/aufpassen), im Raum Mannheim–Karlsruhe bekannt.",
+    "example": "„Fahr langsam, vorne an der Ecke stehen die Schugger!“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w133",
+    "word": "Alla",
+    "meaning": "vielseitiger Ausruf für „also gut“, „auf geht’s“ oder „tschüss“",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Ausruf",
+    "origin": "Badisch – aus französisch „allez!“ (los, vorwärts), markanter Klassiker in Baden und der Kurpfalz.",
+    "example": "„Alla, dann machen wir uns mal auf den Heimweg!“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w134",
+    "word": "Bussle",
+    "meaning": "Kuss oder kleines Küsschen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – regionale Verkleinerungsform zu „Bussi“/„Buss“ (oberdeutsches Wort für Kuss).",
+    "example": "„Gib der Oma zum Abschied noch schnell ein Bussle.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w135",
+    "word": "kratteln",
+    "meaning": "mühsam klettern, sich hochziehen oder unbeholfen kraxeln",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Badisch – südwestdeutsches Verb für langsames oder kraftaufwendiges Klettern.",
+    "example": "„Die Kinder kratteln am liebsten bis ganz oben in den Apfelbaum.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w136",
+    "word": "brägeln",
+    "meaning": "scharf anbraten oder krachend brutzeln (besonders Bratkartoffeln)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Badisch – abgeleitet von „braten“, im gesamten badischen Raum für knusprige Pfannengerichte.",
+    "example": "„Sonntags brägelt mein Vater immer eine Pfanne voller Kartoffeln.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w137",
+    "word": "Schorle",
+    "meaning": "Mischung aus Wein oder Fruchtsaft mit Mineralwasser",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – im 19. Jh. im Südwesten entstanden (wohl von „Schurlemurle“), fester Bestandteil der Weinkultur.",
+    "example": "„Auf dem Weinfest bestellen wir erst mal eine kalte Weißweinschorle.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w138",
+    "word": "Weck",
+    "meaning": "Brötchen (klassisches Weißgebäck)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – altes Wort für keilförmiges Gebäck („Weck“), Standardbegriff in Baden und angrenzenden Regionen.",
+    "example": "„Ich hole schnell vier frische Weck für das Frühstück.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w139",
+    "word": "Schippel",
+    "meaning": "kleiner Haufen, Büschel oder kleine Menge von etwas",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – zu „Schopf“/„schippen“ (zusammenhäufen), anschauliches Alltagswort für kleine Portionen.",
+    "example": "„Auf dem Tisch lag noch ein Schippel Nüsse von gestern.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w140",
+    "word": "strunzen",
+    "meaning": "angeben, prahlen oder großspurig auftreten",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Badisch – im Südwesten und Rheinland verbreitet für übertriebenes Selbstlob.",
+    "example": "„Er strunzt die ganze Zeit mit seinem neuen Fahrrad.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w141",
+    "word": "Wuzz",
+    "meaning": "kleines Schwein oder schmutziger, kleckernder Mensch (oft scherzhaft)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Person",
+    "origin": "Badisch – lautmalerisches Lockwort für Schweine („wutz“), im Familienalltag liebevoll fürs dreckige Kind.",
+    "example": "„Nach dem Spielen im Matsch siehst du aus wie eine kleine Wuzz!“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w142",
+    "word": "Gockel",
+    "meaning": "Hahn (im übertragenen Sinn auch ein eitler, stolzierender Mann)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – lautmalerisch nach dem Krähen; im Südwesten fest im Wortschatz verankert.",
+    "example": "„Schon um fünf Uhr morgens hat der Gockel im Nachbargarten gekräht.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w143",
+    "word": "Siedfleisch",
+    "meaning": "mageres Rindfleisch, das langsam in Brühe gegart wird",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – typisches Traditionsgericht der badischen Küche, oft mit Meerrettichsoße serviert.",
+    "example": "„Zu Weihnachten gibt es bei uns ganz klassisch Siedfleisch mit Meerrettich.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w144",
+    "word": "gautschen",
+    "meaning": "schaukeln, wippen oder sanft hin- und herbewegen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Badisch – oberdeutsch-alemannisches Verb (auch als alter Buchdruckerbrauch für die Taufe bekannt).",
+    "example": "„Die Kinder gautschen den ganzen Nachmittag auf der Gartenschaukel.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w145",
+    "word": "Zores",
+    "meaning": "Ärger, Streit, Durcheinander oder großer Aufruhr",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – aus dem Jiddischen („tsures“ = Sorgen, Nöte), in Nordbaden und der Kurpfalz sehr geläufig.",
+    "example": "„Lass uns heute Abend bloß keinen Zores anfangen.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w146",
+    "word": "bammeln",
+    "meaning": "baumeln, locker herunterhängen oder schwingen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Badisch – regionale Nebenform zu „baumeln“, im Südwesten besonders in der gesprochenen Sprache.",
+    "example": "„Die Kinder ließen ihre Füße vom Steg ins Wasser bammeln.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w147",
+    "word": "Blunze",
+    "meaning": "Blutwurst (scherzhaft auch für eine etwas unbeholfene Person)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Badisch – oberdeutsches Wort für die dunkle Kochwurst, regional auch im Elsass und in Schwaben bekannt.",
+    "example": "„Zur Schlachtplatte gehört eine ordentliche Scheibe Blunze dazu.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w148",
+    "word": "knitz",
+    "meaning": "gefeimt, schlau, gewitzt oder spitzbübisch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Badisch – altes oberdeutsches Adjektiv für pfiffige, leicht durchtriebene Klugheit.",
+    "example": "„Das ist ein ganz knitzes Kerlchen, dem entgeht nichts.“",
+    "region": "Badisch"
+  },
+  {
+    "id": "w149",
+    "word": "Anke",
+    "meaning": "Butter (traditionelles Wort im Alemannischen)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – althochdeutsch „ancho“ (Salbe, Butter), noch heute in Südbaden, am Bodensee und in der Schweiz gebräuchlich.",
+    "example": "„Streich dir noch ein wenig frische Anke auf den warmen Zopf.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w150",
+    "word": "Chriesi",
+    "meaning": "Kirsche (süß oder sauer)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – aus lateinisch „cerasia“, im Markgräflerland, Hochrhein und in der Schweiz typisch.",
+    "example": "„Im Sommer pflücken wir die süßen Chriesi direkt vom Baum.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w151",
+    "word": "Bölle",
+    "meaning": "Zwiebel (sowohl Speise- als auch Blumenzwiebel)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – verwandt mit „Bolle“ (runder Knollen), verbreitet in Südbaden und der Schweiz.",
+    "example": "„Für die Zwiebelwähe schneiden wir zuerst einen großen Korb Bölle.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w152",
+    "word": "Zvieri",
+    "meaning": "kleiner Nachmittagsimbiss gegen vier Uhr",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – gebildet aus „zu vier (Uhr)“, festes Ritual im südbadischen und schweizerischen Alltag.",
+    "example": "„Um vier Uhr treffen sich alle Kinder zum Zvieri mit Apfel und Brot.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w153",
+    "word": "Znüni",
+    "meaning": "kleine Vormittagsbrotzeit gegen neun Uhr",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – gebildet aus „zu neun (Uhr)“, das Gegenstück zum nachmittäglichen Zvieri.",
+    "example": "„In der Schulpause packen die Kinder ihr Znüni aus.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w154",
+    "word": "Gschwellti",
+    "meaning": "Pellkartoffeln (in der Schale gekochte Kartoffeln)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – von „schwellen“ (aufquellen beim Kochen), beliebter Klassiker in Südbaden und der Schweiz.",
+    "example": "„Zum Raclette servieren wir heute nur Gschwellti und Essiggurken.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w155",
+    "word": "Rösti",
+    "meaning": "knusprig gebratener Kartoffelfladen aus geriebenen Kartoffeln",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – zu „rösten“, ursprünglich ein Bauernfrühstück im alemannisch-schweizerischen Raum.",
+    "example": "„Die goldbraune Rösti duftet in der ganzen Küche.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w156",
+    "word": "gluschtig",
+    "meaning": "appetitlich, verlockend oder Lust auf etwas machend",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Alemannisch – von „Gelüst“/„Lust“, beschreibt sowohl leckere Speisen als auch plötzlichen Heißhunger.",
+    "example": "„Der warme Zwetschgenkuchen sieht aber richtig gluschtig aus!“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w157",
+    "word": "heikel",
+    "meaning": "wählerisch, empfindlich oder besonders anspruchsvoll (oft beim Essen)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Alemannisch – im Südwesten und im Alpenraum sehr gebräuchlich für pingeliges Essverhalten oder delikate Aufgaben.",
+    "example": "„Bei Suppen ist der Kleine leider ziemlich heikel.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w158",
+    "word": "luege",
+    "meaning": "schauen, gucken oder nach etwas sehen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Alemannisch – altes germanisches Verb (verwandt mit englisch „to look“), Kernwort des Alemannischen.",
+    "example": "„Ich geh mal kurz luege, ob die Post schon da ist.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w159",
+    "word": "ade",
+    "meaning": "Abschiedsgruß („auf Wiedersehen“, „lebe wohl“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Ausruf",
+    "origin": "Alemannisch – aus französisch „adieu“ (mit Gott), im Schwarzwald, Schwaben und der Schweiz sehr verbreitet.",
+    "example": "„Ade miteinander, wir sehen uns nächsten Sonntag wieder!“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w160",
+    "word": "brieggen",
+    "meaning": "weinen, schluchzen oder laut jammern",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Verb",
+    "origin": "Alemannisch – lautmalerisches Dialektverb im badisch-alemannischen Raum und in der Schweiz.",
+    "example": "„Wegen dem kleinen Kratzer musst du doch nicht gleich brieggen.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w161",
+    "word": "chli",
+    "meaning": "klein, wenig oder ein bisschen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Alemannisch – abgeschwächte Dialektform von „klein“, häufig auch als Füllwort („e chli“) verwendet.",
+    "example": "„Warte noch e chli, ich ziehe nur schnell die Jacke an.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w162",
+    "word": "Gschmeiß",
+    "meaning": "lästige Kleinigkeiten, Insekten oder nerviges Zeug",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – ursprünglich „ausgeworfenes Zeug“ (zu „schmeißen“), heute oft scherzhaft für Mücken oder Kram.",
+    "example": "„Abends am Weiher hat man wieder das ganze Gschmeiß um den Kopf.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w163",
+    "word": "Tätscher",
+    "meaning": "kleiner Fladen, Kartoffelpuffer oder auch ein sanfter Klaps",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – von „tatschen“/„tätschen“ (flachklopfen), anschaulich für platt gedrückte Küchlein.",
+    "example": "„Zum Abendessen gibt es heute knusprige Kartoffeltätscher mit Apfelmus.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w164",
+    "word": "verrupft",
+    "meaning": "zerzaust, abgenutzt oder mitgenommen aussehend",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Alemannisch – zu „rupfen“ (ausreißen, zerren), beschreibt sowohl Haare als auch abgetragene Kleidung.",
+    "example": "„Nach dem langen Sturm sah der alte Hut ganz verrupft aus.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w165",
+    "word": "schüch",
+    "meaning": "scheu, schüchtern oder zurückhaltend",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Alemannisch – Dialektform von „scheu“ mit erhaltenem altem Auslaut, im ganzen Südwesten verständlich.",
+    "example": "„Unser Kater ist gegenüber Fremden am Anfang ziemlich schüch.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w166",
+    "word": "Hüsli",
+    "meaning": "kleines Haus oder (umgangssprachlich) die Toilette",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – Verkleinerungsform von „Haus“ mit alemannischer „-li“-Endung und altem „ü“-Laut.",
+    "example": "„Im Garten steht ein gemütliches hölzernes Hüsli für die Geräte.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w167",
+    "word": "Bitzgi",
+    "meaning": "Kerngehäuse eines Apfels oder einer Birne",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – verwandt mit „Batzen“/„Beiß-Rest“, im Raum Bodensee, Südbaden und Schweiz bekannt.",
+    "example": "„Wirf das Bitzgi vom Apfel bitte auf den Kompost.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w168",
+    "word": "pflotschnass",
+    "meaning": "völlig durchnässt, klitschnass bis auf die Haut",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Alemannisch – lautmalerische Verstärkung zu „pflotschen“ (im Wasser platschen/matschen).",
+    "example": "„Ohne Regenschirm bin ich nach dem Heimweg pflotschnass angekommen.“",
+    "region": "Alemannisch"
+  },
+  {
+    "id": "w169",
+    "word": "äbbes",
+    "meaning": "etwas, irgendetwas",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Adverb",
+    "origin": "Schwäbisch – verschliffene Mundartform von „etwas“, im Alltag rund um Stuttgart und Tübingen ständig zu hören.",
+    "example": "„Hasch mer äbbes zum Trinken mitgebracht?“"
+  },
+  {
+    "id": "w170",
+    "word": "agschickt",
+    "meaning": "geschickt, anstellig oder handwerklich begabt",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Schwäbisch – dialektale Lautung von „geschickt“, häufig lobend im Handwerk und Haushalt.",
+    "example": "„Der Bub ist beim Basteln richtig agschickt.“"
+  },
+  {
+    "id": "w171",
+    "word": "briegla",
+    "meaning": "laut weinen, jammern oder verdrießlich vor sich hin klagen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Verb",
+    "origin": "Schwäbisch – regionale Nebenform zu alemannisch „brieggen“, oft bei kleinen Kindern gebraucht.",
+    "example": "„Jetzt hör auf zu briegla, wir gehen ja gleich heim.“"
+  },
+  {
+    "id": "w172",
+    "word": "Bürschtle",
+    "meaning": "flinkes, vorlautes oder aufgewecktes Kind (auch kleiner Kerl)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Person",
+    "origin": "Schwäbisch – Verkleinerungsform von „Bursche“ mit typischer „-le“-Endung.",
+    "example": "„Das Bürschtle hat uns mit seinen Fragen ganz schön auf Trab gehalten.“"
+  },
+  {
+    "id": "w173",
+    "word": "Dachel",
+    "meaning": "altmodischer, etwas unbeholfener oder einfältiger Mensch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Person",
+    "origin": "Schwäbisch – scherzhaftes oberdeutsches Neckwort, meist augenzwinkernd gemeint.",
+    "example": "„Stell dich nicht wie ein Dachel an, du weißt genau, wie es geht.“"
+  },
+  {
+    "id": "w174",
+    "word": "dusselig",
+    "meaning": "schwindelig, benommen oder leicht begriffsstutzig",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Schwäbisch – verbreitete Form für benommene Müdigkeit oder Zerstreutheit.",
+    "example": "„In der prallen Sonne bin ich ganz dusselig im Kopf geworden.“"
+  },
+  {
+    "id": "w175",
+    "word": "Fetzengaudi",
+    "meaning": "riesiger Spaß, ausgelassene Freude oder lustige Feier",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – Verstärkung von „Gaudi“ (Spaß, Vergnügen), im ganzen süddeutschen Raum beliebt.",
+    "example": "„Das Dorffest am Samstag war eine echte Fetzengaudi!“"
+  },
+  {
+    "id": "w176",
+    "word": "Glotzböbbel",
+    "meaning": "große, weit aufgerissene Augen (scherzhaft)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – zusammengesetzt aus „glotzen“ (starren) und „Böbbel“ (Kugel, Knubbel).",
+    "example": "„Reiß deine Glotzböbbel nicht so auf, so schlimm ist es auch wieder nicht!“"
+  },
+  {
+    "id": "w177",
+    "word": "gschaffig",
+    "meaning": "fleißig, emsig, tatkräftig und ständig in Bewegung",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Adjektiv",
+    "origin": "Schwäbisch – abgeleitet von „schaffen“ (arbeiten), eines der höchsten schwäbischen Komplimente.",
+    "example": "„Die neue Nachbarin ist eine ausgesprochen gschaffige Frau.“"
+  },
+  {
+    "id": "w178",
+    "word": "Gschmarri",
+    "meaning": "dummes Gerede, Unsinn oder leeres Geschwätz",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – im fränkisch-schwäbischen Raum zu „schmarren“ (unsinnig reden).",
+    "example": "„Glaub nicht jedes Gschmarri, das am Stammtisch erzählt wird.“"
+  },
+  {
+    "id": "w179",
+    "word": "Gspäßle",
+    "meaning": "kleiner Spaß, Scherz oder harmlose Neckerei",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – Diminutiv von „Spaß“ mit Umlaut und „-le“-Endung.",
+    "example": "„Das war doch bloß ein kleines Gspäßle unter Freunden.“"
+  },
+  {
+    "id": "w180",
+    "word": "Häusle",
+    "meaning": "kleines Eigenheim oder Einfamilienhaus",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – weltbekannt durch den Sinnspruch „Schaffe, schaffe, Häusle baue“.",
+    "example": "„Nach Jahren des Sparens haben sie sich endlich ein eigenes Häusle gebaut.“"
+  },
+  {
+    "id": "w181",
+    "word": "heba",
+    "meaning": "halten, festhalten oder stabil bleiben (nicht „heben“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Verb",
+    "origin": "Schwäbisch – typischer Unterschied zum Hochdeutschen: „des hebt“ bedeutet „das hält fest“.",
+    "example": "„Kannst du mal kurz die Leiter heba, damit sie nicht wegrutscht?“"
+  },
+  {
+    "id": "w182",
+    "word": "Hefezopf",
+    "meaning": "geflochtenes, leicht süßes Hefegebäck für Sonntag und Festtage",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – fester Klassiker der schwäbischen Backtradition, meist mit Butter und Marmelade.",
+    "example": "„Ohne frischen Hefezopf ist das Sonntagsfrühstück nur halb so schön.“"
+  },
+  {
+    "id": "w183",
+    "word": "hocka",
+    "meaning": "sitzen, sich hinsetzen oder gemütlich beisammensitzen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Verb",
+    "origin": "Schwäbisch – für „sitzen“ im ganzen Südwesten das normale Alltagswort (wie in „Hocketse“).",
+    "example": "„Komm, hock dich her und trink erst mal eine Tasse Kaffee.“"
+  },
+  {
+    "id": "w184",
+    "word": "Hocketse",
+    "meaning": "geselliges Straßen-, Vereins- oder Dorffest mit Bänken im Freien",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – von „hocken“ (sitzen), beliebtes Wort für gemütliche Sommerfeste im Schwabenland.",
+    "example": "„Am Wochenende ist wieder Musikvereins-Hocketse auf dem Marktplatz.“"
+  },
+  {
+    "id": "w185",
+    "word": "Kutteln",
+    "meaning": "in feine Streifen geschnittener, sauer gekochter Rindermagen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – traditionelles Arme-Leute-Gericht, als „saure Kutteln“ mit Bratkartoffeln bekannt.",
+    "example": "„Im alten Landgasthof stehen jeden Freitag saure Kutteln auf der Karte.“"
+  },
+  {
+    "id": "w186",
+    "word": "Lälle",
+    "meaning": "herausgestreckte Zunge oder (übertragen) ein alberner, dummer Mensch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – lautmalerisches Wort zu „lallen“, bekannt etwa vom Basler und schwäbischen Sprachraum.",
+    "example": "„Streck nicht so frech den Lälle raus!“"
+  },
+  {
+    "id": "w187",
+    "word": "Maultasche",
+    "meaning": "große gefüllte Teigtasche (klassisch mit Hackfleisch, Spinat und Kräutern)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – der Legende nach als „Herrgottsbscheißerle“ im Kloster Maulbronn erfunden.",
+    "example": "„In der Brühe oder geröstet mit Ei – Maultaschen schmecken immer.“"
+  },
+  {
+    "id": "w188",
+    "word": "no",
+    "meaning": "dann, danach oder nur (je nach Betonung)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Adverb",
+    "origin": "Schwäbisch – verkürzte Form von „nachher“/„sodann“, typisches kleines Verbindungswort.",
+    "example": "„Wart kurz, no gehen wir zusammen los!“"
+  },
+  {
+    "id": "w189",
+    "word": "pfusch",
+    "meaning": "unsaubere, mangelhafte Arbeit oder Schwarzarbeit",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – oberdeutsches Wort aus dem Handwerk für hastig oder schlecht erledigte Arbeit.",
+    "example": "„Die schief eingezogene Leiste ist ja der reinste Pfusch!“"
+  },
+  {
+    "id": "w190",
+    "word": "sauen",
+    "meaning": "kleckern, schmutzig machen oder sehr schnell rennen/fahren",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Verb",
+    "origin": "Schwäbisch – abgeleitet von „Sau“, im Südwesten alltagssprachlich für Unordnung oder hohes Tempo.",
+    "example": "„Beim Malen mit Wasserfarben haben die Kinder ganz schön gesaut.“"
+  },
+  {
+    "id": "w191",
+    "word": "Schaffhose",
+    "meaning": "robuste Arbeitshose",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – zusammengesetzt aus „schaffen“ (arbeiten) und „Hose“.",
+    "example": "„Zieh für die Gartenarbeit lieber deine alte Schaffhose an.“"
+  },
+  {
+    "id": "w192",
+    "word": "Spätzle",
+    "meaning": "traditionelle schwäbische Eierteigwaren in länglich-unregelmäßiger Form",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Alltag",
+    "origin": "Schwäbisch – Verkleinerungsform von „Spatz“ (kleiner Teigklops), kulinarisches Wahrzeichen Schwabens.",
+    "example": "„Zu Linsen und Saiten gehören unbedingt handgeschabte Spätzle.“"
+  },
+  {
+    "id": "w193",
+    "word": "zwiebeln",
+    "meaning": "jemanden ärgern, plagen, hart herannehmen oder schmerzen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schwäbisch",
+    "type": "Verb",
+    "origin": "Schwäbisch – übertragen von der scharfen Wirkung der Zwiebel auf heftiges Reizen oder Kneifen.",
+    "example": "„Der eisige Wind hat uns auf dem Rad ganz schön gezwiebelt.“"
+  },
+  {
+    "id": "w194",
+    "word": "abzappeln",
+    "meaning": "sich ausgelassen bewegen, hektisch werden oder sich abmühen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Verb",
+    "origin": "Badisch – anschauliche umgangssprachliche Bildung zu „zappeln“, oft bei Musik oder Ungeduld.",
+    "example": "„Die ganze Gruppe hat sich auf dem Fest richtig abgezappelt.“"
+  },
+  {
+    "id": "w195",
+    "word": "Bache",
+    "meaning": "weibliches Wildschwein (regional auch für ein kräftiges Stück Fleisch/Brot)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – altes deutsches Jägerwort, in den Wäldern des Schwarzwalds und Odenwalds geläufig.",
+    "example": "„Am Waldrand haben wir in der Dämmerung eine Bache mit Frischlingen gesehen.“"
+  },
+  {
+    "id": "w196",
+    "word": "Badener",
+    "meaning": "Einwohner Badens (im Gegensatz zu „Badenser“, das viele als neckisch empfinden)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Person",
+    "origin": "Badisch – kulturell bewusst gewählte Selbstbezeichnung im Land Baden.",
+    "example": "„Auf dem Fest betont jeder stolze Badener die eigene Tradition.“"
+  },
+  {
+    "id": "w197",
+    "word": "Baggel",
+    "meaning": "kleines Päckchen, Bündel oder auch ein kleines Kind",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – Verkleinerungsform zu „Pack“/„Back“, besonders in Mittel- und Südbaden.",
+    "example": "„Er kam mit einem ganzen Baggel voller Äpfel aus dem Garten zurück.“"
+  },
+  {
+    "id": "w198",
+    "word": "Bäckerweck",
+    "meaning": "klassisches, frisch gebackenes Brötchen vom Handwerksbäcker",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – Zusammensetzung rund um „Weck“ (Brötchen), typisch für das badische Frühstück.",
+    "example": "„Morgens duftet die Straße schon nach warmen Bäckerweck.“"
+  },
+  {
+    "id": "w199",
+    "word": "bös",
+    "meaning": "wütend, schlimm oder auch umgangssprachlich „sehr“",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Adjektiv",
+    "origin": "Badisch – in der badischen Alltagssprache auch als Steigerungswort („bös kalt“) gebräuchlich.",
+    "example": "„Draußen weht heute ein bös kalter Wind.“"
+  },
+  {
+    "id": "w200",
+    "word": "Dabbich",
+    "meaning": "ungeschickter, tollpatschiger Mensch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Person",
+    "origin": "Badisch – substantivierte Form zu „dappig“ (ungeschickt), in Nordbaden und der Kurpfalz beliebt.",
+    "example": "„Ach, du Dabbich, schon wieder hast du die Tasse umgeworfen!“"
+  },
+  {
+    "id": "w201",
+    "word": "Dampfnudel",
+    "meaning": "im Topf gegartes Hefegebäck mit knuspriger Salzkruste am Boden",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – kulinarischer Klassiker in Baden und der Pfalz, meist mit Vanillesoße oder Kartoffelsuppe.",
+    "example": "„Bei Oma gibt es Dampfnudeln immer mit einer schönen braunen Kruste.“"
+  },
+  {
+    "id": "w202",
+    "word": "Fasnacht",
+    "meaning": "traditionelle Karnevals- und Narrenzeit vor Aschermittwoch",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – abgeleitet von „Fastennacht“ (Abend vor der Fastenzeit), fester Bestandteil der Region.",
+    "example": "„An Fasnacht ziehen die Narrenzünfte wieder bunt durch die Altstadt.“"
+  },
+  {
+    "id": "w203",
+    "word": "Flammkuchen",
+    "meaning": "dünn ausgerollter Brotteig mit Sauerrahm, Zwiebeln und Speck",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – badisch-elsässische Spezialität, ursprünglich zum Prüfen der Ofenhitze gebacken.",
+    "example": "„Zum neuen Wein bestellen wir im Hof einen knusprigen Flammkuchen.“"
+  },
+  {
+    "id": "w204",
+    "word": "Gaiß",
+    "meaning": "Ziege (häufig in Composita wie „Gaißenpeter“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – oberdeutsches Wort für die Ziege, im Schwarzwald und in Baden tief verwurzelt.",
+    "example": "„Auf der kleinen Weide hinter dem Hof meckert die alte Gaiß.“"
+  },
+  {
+    "id": "w205",
+    "word": "Gässle",
+    "meaning": "enge, malerische Gasse oder schmaler Fußweg",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – Verkleinerungsform von „Gasse“, prägend für Altstädte wie Freiburg oder Gengenbach.",
+    "example": "„Wir spazierten durch die ruhigen Gässle der Altstadt.“"
+  },
+  {
+    "id": "w206",
+    "word": "Guts",
+    "meaning": "Bonbon oder kleine Süßigkeit (nordbadisch/kurpfälzisch)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – kurzform zu „Gutsel“/„Gutsle“, vor allem für Bonbons und Pfefferminz.",
+    "example": "„Die Großmutter hat immer ein paar fruchtige Guts in der Manteltasche.“"
+  },
+  {
+    "id": "w207",
+    "word": "Heuboden",
+    "meaning": "Lagerraum für Heu über dem Stall (auch Redewendung für Erholung)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – ländliches Traditionswort aus Schwarzwald und Rheinebene.",
+    "example": "„Als Kinder haben wir stundenlang im duftenden Heuboden gespielt.“"
+  },
+  {
+    "id": "w208",
+    "word": "Kerwe",
+    "meaning": "Kirchweihfest, jährliches Dorf- oder Stadtteilfest",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – verschliffen aus „Kirchweih“, vor allem in Nordbaden und der Kurpfalz geläufig.",
+    "example": "„Nächstes Wochenende ist Kerwe – da trifft sich das ganze Dorf.“"
+  },
+  {
+    "id": "w209",
+    "word": "Kruscht",
+    "meaning": "unordentlicher Kram, Kleinkram oder Sammelsurium",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – verwandt mit „Kram“/„Kruscheln“, weit verbreitet in Baden und der Pfalz.",
+    "example": "„In dieser Schublade liegt leider nur alter Kruscht herum.“"
+  },
+  {
+    "id": "w210",
+    "word": "kruscheln",
+    "meaning": "suchend wühlen, herumkramen oder raschelnd sortieren",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Verb",
+    "origin": "Badisch – lautmalerisches Verb passend zu „Kruscht“ (Kleinkram).",
+    "example": "„Er kruschelt schon seit zehn Minuten im Rucksack nach dem Schlüssel.“"
+  },
+  {
+    "id": "w211",
+    "word": "Mädche",
+    "meaning": "Mädchen oder junge Frau (nordbadisch/kurpfälzisch)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Person",
+    "origin": "Badisch – typische rheinfränkische Endung „-che“ im Raum Heidelberg–Mannheim.",
+    "example": "„Das Mädche von gegenüber hilft immer im Hofladen mit.“"
+  },
+  {
+    "id": "w212",
+    "word": "muffeln",
+    "meaning": "undeutlich kauen, vor sich hin essen oder leicht übel riechen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Verb",
+    "origin": "Badisch – lautmalerisches Wort für schmatzendes Kauen oder feucht-modrigen Geruch.",
+    "example": "„Im alten Keller muffelt es ein bisschen nach feuchtem Holz.“"
+  },
+  {
+    "id": "w213",
+    "word": "Rebberg",
+    "meaning": "Weinberg, Hang mit Weinreben",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – prägendes Wort der badischen Weinlandschaft vom Kaiserstuhl bis zur Ortenau.",
+    "example": "„Im Herbst leuchtet der Rebberg in den schönsten Goldtönen.“"
+  },
+  {
+    "id": "w214",
+    "word": "Schäufele",
+    "meaning": "gepökelte und geräucherte Schweineschulter (badische Spezialität)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – nach dem schaufelförmigen Schulterblattknochen benannt, oft mit Kartoffelsalat serviert.",
+    "example": "„Am Heiligabend gibt es bei uns traditionell badisches Schäufele.“"
+  },
+  {
+    "id": "w215",
+    "word": "Schlappe",
+    "meaning": "bequemer Hausschuh oder (übertragen) eine Niederlage",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – verbreitet für leichte Schuhe zum Hineinschlüpfen sowie bildlich für einen Rückschlag.",
+    "example": "„Nach dem langen Spaziergang schlüpfe ich sofort in meine warmen Schlappe.“"
+  },
+  {
+    "id": "w216",
+    "word": "Schwarzwälder",
+    "meaning": "Einwohner des Schwarzwalds oder Kurzform für die bekannte Kirschtorte",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – Herkunftsbezeichnung, untrennbar mit der Region und ihrer Backkultur verbunden.",
+    "example": "„Zum Geburtstag wünscht sich Opa ein großes Stück Schwarzwälder.“"
+  },
+  {
+    "id": "w217",
+    "word": "Woi",
+    "meaning": "Wein (typisch nordbadische/kurpfälzische Lautung)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Alltag",
+    "origin": "Badisch – rheinfränkische Aussprache von „Wein“, prägend für die Weinfeste der Region.",
+    "example": "„Schenk mir bitte noch ein Gläschen vom guten weißen Woi ein.“"
+  },
+  {
+    "id": "w218",
+    "word": "zwirbeln",
+    "meaning": "etwas drehend zwicken, eindrehen oder mit Schwung formen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Badisch",
+    "type": "Verb",
+    "origin": "Badisch – anschauliches Verb aus dem Alltag, auch beim Drehen eines Schnurrbarts gebraucht.",
+    "example": "„Beim Nachdenken zwirbelt er sich immer gedankenverloren eine Haarsträhne.“"
+  },
+  {
+    "id": "w219",
+    "word": "abig",
+    "meaning": "am Abend, abends (alemannisch)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Adverb",
+    "origin": "Alemannisch – Dialektform von „Abend“/„abends“, am Oberrhein und in Südbaden gebräuchlich.",
+    "example": "„Abig sitzen wir bei gutem Wetter gern noch auf der Terrasse.“"
+  },
+  {
+    "id": "w220",
+    "word": "Bäbe",
+    "meaning": "einfacher, leicht süßer Kuchen oder Hefekranz",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – altes Wort für Backwerk, besonders im Markgräflerland und am Hochrhein bekannt.",
+    "example": "„Am Nachmittag gab es frischen Bäbe zum Milchkaffee.“"
+  },
+  {
+    "id": "w221",
+    "word": "Bächle",
+    "meaning": "kleiner Bach oder die berühmten offenen Wasserläufe in den Straßen",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – Verkleinerungsform von „Bach“, untrennbar verbunden mit Freiburg im Breisgau.",
+    "example": "„Im Sommer lassen die Kinder bunte Holzschiffchen im Bächle schwimmen.“"
+  },
+  {
+    "id": "w222",
+    "word": "Bueb",
+    "meaning": "Junge oder junger Bursche",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Person",
+    "origin": "Alemannisch – bewahrte mittelhochdeutsche Zwielautung „ue“ für „Bub“.",
+    "example": "„Der kleine Bueb hilft seinem Großvater schon beim Holzstapeln.“"
+  },
+  {
+    "id": "w223",
+    "word": "Chuchi",
+    "meaning": "Küche",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – hochalemannische Aussprache mit erhaltenem rauem „ch“-Laut.",
+    "example": "„Aus der Chuchi duftet es schon nach frisch gebackenem Brot.“"
+  },
+  {
+    "id": "w224",
+    "word": "e chli",
+    "meaning": "ein wenig, ein bisschen, etwas",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Redewendung",
+    "origin": "Alemannisch – feste Wortverbindung mit „chli“ (klein), im Südbadischen und in der Schweiz alltäglich.",
+    "example": "„Gib mir noch e chli Soße zu den Nudeln.“"
+  },
+  {
+    "id": "w225",
+    "word": "Füür",
+    "meaning": "Feuer",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – erhaltener mittelhochdeutscher Langvokal „üü“ statt „eu“.",
+    "example": "„Abends am Lagerplatz zünden wir ein kleines Füür an.“"
+  },
+  {
+    "id": "w226",
+    "word": "Gaißpeter",
+    "meaning": "Ziegenhirte oder eigenwilliger, etwas starrköpfiger Kerl",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Person",
+    "origin": "Alemannisch – bekanntes ländliches Bild aus dem Schwarzwald und Alpenraum.",
+    "example": "„Der kleine Gaißpeter führt die Herde sicher über den schmalen Pfad.“"
+  },
+  {
+    "id": "w227",
+    "word": "gäl",
+    "meaning": "gelb (alemannische Lautform)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Adjektiv",
+    "origin": "Alemannisch – verkürzte Dialektform ohne „b“ (vgl. althochdeutsch „gelo“).",
+    "example": "„Im Herbst färben sich die Blätter der Birken leuchtend gäl.“"
+  },
+  {
+    "id": "w228",
+    "word": "Grind",
+    "meaning": "Kopf (scherzhaft oder leicht derb)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – in der Mundart ohne abwertende Nebenbedeutung oft einfach für „Kopf“ oder „Schädel“.",
+    "example": "„Zieh dir eine Mütze auf, sonst friert dir der Grind!“"
+  },
+  {
+    "id": "w229",
+    "word": "Guggenmusik",
+    "meaning": "schräg-rhythmische Blasmusik der alemannischen Fasnacht",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – wohl nach dem lautmalerischen „Guggen“ (tuten) benannt, Stimmungsmacher der Narrenzeit.",
+    "example": "„Schon von Weitem hört man die Trommeln der Guggenmusik.“"
+  },
+  {
+    "id": "w230",
+    "word": "Hämpfeli",
+    "meaning": "eine Handvoll (kleine Menge, die in eine Hand passt)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – zusammengezogen aus „eine Hand voll“ mit Diminutivendung „-li“.",
+    "example": "„Gib noch ein Hämpfeli frische Kräuter in die Suppe.“"
+  },
+  {
+    "id": "w231",
+    "word": "heimelig",
+    "meaning": "gemütlich, geborgen und vertraut wie zu Hause",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Adjektiv",
+    "origin": "Alemannisch – zu „Heim“/„Heimat“, aus dem Alemannischen auch ins Hochdeutsche eingegangen.",
+    "example": "„Mit dem Kachelofen wirkt die Stube abends richtig heimelig.“"
+  },
+  {
+    "id": "w232",
+    "word": "Jass",
+    "meaning": "traditionelles Kartenspiel im alemannischen und schweizerischen Raum",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – im 18. Jh. aus den Niederlanden übernommen, heute Volksgut am Hochrhein und in der Schweiz.",
+    "example": "„Jeden Dienstagabend treffen sie sich in der Wirtschaft zu einem Jass.“"
+  },
+  {
+    "id": "w233",
+    "word": "Känsterli",
+    "meaning": "kleiner Schrank, Wandschränkchen oder Speisekammer",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – Verkleinerungsform zu älterem „Kanter“/„Kasten“ mit „-li“-Endung.",
+    "example": "„Die Gläser stehen im oberen Känsterli neben dem Fenster.“"
+  },
+  {
+    "id": "w234",
+    "word": "Läckerli",
+    "meaning": "gewürztes Honig-Lebkuchengebäck mit Mandeln und Zitronat",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – bekannt vor allem als „Basler Läckerli“ aus der Dreiländerregion.",
+    "example": "„Zu Weihnachten darf ein Teller selbst gemachter Läckerli nicht fehlen.“"
+  },
+  {
+    "id": "w235",
+    "word": "Meitli",
+    "meaning": "Mädchen oder junge Frau",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Person",
+    "origin": "Alemannisch – Diminutiv zu „Maid“/„Magd“, typisch für Südbaden, Elsass und die Schweiz.",
+    "example": "„Das Meitli winkte fröhlich über den Gartenzaun.“"
+  },
+  {
+    "id": "w236",
+    "word": "Mues",
+    "meaning": "Brei, Mus oder eingekochtes Obst",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – erhaltene alte Lautung „ue“ (wie in „Bueb“ und „Füür“).",
+    "example": "„Zu den Kartoffelpuffern essen die Kinder am liebsten warmes Apfelmues.“"
+  },
+  {
+    "id": "w237",
+    "word": "Nachtessen",
+    "meaning": "Abendessen, letzte warme oder kalte Mahlzeit des Tages",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – weit verbreitetes Wort für das Abendmahl im gesamten Südwesten und in der Schweiz.",
+    "example": "„Um halb sieben sitzen alle gemeinsam beim Nachtessen.“"
+  },
+  {
+    "id": "w238",
+    "word": "Pflüder",
+    "meaning": "nasser Schneematsch oder dünner, unangenehmer Brei",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – lautmalerisches Wort für weiches, matschiges Gemisch.",
+    "example": "„Auf den Straßen liegt heute nur noch grauer Pflüder.“"
+  },
+  {
+    "id": "w239",
+    "word": "Sackmesser",
+    "meaning": "Taschenmesser (zum Mitnehmen in der Hosentasche)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – von „Sack“ (im Südwesten die Hosen- oder Jackentasche).",
+    "example": "„Hast du dein Sackmesser dabei, um die Schnur durchzuschneiden?“"
+  },
+  {
+    "id": "w240",
+    "word": "Schüblig",
+    "meaning": "kräftige, geräucherte oder gekochte Wurst aus der Bodenseeregion",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – verwandt mit „Schiebling“ (Wurst in den Darm geschoben), beliebt rund um den Bodensee.",
+    "example": "„Auf der Wanderung vespern wir eine Scheibe Bauernbrot mit Schüblig.“"
+  },
+  {
+    "id": "w241",
+    "word": "Sunntig",
+    "meaning": "Sonntag (alemannische Aussprache)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – bewahrte dunkle Vokalfärbung „u“ statt „o“.",
+    "example": "„Am Sunntig machen wir einen langen Ausflug an den See.“"
+  },
+  {
+    "id": "w242",
+    "word": "Wähe",
+    "meaning": "flacher Blechkuchen mit Obst-, Gemüse- oder Käsebelag auf Mürbeteig",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – klassisches Gebäck im Südbadischen, Elsass und in der Schweiz (z. B. Zwiebelwähe).",
+    "example": "„Zur Kürbiszeit backt sie am liebsten eine herzhafte Wähe.“"
+  },
+  {
+    "id": "w243",
+    "word": "Zyt",
+    "meaning": "Zeit (alemannische Lautform)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Alemannisch",
+    "type": "Alltag",
+    "origin": "Alemannisch – unverschobener alter Monophthong „y“/„i“ statt hochdeutsch „ei“.",
+    "example": "„Nimm dir Zyt, wir haben heute keine Eile.“"
+  },
+  {
+    "id": "w244",
+    "word": "Apéro",
+    "meaning": "lockerer Umtrunk mit kleinen Häppchen vor dem Essen oder nach der Arbeit",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – aus französisch „apéritif“, fester Bestandteil der Schweizer Geselligkeit.",
+    "example": "„Nach der Sitzung treffen wir uns kurz zu einem Apéro im Hof.“"
+  },
+  {
+    "id": "w245",
+    "word": "Beiz",
+    "meaning": "gemütliches Wirtshaus, Gasthaus oder einfache Kneipe",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – aus dem Rotwelschen/Jiddischen („bais“ = Haus), heute ganz alltagssprachlich.",
+    "example": "„Im Dorf gibt es noch eine urige Beiz mit guter Hausmannskost.“"
+  },
+  {
+    "id": "w246",
+    "word": "Billet",
+    "meaning": "Fahrkarte oder Eintrittskarte",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – aus französisch „billet“, im Schweizer Bahn- und Kulturalltag üblich.",
+    "example": "„Hast du das Billet für den Zug nach Basel schon gelöst?“"
+  },
+  {
+    "id": "w247",
+    "word": "Chuchichäschtli",
+    "meaning": "kleiner Küchenschrank (bekanntestes Schweizer Zungenbrecherwort)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – aus „Chuchi“ (Küche) + „Chäschtli“ (Kästchen), berühmt wegen der drei „ch“-Laute.",
+    "example": "„Die Gewürze stehen ganz oben links im Chuchichäschtli.“"
+  },
+  {
+    "id": "w248",
+    "word": "Coiffeur",
+    "meaning": "Friseur oder Friseursalon",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Person",
+    "origin": "Schweizerisch – aus dem Französischen übernommene Standardbezeichnung in der ganzen Schweiz.",
+    "example": "„Ich habe morgen Nachmittag einen Termin beim Coiffeur.“"
+  },
+  {
+    "id": "w249",
+    "word": "Finkli",
+    "meaning": "warme Hausschuhe oder Filzpantoffeln",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – Diminutiv zu „Finken“ (Hausschuh), auch im Kindergartenalltag geläufig.",
+    "example": "„Zieh deine Finkli an, der Steinboden ist kalt.“"
+  },
+  {
+    "id": "w250",
+    "word": "Gäggeli",
+    "meaning": "Unsinn, kleiner Streich oder alberner Scherz",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – scherzhaftes Dialektwort für harmlose Albernheiten.",
+    "example": "„Mach nicht schon wieder Gäggeli, wenn wir ernsthaft arbeiten!“"
+  },
+  {
+    "id": "w251",
+    "word": "Glace",
+    "meaning": "Speiseeis",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – aus französisch „glace“, im Schweizer Hochdeutsch ganz selbstverständlich.",
+    "example": "„Am See holen wir uns bei der Hitze eine feine Glace.“"
+  },
+  {
+    "id": "w252",
+    "word": "Grüezi",
+    "meaning": "höfliche Begrüßung („Guten Tag“ / „Gott grüße Sie“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Ausruf",
+    "origin": "Schweizerisch – zusammengezogen aus „(Gott) grüez i(ch)“, Standardgruß in der Deutschschweiz.",
+    "example": "„Grüezi wohl, wie geht es Ihnen heute?“"
+  },
+  {
+    "id": "w253",
+    "word": "Gspänli",
+    "meaning": "Spielkamerad, Schulfreund oder enge Freundin",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Person",
+    "origin": "Schweizerisch – Verkleinerungsform zu „Gespiele/Gespan“ (Gefährte).",
+    "example": "„Sie freut sich schon den ganzen Morgen auf ihr Gspänli.“"
+  },
+  {
+    "id": "w254",
+    "word": "Guetzli",
+    "meaning": "Plätzchen, Kekse oder feines Kleingebäck",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – schweizerisches Gegenstück zu schwäbisch „Gutsle“ (von „gut“).",
+    "example": "„Im Dezember backen wir gemeinsam drei Sorten Guetzli.“"
+  },
+  {
+    "id": "w255",
+    "word": "Hoi",
+    "meaning": "lockerer, freundlicher Gruß unter Bekannten („Hallo!“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Ausruf",
+    "origin": "Schweizerisch – typischer Alltags- und Jugendgruß in der Deutschschweiz und Vorarlberg.",
+    "example": "„Hoi zusammen, schön, dass ihr schon da seid!“"
+  },
+  {
+    "id": "w256",
+    "word": "Morgenessen",
+    "meaning": "Frühstück",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – klares Gegenstück zu „Mittagessen“ und „Nachtessen“ (Schweizerdeutsch auch „Zmorge“).",
+    "example": "„Das Morgenessen steht ab acht Uhr auf dem Tisch.“"
+  },
+  {
+    "id": "w257",
+    "word": "Müesli",
+    "meaning": "Mischgericht aus Haferflocken, Obst, Nüssen und Milch oder Joghurt",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – von „Mues“ (Brei), um 1900 durch den Arzt Maximilian Bircher-Benner berühmt geworden.",
+    "example": "„Mit frischen Beeren schmeckt das Müesli am Morgen besonders gut.“"
+  },
+  {
+    "id": "w258",
+    "word": "Nidli / Nidel",
+    "meaning": "Sahne oder Rahm (besonders in der West- und Zentralschweiz)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – regionales Wort für Rahm, bekannt etwa aus „Nidelzeltli“ (Rahmkaramell).",
+    "example": "„Zu den warmen Meringues gehört eine große Portion geschlagener Nidel.“"
+  },
+  {
+    "id": "w259",
+    "word": "parkieren",
+    "meaning": "ein Fahrzeug abstellen bzw. parken",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Verb",
+    "origin": "Schweizerisch – standardmäßige Verbform im Schweizer Hochdeutsch statt „parken“.",
+    "example": "„Du kannst dein Auto gleich vorne beim Brunnen parkieren.“"
+  },
+  {
+    "id": "w260",
+    "word": "Pfadi",
+    "meaning": "Pfadfinderbewegung oder Jugendgruppe der Pfadfinder",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – Kurzform von „Pfadfinder“, festes Stück Schweizer Jugendkultur.",
+    "example": "„Am Samstagnachmittag geht unsere Tochter wieder in die Pfadi.“"
+  },
+  {
+    "id": "w261",
+    "word": "Plausch",
+    "meaning": "Vergnügen, Spaß oder gemütliches Beisammensein",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – aus „plauschen“ (gemütlich reden), in der Schweiz für jede Art von Spaß.",
+    "example": "„Das gemeinsame Kochen hat allen einen riesigen Plausch gemacht.“"
+  },
+  {
+    "id": "w262",
+    "word": "Pöggli",
+    "meaning": "Beule, kleiner Stoß oder kleine Erhebung",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – bildhaftes Dialektwort für einen kleinen Knubbel oder eine Delle.",
+    "example": "„Nach dem Stoß an der Schranktür hat er ein kleines Pöggli an der Stirn.“"
+  },
+  {
+    "id": "w263",
+    "word": "pressieren",
+    "meaning": "es eilig haben, drängen (wie süddeutsch „bressieren“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Verb",
+    "origin": "Schweizerisch – aus französisch „presser“, im Schweizer Hochdeutsch voll akzeptiertes Verb.",
+    "example": "„Es pressiert überhaupt nicht, wir haben noch eine ganze Stunde Zeit.“"
+  },
+  {
+    "id": "w264",
+    "word": "Rüebli",
+    "meaning": "Möhre oder Karotte",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – Verkleinerungsform von „Rübe“, berühmt durch die „Aargauer Rüeblitorte“.",
+    "example": "„Für die Suppe schälen wir erst zwei Kartoffeln und drei Rüebli.“"
+  },
+  {
+    "id": "w265",
+    "word": "Schoggi",
+    "meaning": "Schokolade (als Tafel oder heißes Getränk)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – liebevolle Kurzform von „Schokolade“, weltberühmt in der Schweizer Küche.",
+    "example": "„Nach dem Skifahren wärmt eine Tasse heiße Schoggi wunderbar auf.“"
+  },
+  {
+    "id": "w266",
+    "word": "Trottoire",
+    "meaning": "Gehweg oder Bürgersteig",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – aus französisch „trottoir“, auch in Teilen Süddeutschlands verstanden.",
+    "example": "„Die Kinder fahren mit den Rollschuhen sicher auf dem breiten Trottoire.“"
+  },
+  {
+    "id": "w267",
+    "word": "Velo",
+    "meaning": "Fahrrad",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – Kurzform von französisch „vélocipède“, in der ganzen Schweiz Standardwort.",
+    "example": "„Bei schönem Wetter fahre ich immer mit dem Velo zur Arbeit.“"
+  },
+  {
+    "id": "w268",
+    "word": "Zmorge",
+    "meaning": "Frühstück (wörtlich: „zu Morgen“)",
+    "category": "Süddeutsch / Alemannisch / Schwäbisch",
+    "region": "Schweizerisch",
+    "type": "Alltag",
+    "origin": "Schweizerisch – analog zu „Znüni“ und „Zvieri“ gebildete Tageszeit-Mahlzeit.",
+    "example": "„Zum Zmorge gibt es frischen Zopf mit Honig und Kaffee.“"
+  }
+]
