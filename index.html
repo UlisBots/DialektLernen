@@ -497,6 +497,7 @@
     .tag-epoche-20 { background: #fce7f3; color: #9d174d; }
     .tag-sued      { background: #dcfce7; color: #166534; }
     .tag-nord      { background: #e0f2fe; color: #075985; }
+    .tag-jiddisch  { background: #f3e8ff; color: #6b21a8; }
     .tag-eigen     { background: var(--accent-soft); color: var(--accent-text); }
     .tag-region    { background: var(--indigo-soft); color: var(--indigo-text); font-weight: 700; }
     .tag-type      { background: var(--surface-alt); color: var(--text-subtle); border: 1px solid var(--border); font-weight: 600; }
@@ -506,6 +507,7 @@
     [data-theme="dark"] .tag-epoche-20 { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
     [data-theme="dark"] .tag-sued      { background: rgba(34, 197, 94, 0.2); color: #86efac; }
     [data-theme="dark"] .tag-nord      { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
+    [data-theme="dark"] .tag-jiddisch  { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
 
     /* ============================================================
        FILTER-CHIPS
@@ -1571,6 +1573,7 @@
               <option value="19. Jh. / Biedermeier / Kaiserzeit">19. Jh. / Biedermeier / Kaiserzeit</option>
               <option value="Frühes 20. Jh. / Zwischenkriegszeit">Frühes 20. Jh. / Zwischenkriegszeit</option>
               <option value="Süddeutsch / Alemannisch / Schwäbisch">Süddeutsch / Alemannisch / Schwäbisch</option>
+              <option value="Jiddisch & Rotwelsch">Jiddisch &amp; Rotwelsch</option>
               <option value="Mittel- & Norddeutsch">Mittel- &amp; Norddeutsch</option>
             </select>
           </div>
@@ -1620,6 +1623,7 @@
         "19. Jh. / Biedermeier / Kaiserzeit",
         "Frühes 20. Jh. / Zwischenkriegszeit",
         SOUTHWEST_CATEGORY,
+        "Jiddisch & Rotwelsch",
         "Mittel- & Norddeutsch"
       ];
       const REGION_FILTERS = [
@@ -1722,6 +1726,7 @@
         if (cat.startsWith("19.")) return "tag-epoche-19";
         if (cat.startsWith("Frühes")) return "tag-epoche-20";
         if (cat.startsWith("Süddeutsch")) return "tag-sued";
+        if (cat.startsWith("Jiddisch")) return "tag-jiddisch";
         if (cat.startsWith("Mittel-")) return "tag-nord";
         return "tag-eigen";
       }
@@ -1864,7 +1869,9 @@
               ? "Frühes 20. Jh."
               : cat === "Süddeutsch / Alemannisch / Schwäbisch"
                 ? "Schwäb. / Bad. / Alem."
-                : cat;
+                : cat === "Jiddisch & Rotwelsch"
+                  ? "Jiddisch"
+                  : cat;
           btn.title = cat;
           btn.addEventListener("click", () => onSelect(cat));
           container.appendChild(btn);
