@@ -1,4 +1,4 @@
-const CACHE_NAME = "dialekt-lernen-v2";
+const CACHE_NAME = "dialekt-lernen-v3";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

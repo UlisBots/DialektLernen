@@ -1,6 +1,6 @@
 # Vergessene Worte & Dialekte
 
-Interaktive Web-App (PWA) zum Entdecken und Lernen von **600 kuratierten Begriffen** – von historischen deutschen Wörtern des 17.–20. Jahrhunderts über **schwäbische, badische, alemannische und schweizerdeutsche Dialekte** bis hin zu **jiddischen & rotwelschen Lehnwörtern**.
+Interaktive Web-App (PWA) zum Entdecken und Lernen von **1.000 kuratierten Begriffen** – von historischen deutschen Wörtern des 17.–20. Jahrhunderts über **schwäbische, badische, alemannische und schweizerdeutsche Dialekte** bis hin zu **jiddischen & rotwelschen Lehnwörtern** und **französischen Lehnwörtern (Gallizismen)** wie *Canapé*, *Portemonnaie* oder *Visavis*.
 
 - **Live-Demo (GitHub Pages):** https://ulisbots.github.io/DialektLernen/
 - **Repository:** https://github.com/UlisBots/DialektLernen
@@ -20,23 +20,24 @@ Interaktive Web-App (PWA) zum Entdecken und Lernen von **600 kuratierten Begriff
 
 ---
 
-## Wortschatz (600 Begriffe)
+## Wortschatz (1.000 Begriffe)
 
-Die gesamte kuratierte Wortdatenbank liegt in [`words.json`](words.json) (`w001`–`w600`).
+Die gesamte kuratierte Wortdatenbank liegt in [`words.json`](words.json) (1.000 eindeutige Einträge, bestehende IDs bleiben für den Lernstand erhalten).
 
 | Hauptkategorie | Region / Subfilter | Anzahl |
 | :--- | :--- | ---: |
-| **Süddeutsch / Alemannisch / Schwäbisch** *(449)* | Schwäbisch | 125 |
-| | Badisch | 110 |
-| | Alemannisch | 110 |
-| | Schweizerisch | 90 |
+| **Süddeutsch / Alemannisch / Schwäbisch** *(714)* | Schwäbisch | 205 |
+| | Alemannisch | 175 |
+| | Badisch | 170 |
+| | Schweizerisch | 150 |
 | | Sonstiges Süddeutsch | 14 |
-| **Jiddisch & Rotwelsch** | Jiddisch | 65 |
+| **Jiddisch & Rotwelsch** | Jiddisch | 110 |
+| **Französisch im Deutschen** *(Gallizismen)* | Französisch | 93 |
 | **17./18. Jh.** | – | 22 |
 | **19. Jh. / Biedermeier / Kaiserzeit** | – | 21 |
-| **Frühes 20. Jh. / Zwischenkriegszeit** | – | 21 |
+| **Frühes 20. Jh. / Zwischenkriegszeit** | – | 18 |
 | **Mittel- & Norddeutsch** | – | 22 |
-| **Gesamt** | | **600** |
+| **Gesamt** | | **1.000** |
 
 ---
 
@@ -49,7 +50,7 @@ Die Anwendung folgt bewusst einem **Zero-Dependency-Ansatz**: kein Framework, ke
 ```text
 DialektLernen/
 ├── index.html      # UI, Responsive-CSS (Light/Dark) und komplette App-Logik (Vanilla JS)
-├── words.json      # Ausgelagerte Wortdatenbank (600 Einträge, w001–w600)
+├── words.json      # Ausgelagerte Wortdatenbank (1.000 Einträge)
 ├── sw.js           # Service Worker (Precache + Network-First für Offline-Betrieb)
 ├── manifest.json   # PWA-Manifest (Name, Start-URL, Standalone-Anzeige, Theme)
 ├── icon.svg        # Vektor-App-Icon (Favicon & Home-Screen-Icon)
@@ -61,9 +62,9 @@ DialektLernen/
 ```mermaid
 flowchart TD
     GHP["GitHub Pages (HTTPS)"] --> SW["Service Worker (sw.js)"]
-    SW <--> CACHE["Cache Storage (dialekt-lernen-v2)"]
+    SW <--> CACHE["Cache Storage (dialekt-lernen-v3)"]
     SW --> APP["index.html (HTML / CSS / JS)"]
-    SW --> DATA["words.json (600 Wörter)"]
+    SW --> DATA["words.json (1.000 Wörter)"]
     DATA -->|"fetch('./words.json')"| APP
     APP <-->|"Persistenz (client-seitig)"| LS["localStorage"]
     LS --- SR["vw_sr_progress_v1 (Spaced Repetition)"]
@@ -114,7 +115,7 @@ Alle Benutzerdaten bleiben ausschließlich lokal auf dem jeweiligen Gerät:
 
 - **Precaching** beim Installieren: `./`, `./index.html`, `./words.json`, `./manifest.json`, `./icon.svg`.
 - **Network-First** bei `GET`-Anfragen derselben Origin: online werden Änderungen sofort geladen und im Cache aktualisiert; offline liefert der Cache zuverlässig weiter.
-- Bei größeren Updates wird `CACHE_NAME` in [`sw.js`](sw.js) hochgezählt (aktuell `dialekt-lernen-v2`), wodurch alte Caches beim Aktivieren automatisch entfernt werden.
+- Bei größeren Updates wird `CACHE_NAME` in [`sw.js`](sw.js) hochgezählt (aktuell `dialekt-lernen-v3`), wodurch alte Caches beim Aktivieren automatisch entfernt werden.
 - Alle Pfade sind relativ (`./`), damit die App unter dem GitHub-Pages-Unterpfad `/DialektLernen/` ebenso wie lokal funktioniert.
 
 ### Smartphone-UX

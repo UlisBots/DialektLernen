@@ -498,6 +498,7 @@
     .tag-sued      { background: #dcfce7; color: #166534; }
     .tag-nord      { background: #e0f2fe; color: #075985; }
     .tag-jiddisch  { background: #f3e8ff; color: #6b21a8; }
+    .tag-franz     { background: #ffe4e6; color: #9f1239; }
     .tag-eigen     { background: var(--accent-soft); color: var(--accent-text); }
     .tag-region    { background: var(--indigo-soft); color: var(--indigo-text); font-weight: 700; }
     .tag-type      { background: var(--surface-alt); color: var(--text-subtle); border: 1px solid var(--border); font-weight: 600; }
@@ -508,6 +509,7 @@
     [data-theme="dark"] .tag-sued      { background: rgba(34, 197, 94, 0.2); color: #86efac; }
     [data-theme="dark"] .tag-nord      { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
     [data-theme="dark"] .tag-jiddisch  { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    [data-theme="dark"] .tag-franz     { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
 
     /* ============================================================
        FILTER-CHIPS
@@ -1574,6 +1576,7 @@
               <option value="Frühes 20. Jh. / Zwischenkriegszeit">Frühes 20. Jh. / Zwischenkriegszeit</option>
               <option value="Süddeutsch / Alemannisch / Schwäbisch">Süddeutsch / Alemannisch / Schwäbisch</option>
               <option value="Jiddisch & Rotwelsch">Jiddisch &amp; Rotwelsch</option>
+              <option value="Französisch im Deutschen">Französisch im Deutschen</option>
               <option value="Mittel- & Norddeutsch">Mittel- &amp; Norddeutsch</option>
             </select>
           </div>
@@ -1624,6 +1627,7 @@
         "Frühes 20. Jh. / Zwischenkriegszeit",
         SOUTHWEST_CATEGORY,
         "Jiddisch & Rotwelsch",
+        "Französisch im Deutschen",
         "Mittel- & Norddeutsch"
       ];
       const REGION_FILTERS = [
@@ -1727,6 +1731,7 @@
         if (cat.startsWith("Frühes")) return "tag-epoche-20";
         if (cat.startsWith("Süddeutsch")) return "tag-sued";
         if (cat.startsWith("Jiddisch")) return "tag-jiddisch";
+        if (cat.startsWith("Französisch")) return "tag-franz";
         if (cat.startsWith("Mittel-")) return "tag-nord";
         return "tag-eigen";
       }
@@ -1871,7 +1876,9 @@
                 ? "Schwäb. / Bad. / Alem."
                 : cat === "Jiddisch & Rotwelsch"
                   ? "Jiddisch"
-                  : cat;
+                  : cat === "Französisch im Deutschen"
+                    ? "Französisch"
+                    : cat;
           btn.title = cat;
           btn.addEventListener("click", () => onSelect(cat));
           container.appendChild(btn);
